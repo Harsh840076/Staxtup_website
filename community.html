@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Community | STAXTUP</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <div class="sidebar-logo">
+    sta<span>X</span>tup
+  </div>
+
+  <div class="sidebar-links">
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="messages.html">Messages</a>
+    <a href="analytics.html">Analytics</a>
+
+  </div>
+
+</div>
+
+
+
+<!-- MAIN -->
+
+<div class="dashboard-main">
+
+
+  <div class="dashboard-topbar">
+
+    <h1>Community 👥</h1>
+
+    <a href="index.html" class="secondary-btn">Back Home</a>
+
+  </div>
+
+
+
+  <!-- COMMUNITY GRID -->
+
+  <div class="community-grid">
+
+
+    <!-- USER 1 -->
+
+    <div class="user-card">
+
+      <h3>Rahul Sharma</h3>
+      <p>Frontend Developer</p>
+
+      <button class="connect-btn" onclick="toggleConnect(this)">
+        Connect
+      </button>
+
+    </div>
+
+
+
+    <!-- USER 2 -->
+
+    <div class="user-card">
+
+      <h3>Priya Verma</h3>
+      <p>UI/UX Designer</p>
+
+      <button class="connect-btn" onclick="toggleConnect(this)">
+        Connect
+      </button>
+
+    </div>
+
+
+
+    <!-- USER 3 -->
+
+    <div class="user-card">
+
+      <h3>Aman Gupta</h3>
+      <p>Startup Founder</p>
+
+      <button class="connect-btn" onclick="toggleConnect(this)">
+        Connect
+      </button>
+
+    </div>
+
+
+
+    <!-- USER 4 -->
+
+    <div class="user-card">
+
+      <h3>Sneha Kapoor</h3>
+      <p>Marketing Expert</p>
+
+      <button class="connect-btn" onclick="toggleConnect(this)">
+        Connect
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- JAVASCRIPT (IMPORTANT - ALWAYS BOTTOM) -->
+
+<script>
+
+function toggleConnect(btn){
+
+  // already connected → go to messages
+  if(btn.dataset.state === "connected"){
+
+    window.location.href = "messages.html";
+    return;
+
+  }
+
+  // first click → connect
+  btn.innerText = "Message";
+  btn.style.background = "#22c55e";
+
+  btn.dataset.state = "connected";
+
+  alert("Connected successfully 🚀");
+
+}
+
+</script>
+<footer class="site-credit">
+
+  <p>
+    Made by <b>Harsh</b> |
+    <a href="https://instagram.com/codeharsh0" target="_blank">
+      @codeharsh0
+    </a>
+  </p>
+
+</footer>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Opportunities | STAXTUP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<script>
+
+// FILTER FUNCTION
+function filterCards(type){
+
+  let cards = document.querySelectorAll(".opportunity-card");
+
+  cards.forEach(card => {
+
+    if(type === "all"){
+      card.style.display = "block";
+    }
+    else if(card.dataset.type === type){
+      card.style.display = "block";
+    }
+    else{
+      card.style.display = "none";
+    }
+
+  });
+
+}
+
+
+// RUN ONLY AFTER PAGE LOAD
+document.addEventListener("DOMContentLoaded", function(){
+
+  let input = document.getElementById("searchInput");
+
+  input.addEventListener("input", function(){
+
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".opportunity-card");
+
+    cards.forEach(card => {
+
+      let text = card.innerText.toLowerCase();
+
+      if(text.includes(value)){
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+
+    });
+
+  });
+
+});
+
+</script>
+
+<body class="dashboard-page">
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <div class="sidebar-logo">
+    sta<span>X</span>tup
+  </div>
+
+  <div class="sidebar-links">
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="messages.html">Messages</a>
+    <a href="analytics.html">Analytics</a>
+
+  </div>
+
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="dashboard-main">
+
+  <div class="dashboard-topbar">
+
+    <h1>Opportunities Hub 🚀</h1>
+
+    <a href="index.html" class="secondary-btn">Back Home</a>
+
+  </div>
+
+  <!-- SEARCH BOX -->
+<div class="search-box">
+
+  <input type="text" id="searchInput" placeholder="Search opportunities...">
+
+</div>
+
+<!-- FILTER BUTTONS -->
+<div class="filters">
+
+  <button onclick="filterCards('all')">All</button>
+  <button onclick="filterCards('job')">Jobs</button>
+  <button onclick="filterCards('freelance')">Freelance</button>
+  <button onclick="filterCards('startup')">Startup</button>
+  <button onclick="filterCards('investment')">Investment</button>
+
+</div>
+
+
+
+  <!-- CARDS -->
+
+  <div class="opportunities-grid">
+
+
+    <div class="opportunity-card" data-type="job">
+      <h3>Frontend Developer Intern</h3>
+      <p>Join a fast-growing startup and work on modern web applications.</p>
+
+      <button onclick="openApplyForm('Frontend Developer Intern')">
+        Apply Now
+      </button>
+    </div>
+
+
+
+    <div class="opportunity-card" data-type="design">
+      <h3>UI/UX Designer</h3>
+      <p>Design user-friendly interfaces for startup products and apps.</p>
+
+      <button onclick="openApplyForm('UI/UX Designer')">
+        Apply Now
+      </button>
+    </div>
+
+
+
+    <div class="opportunity-card" data-type="ml">
+      <h3>Machine Learning Intern</h3>
+      <p>Work on AI models, datasets and machine learning systems.</p>
+
+      <button onclick="openApplyForm('Machine Learning Intern')">
+        Apply Now
+      </button>
+    </div>
+
+
+
+    <div class="opportunity-card" data-type="marketing">
+      <h3>Startup Marketing Executive</h3>
+      <p>Help startups grow through branding and marketing campaigns.</p>
+
+      <button onclick="openApplyForm('Startup Marketing Executive')">
+        Apply Now
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+<!-- APPLY POPUP -->
+
+<div class="apply-popup" id="applyPopup">
+
+  <div class="apply-box">
+
+    <span class="close-btn" onclick="closeApplyForm()">×</span>
+
+    <h2 id="jobTitle">Apply</h2>
+
+
+
+    <input type="text" id="fullName" placeholder="Full Name">
+
+    <input type="email" id="email" placeholder="Email Address">
+
+    <input type="text" id="contact" placeholder="Contact Number" maxlength="10">
+
+    <input type="text" id="skills" placeholder="Skills">
+
+
+
+    <label>Upload Resume</label>
+    <input type="file" id="resume">
+
+
+
+    <textarea id="message" placeholder="Why should we hire you?"></textarea>
+
+
+
+    <button onclick="submitApplication()">
+      Submit Application
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let selectedJob = "";
+
+function openApplyForm(jobName){
+
+  selectedJob = jobName;
+
+  document.getElementById("applyPopup").style.display = "flex";
+  document.getElementById("jobTitle").innerText = "Apply For " + jobName;
+
+}
+
+
+function closeApplyForm(){
+  document.getElementById("applyPopup").style.display = "none";
+}
+
+
+function submitApplication(){
+
+  let data = {
+    job: selectedJob,
+    name: document.getElementById("fullName").value,
+    email: document.getElementById("email").value,
+    contact: document.getElementById("contact").value,
+    skills: document.getElementById("skills").value,
+    message: document.getElementById("message").value
+  };
+
+  console.log("Application Data:", data);
+
+  alert("Application Submitted Successfully 🚀");
+
+  closeApplyForm();
+
+}
+
+</script>
+<footer class="site-credit">
+
+  <p>
+    Made by <b>Harsh</b> |
+    <a href="https://instagram.com/codeharsh0" target="_blank">
+      @codeharsh0
+    </a>
+  </p>
+
+</footer>
+
+</body>
+</html>

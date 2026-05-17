@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>STAXTUP Login</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-page">
+
+  <div class="login-container">
+
+    <h1>STAXTUP Login</h1>
+
+    <p>Welcome back! Please login to continue</p>
+
+    <input type="text" placeholder="Email or Username" id="loginUser">
+
+    <input type="password" placeholder="Password" id="loginPass">
+
+    <!-- LOGIN BUTTON (WORKING REDIRECT) -->
+    <button onclick="loginUser()">
+      Login
+    </button>
+
+    <div class="login-footer">
+      Don’t have an account?
+      <a href="signup.html">Sign up</a>
+    </div>
+
+  </div>
+
+  <script>
+    function loginUser() {
+
+      let user = document.getElementById("loginUser").value;
+      let pass = document.getElementById("loginPass").value;
+
+      if(user === "" || pass === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      // temporary login (frontend only)
+      window.location.href = "welcome.html";
+    }
+  </script>
+
+</body>
+</html>

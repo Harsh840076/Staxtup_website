@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Feed | STAXTUP</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-page">
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <div class="sidebar-logo">
+    sta<span>X</span>tup
+  </div>
+
+  <div class="sidebar-links">
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="opportunities.html">Opportunities</a>
+    <a href="./feed.html">Feed</a>
+    <a href="messages.html">Messages</a>
+    <a href="analytics.html">Analytics</a>
+
+  </div>
+
+</div>
+
+
+
+<!-- MAIN -->
+
+<div class="dashboard-main">
+
+  <div class="dashboard-topbar">
+
+    <h1>Community Feed </h1>
+
+    <a href="index.html" class="secondary-btn">
+      Back Home
+    </a>
+
+  </div>
+
+
+
+  <!-- CREATE POST -->
+
+  <!-- CREATE POST BOX -->
+<div class="create-post">
+
+  <textarea
+    id="postInput"
+    placeholder="What's on your mind?">
+  </textarea>
+
+  <!-- CUSTOM FILE UPLOAD BUTTON -->
+  <label class="upload-btn">
+    📎 Add Photo / Video
+    <input type="file" id="mediaInput" accept="image/*,video/*">
+  </label>
+
+  <button onclick="createPost()">
+     Share Post
+  </button>
+
+</div>
+</div>
+
+
+  <!-- POSTS CONTAINER -->
+
+  <div id="postsContainer">
+
+
+    <!-- SAMPLE POST -->
+
+    <div class="feed-post">
+
+      <h3>Rahul Sharma</h3>
+
+      <p>
+        Looking for a frontend developer for my startup 🚀
+      </p>
+
+      <div class="post-actions">
+
+        <button onclick="likePost(this)">
+          ❤️ Like
+        </button>
+
+        <button onclick="toggleComment(this)">💬 Comment</button>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+<script>
+
+function createPost(){
+
+  let input = document.getElementById("postInput");
+  let text = input.value.trim();
+
+  if(text === ""){
+    alert("Write something first!");
+    return;
+  }
+
+  let post = document.createElement("div");
+  post.classList.add("feed-post");
+
+  post.innerHTML = `
+    <h3>Harsh</h3>
+    <p>${text}</p>
+
+    <div class="post-actions">
+
+      <button onclick="likePost(this)">
+        ❤️ Like <span>0</span>
+      </button>
+
+      <button onclick="toggleComment(this)">
+        💬 Comment
+      </button>
+
+    </div>
+
+    <div class="comment-box" style="display:none; margin-top:10px;">
+      <input type="text" placeholder="Write comment...">
+      <button onclick="addComment(this)">Send</button>
+      <div class="comments"></div>
+    </div>
+  `;
+
+  document.getElementById("postsContainer").prepend(post);
+  input.value = "";
+}
+
+
+/* ❤️ LIKE SYSTEM (FIXED) */
+function likePost(btn){
+
+  let span = btn.querySelector("span");
+  let count = parseInt(span.innerText);
+
+  span.innerText = count + 1;
+}
+
+
+/* 💬 SHOW/HIDE COMMENT BOX */
+function toggleComment(btn){
+
+  let post = btn.closest(".feed-post");
+  let box = post.querySelector(".comment-box");
+
+  if(box.style.display === "none"){
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
+  }
+}
+
+
+/* 💬 ADD COMMENT */
+function addComment(btn){
+
+  let box = btn.parentElement;
+  let input = box.querySelector("input");
+  let comments = box.querySelector(".comments");
+
+  let text = input.value.trim();
+
+  if(text === "") return;
+
+  let p = document.createElement("p");
+  p.innerText = text;
+
+  comments.appendChild(p);
+
+  input.value = "";
+}
+
+</script>
+
+
+
+
+</body>
+</html>
