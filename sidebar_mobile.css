@@ -1,0 +1,49 @@
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.menu-toggle{
+  display:none;
+  position:fixed;
+  top:15px;
+  left:15px;
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:12px;
+  background:#fff;
+  font-size:22px;
+  cursor:pointer;
+  z-index:10000;
+  box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+@media (max-width:900px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .sidebar{
+    left:-270px !important;
+    transition:0.3s ease;
+    z-index:9999;
+  }
+
+  .sidebar.active{
+    left:0 !important;
+  }
+
+  .dashboard-main,
+  .hero,
+  .search-box,
+  .blog-grid,
+  .main-content{
+    margin-left:0 !important;
+  }
+
+}

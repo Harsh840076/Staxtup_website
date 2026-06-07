@@ -7,29 +7,121 @@
 
   <title>Community | STAXTUP</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="community.css">
+  <link rel="stylesheet" href="color_themes.css">
+
+
+  <link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+
 
 </head>
 
-<body class="dashboard-page">
+<body class="community-page"></body>
+<div id="toast"></div>
 
+<body>
 
-<!-- SIDEBAR -->
+  <button class="menu-toggle">
+  ☰
+</button>
+
+ <!-- SIDEBAR -->
 
 <div class="sidebar">
 
-  <div class="sidebar-logo">
-    sta<span>X</span>tup
+
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
   </div>
 
-  <div class="sidebar-links">
 
-    <a href="dashboard.html">Dashboard</a>
-    <a href="community.html">Community</a>
-    <a href="opportunities.html">Opportunities</a>
-    <a href="messages.html">Messages</a>
-    <a href="analytics.html">Analytics</a>
+    <a href="dashboard.html">
+      <i class="ti ti-home"></i>
+      Dashboard
+    </a>
 
+    <a href="profile_page.html">
+      <i class="ti ti-user"></i>
+      Profile
+    </a>
+
+    <a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+    <a href="community.html" class="active">
+      <i class="ti ti-users"></i>
+      Community
+    </a>
+
+    <a href="opportunities.html">
+      <i class="ti ti-briefcase"></i>
+      Opportunities
+    </a>
+
+    <a href="messages.html">
+      <i class="ti ti-message"></i>
+      Messages
+    </a>
+
+    <a href="analytics.html">
+      <i class="ti ti-chart-bar"></i>
+      Analytics
+    </a>
+
+    <a href="feed.html">
+      <i class="ti ti-rss"></i>
+      Feed
+    </a>
+
+    <a href="blogs.html">
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+    
+
+    <a href="Premium.html" class="premium-link">
+
+      <i class="ti ti-crown"></i>
+
+      UPGRADE👑
+
+    </a>
+
+    <a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+  
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+
+  </div>
+
+</div>
   </div>
 
 </div>
@@ -51,109 +143,274 @@
 
 
 
-  <!-- COMMUNITY GRID -->
-
-  <div class="community-grid">
-
-
-    <!-- USER 1 -->
-
-    <div class="user-card">
-
-      <h3>Rahul Sharma</h3>
-      <p>Frontend Developer</p>
-
-      <button class="connect-btn" onclick="toggleConnect(this)">
-        Connect
-      </button>
-
-    </div>
-
-
-
-    <!-- USER 2 -->
-
-    <div class="user-card">
-
-      <h3>Priya Verma</h3>
-      <p>UI/UX Designer</p>
-
-      <button class="connect-btn" onclick="toggleConnect(this)">
-        Connect
-      </button>
-
-    </div>
-
-
-
-    <!-- USER 3 -->
-
-    <div class="user-card">
-
-      <h3>Aman Gupta</h3>
-      <p>Startup Founder</p>
-
-      <button class="connect-btn" onclick="toggleConnect(this)">
-        Connect
-      </button>
-
-    </div>
-
-
-
-    <!-- USER 4 -->
-
-    <div class="user-card">
-
-      <h3>Sneha Kapoor</h3>
-      <p>Marketing Expert</p>
-
-      <button class="connect-btn" onclick="toggleConnect(this)">
-        Connect
-      </button>
-
-    </div>
-
-  </div>
-
+<!-- TABS -->
+<div class="tabs">
+  <button id="allUsersBtn">All Users</button>
+  <button id="requestsBtn">Requests 🔔</button>
 </div>
+
+<!-- SEARCH (UPPER) -->
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="Search user name..." />
+</div>
+
+<!-- USERS GRID -->
+<div id="communityGrid" class="community-grid"></div>
+
+<!-- REQUESTS PANEL -->
+<div id="requests" style="display:none;"></div>
+
+
 
 
 
 <!-- JAVASCRIPT (IMPORTANT - ALWAYS BOTTOM) -->
+<script type="module">
 
-<script>
+import { db } from "./firebase.js";
 
-function toggleConnect(btn){
+import { 
+  collection, 
+  doc, 
+  onSnapshot,
+  updateDoc,
+  arrayUnion,
+  arrayRemove
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // already connected → go to messages
-  if(btn.dataset.state === "connected"){
 
-    window.location.href = "messages.html";
-    return;
+/* ================= TOAST ================= */
+function showToast(msg){
+  const toast = document.getElementById("toast");
+  toast.innerText = msg;
+  toast.style.display = "block";
 
-  }
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+}
 
-  // first click → connect
-  btn.innerText = "Message";
-  btn.style.background = "#22c55e";
 
-  btn.dataset.state = "connected";
+/* ================= USER ID ================= */
+const currentUserId = localStorage.getItem("uid");
 
-  alert("Connected successfully 🚀");
+
+/* ================= ELEMENTS ================= */
+const grid = document.getElementById("communityGrid");
+const requestBox = document.getElementById("requests");
+const searchInput = document.getElementById("searchInput");
+
+const allUsersBtn = document.getElementById("allUsersBtn");
+const requestsBtn = document.getElementById("requestsBtn");
+
+
+let allUsers = {};
+
+
+/* ================= TAB SYSTEM ================= */
+if(allUsersBtn && requestsBtn){
+
+  allUsersBtn.addEventListener("click", () => {
+    grid.style.display = "grid";
+    requestBox.style.display = "none";
+  });
+
+  requestsBtn.addEventListener("click", () => {
+    grid.style.display = "none";
+    requestBox.style.display = "block";
+  });
 
 }
 
+
+/* ================= LOAD USERS ================= */
+onSnapshot(collection(db, "users"), (snap) => {
+
+  grid.innerHTML = "";
+  allUsers = {};
+
+  snap.forEach(docSnap => {
+
+    const data = docSnap.data();
+    const id = docSnap.id;
+
+    allUsers[id] = data;
+
+    if(id === currentUserId) return;
+
+    createUserCard(id, data);
+
+  });
+
+});
+
+
+/* ================= USER CARD ================= */
+function createUserCard(id, data){
+
+  const card = document.createElement("div");
+  card.classList.add("user-card");
+
+  const isConnected = data.connections?.includes(currentUserId);
+  const isRequested = data.requests?.includes(currentUserId);
+
+  let buttonHTML = "";
+
+  // ✅ Connected → Message
+  if(isConnected){
+    buttonHTML = `
+      <button onclick="openChat('${id}')">
+        Message 💬
+      </button>
+    `;
+  }
+
+  // ⏳ Request Sent → Pending
+  else if(isRequested){
+    buttonHTML = `
+      <button disabled class="pending-btn">
+        Pending ⏳
+      </button>
+    `;
+  }
+
+  // ➕ Not connected → Connect
+  else {
+    buttonHTML = `
+      <button onclick="connectUser('${id}', this)">
+        Connect
+      </button>
+    `;
+  }
+
+  card.innerHTML = `
+    <h3>${data.name}</h3>
+    <p>${data.role}</p>
+    ${buttonHTML}
+  `;
+
+  grid.appendChild(card);
+}
+
+
+
+window.openChat = function(userId){
+  window.location.href = `messages.html?user=${userId}`;
+};
+
+
+/* ================= SEARCH ================= */
+if(searchInput){
+
+  searchInput.addEventListener("input", (e) => {
+
+    const value = e.target.value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    Object.keys(allUsers).forEach(id => {
+
+      const user = allUsers[id];
+
+      if(user.name.toLowerCase().includes(value)){
+        createUserCard(id, user);
+      }
+
+    });
+
+  });
+
+}
+
+
+/* ================= SEND REQUEST ================= */
+window.connectUser = async function(userId, btn){
+
+  const userRef = doc(db, "users", userId);
+
+  await updateDoc(userRef, {
+    requests: arrayUnion(currentUserId)
+  });
+
+  // UI instantly change
+  btn.innerText = "Pending ⏳";
+  btn.disabled = true;
+  btn.classList.add("pending-btn");
+
+  showToast("Request Sent 🚀");
+
+};
+
+
+/* ================= LOAD REQUESTS ================= */
+const myRef = doc(db, "users", currentUserId);
+
+onSnapshot(myRef, (snap) => {
+
+  if(!snap.exists()) return;
+
+  const data = snap.data();
+
+  if(!requestBox) return;
+
+  requestBox.innerHTML = "";
+
+  if(data.requests && data.requests.length > 0){
+
+    data.requests.forEach(uid => {
+
+      const div = document.createElement("div");
+      div.classList.add("request-card");
+
+      div.innerHTML = `
+        <p><b>${uid}</b> sent you a request</p>
+        <button onclick="acceptRequest('${uid}')">Accept</button>
+      `;
+
+      requestBox.appendChild(div);
+
+    });
+
+  } else {
+    requestBox.innerHTML = "<p>No requests yet</p>";
+  }
+
+});
+
+
+/* ================= ACCEPT REQUEST ================= */
+window.acceptRequest = async function(senderId){
+
+  const myRef = doc(db, "users", currentUserId);
+  const senderRef = doc(db, "users", senderId);
+
+  await updateDoc(myRef, {
+    requests: arrayRemove(senderId),
+    connections: arrayUnion(senderId)
+  });
+
+  await updateDoc(senderRef, {
+    connections: arrayUnion(currentUserId)
+  });
+
+  showToast("Connected 🎉");
+
+};
+
+
+/* ================= LOGOUT ================= */
+document.getElementById("logoutBtn")
+.addEventListener("click", (e) => {
+
+  e.preventDefault();
+
+  localStorage.clear();
+  sessionStorage.clear();
+
+  window.location.href = "login.html";
+
+});
+
 </script>
-<footer class="site-credit">
-
-  <p>
-    Made by <b>Harsh</b> |
-    <a href="https://instagram.com/codeharsh0" target="_blank">
-      @codeharsh0
-    </a>
-  </p>
-
-</footer>
 </body>
 </html>

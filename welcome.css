@@ -1,0 +1,327 @@
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  overflow:hidden;
+
+  background:
+  linear-gradient(to bottom right,#e0f7ff,#c9f1ff,#b8e8ff);
+
+  color:#0f172a;
+}
+
+
+/* =========================
+   ANIMATED BACKGROUND
+========================= */
+
+.bg-animation{
+  position:fixed;
+  width:100%;
+  height:100vh;
+  top:0;
+  left:0;
+  overflow:hidden;
+  z-index:-1;
+}
+
+.bg-animation span{
+  position:absolute;
+  display:block;
+  border-radius:50%;
+
+  background:rgba(14,165,233,0.12);
+
+  animation:animate 20s linear infinite;
+
+  bottom:-150px;
+}
+
+.bg-animation span:nth-child(1){
+  left:10%;
+  width:120px;
+  height:120px;
+  animation-duration:18s;
+}
+
+.bg-animation span:nth-child(2){
+  left:30%;
+  width:180px;
+  height:180px;
+  animation-duration:25s;
+}
+
+.bg-animation span:nth-child(3){
+  left:50%;
+  width:100px;
+  height:100px;
+  animation-duration:15s;
+}
+
+.bg-animation span:nth-child(4){
+  left:70%;
+  width:220px;
+  height:220px;
+  animation-duration:30s;
+}
+
+.bg-animation span:nth-child(5){
+  left:90%;
+  width:140px;
+  height:140px;
+  animation-duration:22s;
+}
+
+@keyframes animate{
+
+  0%{
+    transform:translateY(0) rotate(0deg);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-1200px) rotate(720deg);
+    opacity:0;
+  }
+
+}
+
+
+/* =========================
+   WELCOME PAGE
+========================= */
+
+.welcome-page{
+  width:100%;
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.welcome-card{
+
+  width:100%;
+  max-width:700px;
+
+  background:rgba(255,255,255,0.35);
+
+  border:1px solid rgba(255,255,255,0.4);
+
+  backdrop-filter:blur(18px);
+
+  padding:60px;
+
+  border-radius:32px;
+
+  text-align:center;
+
+  box-shadow:
+  0 15px 50px rgba(0,0,0,0.08);
+
+  animation:cardFade 1s ease;
+}
+
+@keyframes cardFade{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+
+/* =========================
+   BADGE
+========================= */
+
+.welcome-badge{
+
+  display:inline-block;
+
+  background:rgba(14,165,233,0.12);
+
+  color:#0284c7;
+
+  padding:12px 20px;
+
+  border-radius:50px;
+
+  font-size:14px;
+
+  margin-bottom:25px;
+
+  border:1px solid rgba(14,165,233,0.2);
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.welcome-card h1{
+
+  font-size:64px;
+
+  font-weight:800;
+
+  margin-bottom:20px;
+
+  line-height:1.1;
+
+  color:#0f172a;
+}
+
+.welcome-card h1 span{
+  color:#0ea5e9;
+}
+
+
+/* =========================
+   PARAGRAPH
+========================= */
+
+.welcome-card p{
+
+  font-size:18px;
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-bottom:40px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.welcome-buttons{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.primary-btn{
+
+  text-decoration:none;
+
+  background:
+  linear-gradient(to right,#0ea5e9,#38bdf8);
+
+  color:white;
+
+  padding:16px 30px;
+
+  border-radius:16px;
+
+  font-weight:600;
+
+  transition:0.3s;
+}
+
+.primary-btn:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:0 12px 30px rgba(14,165,233,0.25);
+}
+
+
+.secondary-btn{
+
+  text-decoration:none;
+
+  background:rgba(255,255,255,0.5);
+
+  color:#0f172a;
+
+  padding:16px 30px;
+
+  border-radius:16px;
+
+  font-weight:600;
+
+  transition:0.3s;
+}
+
+.secondary-btn:hover{
+
+  background:rgba(255,255,255,0.75);
+
+  transform:translateY(-4px);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-credit{
+
+  position:fixed;
+
+  bottom:18px;
+
+  width:100%;
+
+  text-align:center;
+
+  color:#475569;
+
+  font-size:14px;
+}
+
+.site-credit a{
+  color:#0284c7;
+  text-decoration:none;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+  .welcome-card{
+    padding:40px 25px;
+  }
+
+  .welcome-card h1{
+    font-size:42px;
+  }
+
+  .welcome-card p{
+    font-size:16px;
+  }
+
+}

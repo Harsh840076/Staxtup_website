@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Projects | STAXTUP</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="dashboard.css">
+
+<link rel="stylesheet"
+href="project.css">
+
+<link rel="stylesheet"
+href="color_themes.css">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+  <button class="menu-toggle">
+  ☰
+</button>
+
+  <!-- SIDEBAR -->
+
+<div class="sidebar">
+
+
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
+  </div>
+
+  <a href="dashboard.html" >
+    <i class="ti ti-home"></i>
+    Dashboard
+  </a>
+  <a href="profile_page.html">
+  <i class="ti ti-user"></i>
+  Profile
+</a>
+
+<a href="projects.html" class="active" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+  <a href="community.html">
+    <i class="ti ti-users"></i>
+    Community
+  </a>
+
+  <a href="opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="messages.html">
+    <i class="ti ti-message"></i>
+    Messages
+  </a>
+
+  <a href="analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+  <a href="./feed.html">
+  <i class="ti ti-rss"></i>
+  Feed
+</a>
+
+<a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+    </a>
+
+  <!-- PREMIUM OPTION -->
+
+<a href="Premium.html" class="premium-link">
+
+  <i class="ti ti-crown"></i>
+
+  UPGRADE👑
+
+</a>
+
+<a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
+
+  
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="dashboard-main">
+
+  <!-- TOPBAR -->
+
+  <div class="dashboard-topbar">
+
+    <h1>🚀 Projects Hub</h1>
+
+    <a href="dashboard.html" class="secondary-btn">
+      Dashboard
+    </a>
+
+  </div>
+
+  <!-- STATS -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+
+      <i class="ti ti-folder"></i>
+
+      <h2 id="totalProjects">0</h2>
+
+      <p>Total Projects</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="ti ti-rocket"></i>
+
+      <h2 id="activeProjects">0</h2>
+
+      <p>Active Projects</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="ti ti-circle-check"></i>
+
+      <h2 id="completedProjects">0</h2>
+
+      <p>Completed Projects</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="ti ti-user"></i>
+
+      <h2 id="myProjects">0</h2>
+
+      <p>My Projects</p>
+
+    </div>
+
+  </div>
+
+  <!-- SEARCH -->
+
+  <div class="filter-box">
+
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="🔍 Search Projects..."
+    >
+
+  </div>
+
+  <!-- CREATE PROJECT -->
+
+  <div class="create-project-box">
+
+    <h2>Create New Project</h2>
+
+    <input
+      type="text"
+      id="projectTitle"
+      placeholder="Project Title"
+    >
+
+    <textarea
+      id="projectDescription"
+      placeholder="Project Description"
+      rows="4"
+    ></textarea>
+
+    <select id="projectCategory">
+
+      <option value="">
+        Select Category
+      </option>
+
+      <option>Web Development</option>
+
+      <option>Mobile App</option>
+
+      <option>AI / ML</option>
+
+      <option>Startup</option>
+
+      <option>Marketing</option>
+
+      <option>Design</option>
+
+      <option>Blockchain</option>
+
+    </select>
+
+    <input
+      type="number"
+      id="projectBudget"
+      placeholder="Budget"
+    >
+
+    <button onclick="createProject()">
+
+      Create Project
+
+    </button>
+
+  </div>
+
+  <!-- PROJECTS LIST -->
+
+  <div
+    class="projects-grid"
+    id="projectsContainer"
+  >
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  addDoc,
+  onSnapshot,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const projectsContainer =
+document.getElementById(
+  "projectsContainer"
+);
+
+let allProjects = [];
+
+/* =========================
+   CREATE PROJECT
+========================= */
+
+async function createProject(){
+
+  const title =
+  document.getElementById(
+    "projectTitle"
+  ).value.trim();
+
+  const description =
+  document.getElementById(
+    "projectDescription"
+  ).value.trim();
+
+  const category =
+  document.getElementById(
+    "projectCategory"
+  ).value;
+
+  const budget =
+  Number(
+    document.getElementById(
+      "projectBudget"
+    ).value
+  );
+
+  if(
+    !title ||
+    !description ||
+    !category
+  ){
+
+    alert(
+      "Please fill all fields"
+    );
+
+    return;
+
+  }
+
+  try{
+
+    await addDoc(
+      collection(db,"projects"),
+      {
+
+        title:
+        title,
+
+        description:
+        description,
+
+        category:
+        category,
+
+        budget:
+        budget,
+
+        ownerName:
+        "Harsh",
+
+        ownerId:
+        "user123",
+
+        status:
+        "Active",
+
+        membersCount:
+        1,
+
+        createdAt:
+        serverTimestamp()
+
+      }
+    );
+
+    alert(
+      "Project Created Successfully"
+    );
+
+    document.getElementById(
+      "projectTitle"
+    ).value = "";
+
+    document.getElementById(
+      "projectDescription"
+    ).value = "";
+
+    document.getElementById(
+      "projectCategory"
+    ).value = "";
+
+    document.getElementById(
+      "projectBudget"
+    ).value = "";
+
+  }
+  catch(err){
+
+    console.error(err);
+
+    alert(err.message);
+
+  }
+
+}
+
+window.createProject =
+createProject;
+
+/* =========================
+   LOAD PROJECTS
+========================= */
+
+onSnapshot(
+  collection(db,"projects"),
+  (snapshot)=>{
+
+    allProjects = [];
+
+    let activeCount = 0;
+    let completedCount = 0;
+
+    snapshot.forEach((docSnap)=>{
+
+      const project = {
+
+        id:
+        docSnap.id,
+
+        ...docSnap.data()
+
+      };
+
+      allProjects.push(
+        project
+      );
+
+      if(
+        project.status ===
+        "Active"
+      ){
+
+        activeCount++;
+
+      }
+
+      if(
+        project.status ===
+        "Completed"
+      ){
+
+        completedCount++;
+
+      }
+
+    });
+
+    document.getElementById(
+      "totalProjects"
+    ).innerText =
+    allProjects.length;
+
+    document.getElementById(
+      "activeProjects"
+    ).innerText =
+    activeCount;
+
+    document.getElementById(
+      "completedProjects"
+    ).innerText =
+    completedCount;
+
+    document.getElementById(
+      "myProjects"
+    ).innerText =
+    allProjects.filter(
+      project =>
+      project.ownerName ===
+      "Harsh"
+    ).length;
+
+    renderProjects(
+      allProjects
+    );
+
+  }
+);
+
+/* =========================
+   SEARCH PROJECTS
+========================= */
+
+document
+.getElementById(
+  "searchInput"
+)
+.addEventListener(
+  "input",
+  (e)=>{
+
+    const value =
+    e.target.value
+    .toLowerCase();
+
+    const filtered =
+    allProjects.filter(
+      project =>
+
+      project.title
+      .toLowerCase()
+      .includes(value)
+
+    );
+
+    renderProjects(
+      filtered
+    );
+
+  }
+);
+
+/* =========================
+   RENDER PROJECTS
+========================= */
+
+function renderProjects(
+  projects
+){
+
+  projectsContainer
+  .innerHTML = "";
+
+  if(
+    projects.length === 0
+  ){
+
+    projectsContainer
+    .innerHTML =
+
+    `
+      <div class="project-card">
+
+        <h3>
+          No Projects Found
+        </h3>
+
+      </div>
+    `;
+
+    return;
+
+  }
+
+  projects.forEach(
+    (project)=>{
+
+      projectsContainer
+      .innerHTML +=
+
+      `
+
+      <div class="project-card">
+
+        <h3>
+          🚀 ${project.title}
+        </h3>
+
+        <p>
+          ${project.description}
+        </p>
+
+        <div class="project-meta">
+
+          <span>
+            ${project.category}
+          </span>
+
+          <span>
+            ₹${project.budget}
+          </span>
+
+        </div>
+
+        <div
+          class="project-status">
+
+          ${project.status}
+
+        </div>
+
+        <button
+          class="project-btn">
+
+          View Project
+
+        </button>
+
+      </div>
+
+      `;
+
+    });
+
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+const logoutBtn =
+document.getElementById(
+  "logoutBtn"
+);
+
+if(logoutBtn){
+
+  logoutBtn
+  .addEventListener(
+    "click",
+    (e)=>{
+
+      e.preventDefault();
+
+      localStorage.clear();
+
+      sessionStorage.clear();
+
+      window.location.href =
+      "login.html";
+
+    }
+  );
+
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer class="site-credit">
+
+  <p>
+    Made by <b>Harsh</b> |
+    <a href="https://instagram.com/codeharsh0" target="_blank">
+      @codeharsh0
+    </a>
+  </p>
+
+</footer>
+</body>
+</html>

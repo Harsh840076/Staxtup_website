@@ -1,0 +1,393 @@
+<!-- admin-dashboard.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Dashboard | STAXTUP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="Admin_dashboard.css">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+☰
+</button>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <!-- LOGO IMAGE -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
+  </div>
+  <!-- MENU -->
+
+ <a href="admin_dashboard.html" class="active">
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+  <a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_blogs.html" >
+    <i class="ti ti-file-text"></i>
+    <span>Blogs</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html" >
+
+  <i class="ti ti-crown"></i>
+
+  Admin UPGRADE 👑
+
+</a>
+
+<a href="admin_subscriptions.html" >
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html" >
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+  <a href="admin_support.html" >
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+  <div class="topbar">
+
+    <h1>Admin Dashboard</h1>
+
+    <div class="admin-profile">
+      Admin
+    </div>
+
+  </div>
+
+  <div class="cards">
+
+  <div class="card">
+    <h2>Total Users</h2>
+    <p id="totalUsers">0</p>
+  </div>
+
+  <div class="card">
+    <h2>Premium Users</h2>
+    <p id="premiumUsers">0</p>
+  </div>
+
+  <div class="card">
+    <h2>Total Blogs</h2>
+    <p id="totalBlogs">0</p>
+  </div>
+
+  <div class="card">
+    <h2>Total Videos</h2>
+    <p id="totalVideos">0</p>
+  </div>
+
+  <div class="card">
+  <h2>Revenue</h2>
+  <p id="totalRevenue">₹0</p>
+</div>
+
+</div>
+
+  <!-- TABLE -->
+
+  <div class="table-section">
+
+  <h2>Recent Users</h2>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody id="recentUsersTable"></tbody>
+
+  </table>
+
+</div>
+
+  </div>
+
+</div>
+<div class="admin-update-section">
+
+  <div class="update-box">
+
+    <h2>Update Recent Activity</h2>
+
+    <textarea
+      id="activityInput"
+      placeholder="Enter activities line by line">
+    </textarea>
+
+    <button onclick="saveActivity()">
+      Save Activity
+    </button>
+
+  </div>
+
+  <div class="update-box">
+
+    <h2>Update Events</h2>
+
+    <textarea
+      id="eventInput"
+      placeholder="Enter events line by line">
+    </textarea>
+
+    <button onclick="saveEvents()">
+      Save Events
+    </button>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  onSnapshot,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================
+   TOTAL USERS
+========================= */
+
+onSnapshot(
+  collection(db, "users"),
+  (snapshot) => {
+
+    document.getElementById(
+      "totalUsers"
+    ).innerText = snapshot.size;
+
+    const table =
+    document.getElementById(
+      "recentUsersTable"
+    );
+
+    table.innerHTML = "";
+
+    snapshot.forEach(docSnap => {
+
+      const user = docSnap.data();
+
+      table.innerHTML += `
+        <tr>
+          <td>${user.name || "-"}</td>
+          <td>${user.email || "-"}</td>
+          <td>Active</td>
+        </tr>
+      `;
+
+    });
+
+  }
+);
+
+/* =========================
+   PREMIUM USERS
+========================= */
+
+onSnapshot(
+  collection(db, "subscriptions"),
+  (snapshot) => {
+
+    document.getElementById(
+      "premiumUsers"
+    ).innerText = snapshot.size;
+
+  }
+);
+
+/* =========================
+   BLOGS
+========================= */
+
+onSnapshot(
+  collection(db, "blogs"),
+  (snapshot) => {
+
+    document.getElementById(
+      "totalBlogs"
+    ).innerText = snapshot.size;
+
+  }
+);
+
+/* =========================
+   VIDEOS
+========================= */
+
+onSnapshot(
+  collection(db, "videos"),
+  (snapshot) => {
+
+    document.getElementById(
+      "totalVideos"
+    ).innerText = snapshot.size;
+
+  }
+);
+
+/* =========================
+   SAVE RECENT ACTIVITY
+========================= */
+
+async function saveActivity() {
+
+  const text =
+  document.getElementById(
+    "activityInput"
+  ).value.trim();
+
+  if (!text) {
+    alert("Please enter activity text");
+    return;
+  }
+
+  try {
+
+    await setDoc(
+      doc(db, "websiteData", "recentActivity"),
+      {
+        activity: text,
+        updatedAt: Date.now()
+      }
+    );
+
+    
+
+  } catch (err) {
+
+    console.error(err);
+    alert(err.message);
+
+  }
+
+}
+
+/* =========================
+   SAVE EVENTS
+========================= */
+
+async function saveEvents() {
+
+  const text =
+  document.getElementById(
+    "eventInput"
+  ).value.trim();
+
+  if (!text) {
+    alert("Please enter event text");
+    return;
+  }
+
+  try {
+
+    await setDoc(
+      doc(db, "websiteData", "upcomingEvents"),
+      {
+        events: text,
+        updatedAt: Date.now()
+      }
+    );
+
+    
+
+  } catch (err) {
+
+    console.error(err);
+    alert(err.message);
+
+  }
+
+}
+
+/* =========================
+   GLOBAL FUNCTIONS
+========================= */
+
+window.saveActivity = saveActivity;
+window.saveEvents = saveEvents;
+
+</script>
+
+</body>
+</html>

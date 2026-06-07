@@ -1,0 +1,463 @@
+/* =========================
+   ADMIN USERS PAGE CSS
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    display:flex;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+      135deg,
+      #dfefff 0%,
+      #cfe7ff 25%,
+      #c5e2ff 50%,
+      #b6dbff 75%,
+      #a8d4ff 100%
+    );
+
+    overflow-x:hidden;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+    width:270px;
+    height:100vh;
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    padding:30px 20px;
+
+    background:
+    rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(20px);
+
+    border-right:
+    1px solid rgba(255,255,255,0.35);
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* LOGO */
+
+.logo-image{
+
+    display:flex;
+    justify-content:center;
+
+    margin-bottom:40px;
+}
+
+.logo-image img{
+
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:white;
+
+    padding:4px;
+
+    border:4px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+    0 8px 20px rgba(37,99,235,0.15);
+}
+
+/* SIDEBAR LINKS */
+
+.sidebar a{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    padding:16px 18px;
+
+    margin-bottom:12px;
+
+    border-radius:18px;
+
+    text-decoration:none;
+
+    color:#475569;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:0.3s ease;
+}
+
+.sidebar a i{
+    font-size:22px;
+}
+
+/* HOVER */
+
+.sidebar a:hover{
+
+    background:
+    rgba(59,130,246,0.12);
+
+    color:#2563eb;
+
+    transform:translateX(4px);
+}
+
+/* ACTIVE LINK */
+
+.sidebar a.active{
+
+    background:
+    linear-gradient(
+      90deg,
+      #43b3f5,
+      #1f8fff
+    );
+
+    color:white;
+
+    box-shadow:
+    0 10px 25px rgba(59,130,246,0.25);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+
+    margin-left:270px;
+
+    width:calc(100% - 270px);
+
+    padding:35px;
+}
+
+/* TOPBAR */
+
+.topbar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:35px;
+}
+
+.topbar h1{
+
+    font-size:38px;
+    font-weight:800;
+
+    color:#1e293b;
+}
+
+/* ADD USER BUTTON */
+
+.add-user-btn{
+
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+      90deg,
+      #43b3f5,
+      #1f8fff
+    );
+
+    color:white;
+
+    font-size:15px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 10px 25px rgba(59,130,246,0.25);
+
+    transition:0.3s;
+}
+
+.add-user-btn:hover{
+
+    transform:translateY(-3px);
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+
+.table-container{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    padding:28px;
+
+    border-radius:28px;
+
+    background:
+    rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(18px);
+
+    border:
+    1px solid rgba(255,255,255,0.35);
+
+    box-shadow:
+    0 8px 25px rgba(31,90,255,0.08);
+}
+
+/* TABLE */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+table tr{
+
+    border-bottom:
+    1px solid rgba(148,163,184,0.2);
+}
+
+table th{
+
+    text-align:left;
+
+    padding:20px;
+
+    color:#1d8fff;
+
+    font-size:16px;
+}
+
+table td{
+
+    padding:20px;
+
+    color:#475569;
+
+    font-size:15px;
+}
+
+/* STATUS */
+
+.active-status{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    background:#dcfce7;
+
+    color:#16a34a;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.banned-status{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    background:#fee2e2;
+
+    color:#dc2626;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+/* BUTTONS */
+
+.ban-btn,
+.unban-btn,
+.delete-btn{
+
+    border:none;
+
+    padding:10px 16px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:13px;
+    font-weight:700;
+
+    margin-right:8px;
+
+    transition:0.3s;
+}
+
+/* BAN */
+
+.ban-btn{
+
+    background:#facc15;
+
+    color:#713f12;
+}
+
+/* UNBAN */
+
+.unban-btn{
+
+    background:#4ade80;
+
+    color:white;
+}
+
+/* DELETE */
+
+.delete-btn{
+
+    background:#ef4444;
+
+    color:white;
+}
+
+/* HOVER */
+
+.ban-btn:hover,
+.unban-btn:hover,
+.delete-btn:hover{
+
+    transform:translateY(-2px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    .sidebar{
+        width:90px;
+        padding:25px 10px;
+    }
+
+    .sidebar a{
+
+        justify-content:center;
+
+        font-size:0;
+    }
+
+    .sidebar a i{
+        font-size:24px;
+    }
+
+    .main-content{
+
+        margin-left:90px;
+
+        width:calc(100% - 90px);
+    }
+
+    .topbar{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+        gap:20px;
+    }
+}
+
+@media(max-width:600px){
+
+    .main-content{
+        padding:20px;
+    }
+
+    .topbar h1{
+        font-size:28px;
+    }
+
+    table th,
+    table td{
+        padding:14px;
+    }
+}
+
+
+
+.sidebar{
+
+  width:270px;
+  height:100vh;
+
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:25px 18px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:rgba(255,255,255,0.28);
+
+  backdrop-filter:blur(18px);
+
+  border-right:1px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+  0 8px 30px rgba(0,0,0,0.08);
+
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* MOBILE SIDEBAR FIX */
+@media (max-width: 900px) {
+  .sidebar {
+    left: -270px;
+    transition: 0.3s ease;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .dashboard-main {
+    margin-left: 0;
+  }
+}

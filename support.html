@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Support</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+</head>
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+
+  background:#d7e9f5;
+
+  color:#0f172a;
+
+  overflow-x:hidden;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+
+  width:270px;
+
+  height:100vh;
+
+  position:fixed;
+
+  left:0;
+  top:0;
+
+  background:#dbeaf5;
+
+  padding:28px 18px;
+
+  border-right:1px solid #c8dceb;
+
+  display:flex;
+
+  flex-direction:column;
+
+  overflow-y:auto;
+
+  overflow-x:hidden;
+
+  z-index:1000;
+}
+
+/* SCROLLBAR */
+
+.sidebar::-webkit-scrollbar{
+
+  width:6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+  background:#8ec9f5;
+
+  border-radius:20px;
+}
+
+/* LOGO */
+
+.logo-image{
+
+  display:flex;
+
+  justify-content:center;
+
+  margin-bottom:40px;
+}
+
+.logo-image img{
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:5px solid white;
+}
+
+/* LINKS */
+
+.sidebar a{
+
+  text-decoration:none;
+
+  color:#334155;
+
+  font-size:17px;
+
+  font-weight:700;
+
+  padding:18px 22px;
+
+  border-radius:20px;
+
+  margin-bottom:14px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  transition:0.3s;
+}
+
+.sidebar a i{
+
+  font-size:23px;
+}
+
+.sidebar a:hover{
+
+  background:#cfe2f3;
+
+  transform:translateX(4px);
+}
+
+.sidebar a.active{
+
+  background:linear-gradient(
+    135deg,
+    #0ea5e9,
+    #0284c7
+  );
+
+  color:white;
+}
+
+/* PREMIUM */
+
+.premium-link{
+
+  margin-top:auto;
+
+  background:linear-gradient(
+    135deg,
+    #f59e0b,
+    #f97316
+  );
+
+  color:white !important;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+
+  margin-left:270px;
+
+  padding:50px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+  margin-bottom:40px;
+}
+
+.hero h1{
+
+  font-size:58px;
+
+  font-weight:800;
+
+  margin-bottom:18px;
+}
+
+.hero span{
+
+  color:#0284c7;
+}
+
+.hero p{
+
+  max-width:750px;
+
+  color:#475569;
+
+  line-height:1.8;
+
+  font-size:18px;
+}
+
+/* ================= SUPPORT GRID ================= */
+
+.support-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(320px,1fr));
+
+  gap:30px;
+
+  margin-bottom:40px;
+}
+
+/* CARD */
+
+.support-card{
+
+  background:#edf6fc;
+
+  border-radius:28px;
+
+  padding:35px;
+
+  border:1px solid #d7e7f2;
+
+  box-shadow:
+  0 8px 25px rgba(0,0,0,0.05);
+
+  transition:0.3s;
+}
+
+.support-card:hover{
+
+  transform:translateY(-8px);
+}
+
+.support-card i{
+
+  font-size:55px;
+
+  color:#0284c7;
+
+  margin-bottom:20px;
+}
+
+.support-card h2{
+
+  font-size:28px;
+
+  margin-bottom:16px;
+}
+
+.support-card p{
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-bottom:22px;
+}
+
+/* BUTTON */
+
+.support-btn{
+
+  border:none;
+
+  padding:14px 22px;
+
+  border-radius:16px;
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.support-btn:hover{
+
+  transform:scale(1.04);
+}
+
+/* ================= TICKET FORM ================= */
+
+.ticket-box{
+
+  background:#edf6fc;
+
+  border-radius:30px;
+
+  padding:40px;
+
+  border:1px solid #d7e7f2;
+
+  box-shadow:
+  0 8px 25px rgba(0,0,0,0.05);
+}
+
+.ticket-box h2{
+
+  font-size:36px;
+
+  margin-bottom:25px;
+}
+
+/* INPUTS */
+
+.input-group{
+
+  margin-bottom:22px;
+}
+
+.input-group label{
+
+  display:block;
+
+  margin-bottom:10px;
+
+  font-weight:700;
+}
+
+.input-group input,
+.input-group textarea{
+
+  width:100%;
+
+  border:none;
+
+  outline:none;
+
+  padding:18px;
+
+  border-radius:18px;
+
+  background:white;
+
+  font-size:15px;
+
+  color:#0f172a;
+}
+
+.input-group textarea{
+
+  resize:none;
+
+  height:180px;
+}
+
+/* SUBMIT */
+
+.submit-btn{
+
+  width:100%;
+
+  border:none;
+
+  padding:18px;
+
+  border-radius:18px;
+
+  background:linear-gradient(
+    135deg,
+    #0ea5e9,
+    #0284c7
+  );
+
+  color:white;
+
+  font-size:17px;
+
+  font-weight:800;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.submit-btn:hover{
+
+  transform:scale(1.02);
+}
+
+/* ================= MOBILE ================= */
+
+
+
+
+/* MOBILE TOGGLE FIX */
+
+
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* MOBILE SIDEBAR FIX */
+@media (max-width:900px){
+
+  .sidebar{
+    left:-270px;
+    transition:0.3s ease;
+  }
+
+  .sidebar.active{
+    left:0;
+  }
+
+  .main{
+    margin-left:0 !important;
+    width:100% !important;
+    padding:80px 20px 20px !important;
+  }
+
+  .hero h1{
+    font-size:38px;
+  }
+
+  .support-grid{
+    grid-template-columns:1fr;
+  }
+
+  .ticket-box{
+    padding:25px;
+  }
+
+}
+
+
+.menu-toggle{
+  display:none;
+  position:fixed;
+  top:15px;
+  left:15px;
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:12px;
+  background:white;
+  font-size:22px;
+  cursor:pointer;
+  z-index:10000;
+}
+
+@media(max-width:900px){
+  .menu-toggle{
+    display:block;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+  ☰
+</button>
+
+  
+<!-- SIDEBAR -->
+
+<div class="sidebar" >
+
+  <div class="logo-image">
+    <img src="assets/logo.png">
+  </div>
+
+   <a href="dashboard.html">
+      <i class="ti ti-home"></i>
+      Dashboard
+    </a>
+
+    <a href="profile_page.html">
+      <i class="ti ti-user"></i>
+      Profile
+    </a>
+
+    <a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+    <a href="community.html">
+      <i class="ti ti-users"></i>
+      Community
+    </a>
+
+    <a href="opportunities.html">
+      <i class="ti ti-briefcase"></i>
+      Opportunities
+    </a>
+
+    <a href="messages.html">
+      <i class="ti ti-message"></i>
+      Messages
+    </a>
+
+    <a href="analytics.html">
+      <i class="ti ti-chart-bar"></i>
+      Analytics
+    </a>
+
+    <a href="feed.html">
+      <i class="ti ti-rss"></i>
+      Feed
+    </a>
+
+    <a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+    </a>
+
+    <a href="Premium.html" class="premium-link">
+
+      <i class="ti ti-crown"></i>
+
+      UPGRADE👑
+    </a> 
+
+    <a href="support.html" class="active">
+     <i class="ti ti-headset"></i>
+     Support
+    </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
+    </a>
+
+  </div>
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <h1>
+      Need <span>Support?</span>
+    </h1>
+
+    <p>
+
+      Contact the STAXTUP support team for
+      technical issues, startup guidance,
+      billing problems and platform help.
+
+    </p>
+
+  </div>
+
+  <!-- SUPPORT GRID -->
+
+  <div class="support-grid">
+
+    <!-- CARD -->
+
+    <div class="support-card">
+
+      <i class="ti ti-message-circle"></i>
+
+      <h2>Live Chat</h2>
+
+      <p>
+
+        Chat instantly with our support
+        team and get quick assistance.
+
+      </p>
+
+      <button class="support-btn">
+        Start Chat
+      </button>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="support-card">
+
+      <i class="ti ti-mail"></i>
+
+      <h2>Email Support</h2>
+
+      <p>
+
+        Send your detailed issue and
+        receive support from our experts.
+
+      </p>
+
+      <button class="support-btn">
+        Send Email
+      </button>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="support-card">
+
+      <i class="ti ti-phone"></i>
+
+      <h2>Call Support</h2>
+
+      <p>
+
+        Connect with our support team
+        directly for urgent help.
+
+      </p>
+
+      <button class="support-btn">
+        Call Now
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- TICKET FORM -->
+
+  <div class="ticket-box">
+
+    <h2>Create Support Ticket</h2>
+
+    <div class="input-group">
+
+      <label>Full Name</label>
+
+      <input type="text" placeholder="Enter your name">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Email Address</label>
+
+      <input type="email" placeholder="Enter your email">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Issue Title</label>
+
+      <input type="text" placeholder="Enter issue title">
+
+    </div>
+
+    <div class="input-group">
+
+      <label>Describe Issue</label>
+
+      <textarea placeholder="Explain your problem..."></textarea>
+
+    </div>
+
+    <button class="submit-btn">
+      Submit Ticket
+    </button>
+
+  </div>
+
+</div>
+
+
+
+<script type="module">
+
+/* ================= FIREBASE IMPORTS ================= */
+
+import { db, auth } from "./firebase.js";
+
+import {
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+/* ================= USER STATE ================= */
+
+let currentUser = null;
+
+
+/* ================= AUTH CHECK ================= */
+
+onAuthStateChanged(auth, (user) => {
+
+  if (user) {
+    currentUser = user.uid;
+    console.log("User logged in:", currentUser);
+  } else {
+    console.log("No user login");
+  }
+
+});
+
+
+/* ================= SUPPORT TICKET SUBMIT ================= */
+
+document.querySelector(".submit-btn").addEventListener("click", async (e) => {
+
+  e.preventDefault();
+
+  const name = document.querySelectorAll(".input-group input")[0].value.trim();
+  const email = document.querySelectorAll(".input-group input")[1].value.trim();
+  const title = document.querySelectorAll(".input-group input")[2].value.trim();
+  const message = document.querySelector(".input-group textarea").value.trim();
+
+  if (!name || !email || !title || !message) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+
+    await addDoc(collection(db, "support_tickets"), {
+
+      userId: currentUser || "guest",
+      name,
+      email,
+      title,
+      message,
+
+      status: "open",
+
+      createdAt: serverTimestamp()
+
+    });
+
+    alert("Support Ticket Submitted Successfully 🚀");
+
+    /* CLEAR FORM */
+
+    document.querySelectorAll(".input-group input").forEach(i => i.value = "");
+    document.querySelector(".input-group textarea").value = "";
+
+  } catch (err) {
+    console.error(err);
+    alert("Error submitting ticket");
+  }
+
+});
+
+
+/* ================= SUPPORT BUTTONS (CHAT / EMAIL / CALL) ================= */
+
+document.querySelectorAll(".support-btn").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    const text = btn.innerText;
+
+    if (text.includes("Chat")) {
+      alert("Live chat coming soon 🚀");
+    }
+
+    else if (text.includes("Email")) {
+      window.location.href = "mailto:support@staxtup.com";
+    }
+
+    else if (text.includes("Call")) {
+      window.location.href = "tel:+911234567890";
+    }
+
+  });
+
+});
+
+
+
+
+
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click",(e)=>{
+
+  e.preventDefault();
+
+  localStorage.clear();
+  sessionStorage.clear();
+
+  window.location.href =
+  "login.html";
+
+});
+
+</script>
+
+</body>
+</html>

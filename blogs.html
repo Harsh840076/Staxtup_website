@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Blogs</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<style>
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+
+  background:#d7e9f5;
+
+  color:#0f172a;
+
+  min-height:100vh;
+
+  overflow-x:hidden;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+  width:270px;
+
+  height:100vh;
+
+  position:fixed;
+
+  left:0;
+  top:0;
+
+  background:#dbeaf5;
+
+  border-right:1px solid #c9dbe8;
+
+  padding:28px 18px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  overflow-y:auto;
+
+  overflow-x:hidden;
+
+  z-index:1000;
+}
+
+/* SCROLLBAR */
+
+.sidebar::-webkit-scrollbar{
+
+  width:5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+  background:#8ec9f5;
+
+  border-radius:20px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-image{
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  margin-bottom:40px;
+}
+
+.logo-image img{
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  padding:5px;
+
+  background:white;
+
+  border:5px solid white;
+
+  box-shadow:
+  0 6px 18px rgba(0,0,0,0.08);
+
+  transition:0.3s;
+}
+
+.logo-image img:hover{
+
+  transform:scale(1.05);
+}
+
+/* =========================
+   SIDEBAR LINKS
+========================= */
+
+.sidebar a{
+
+  text-decoration:none;
+
+  color:#334155;
+
+  font-size:17px;
+
+  font-weight:700;
+
+  padding:18px 22px;
+
+  border-radius:22px;
+
+  margin-bottom:14px;
+
+  transition:0.3s;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+}
+
+/* ICONS */
+
+.sidebar a i{
+
+  font-size:24px;
+}
+
+/* HOVER */
+
+.sidebar a:hover{
+
+  background:#cfe3f3;
+
+  color:#0f172a;
+
+  transform:translateX(4px);
+}
+
+/* ACTIVE */
+
+.sidebar a.active{
+
+  background:linear-gradient(
+    135deg,
+    #29a9ff,
+    #1d8fff
+  );
+
+  color:white;
+
+  box-shadow:
+  0 10px 25px rgba(29,143,255,0.25);
+}
+
+/* BLOG ACTIVE SPECIAL */
+
+.sidebar a.blog-active{
+
+  background:linear-gradient(
+    135deg,
+    #8b5cf6,
+    #7c3aed
+  );
+
+  color:white;
+
+  box-shadow:
+  0 10px 25px rgba(124,58,237,0.25);
+}
+
+/* PREMIUM */
+
+.premium-link{
+
+  margin-top:auto;
+
+  background:linear-gradient(
+    135deg,
+    #f59e0b,
+    #f97316
+  );
+
+  color:white !important;
+
+  font-weight:800;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+
+  margin-left:270px;
+
+  padding:70px 55px 30px;
+}
+
+.hero h1{
+
+  font-size:58px;
+
+  font-weight:800;
+
+  line-height:1.1;
+
+  margin-bottom:18px;
+
+  color:#0f172a;
+}
+
+.hero span{
+
+  color:#1d8fff;
+}
+
+.hero p{
+
+  max-width:760px;
+
+  font-size:19px;
+
+  line-height:1.8;
+
+  color:#475569;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box{
+
+  margin-left:270px;
+
+  padding:0 55px;
+
+  margin-bottom:35px;
+}
+
+.search{
+
+  width:100%;
+
+  max-width:720px;
+
+  padding:20px 24px;
+
+  border:none;
+
+  border-radius:22px;
+
+  background:white;
+
+  outline:none;
+
+  font-size:16px;
+
+  color:#0f172a;
+
+  box-shadow:
+  0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   BLOG GRID
+========================= */
+
+.blog-grid{
+
+  margin-left:270px;
+
+  padding:10px 55px 70px;
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(340px,1fr));
+
+  gap:30px;
+}
+
+/* =========================
+   BLOG CARD
+========================= */
+
+.blog-card{
+
+  background:#edf6fc;
+
+  border:1px solid #d9e8f2;
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  transition:0.3s;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.04);
+}
+
+.blog-card:hover{
+
+  transform:translateY(-8px);
+}
+
+/* IMAGE */
+
+.blog-image{
+
+  width:100%;
+
+  height:240px;
+
+  object-fit:cover;
+}
+
+/* CONTENT */
+
+.blog-content{
+
+  padding:25px;
+}
+
+/* CATEGORY */
+
+.blog-category{
+
+  display:inline-block;
+
+  padding:8px 16px;
+
+  border-radius:30px;
+
+  background:#dff2ff;
+
+  color:#0284c7;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  margin-bottom:16px;
+}
+
+/* TITLE */
+
+.blog-title{
+
+  font-size:28px;
+
+  font-weight:800;
+
+  margin-bottom:14px;
+
+  line-height:1.3;
+
+  color:#0f172a;
+}
+
+/* DESCRIPTION */
+
+.blog-desc{
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-bottom:25px;
+
+  font-size:16px;
+}
+
+/* FOOTER */
+
+.blog-footer{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+}
+
+/* BUTTON */
+
+.read-btn{
+
+  border:none;
+
+  padding:14px 22px;
+
+  border-radius:16px;
+
+  background:linear-gradient(
+    135deg,
+    #2ea8ff,
+    #1d8fff
+  );
+
+  color:white;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.read-btn:hover{
+
+  transform:scale(1.05);
+}
+
+/* LIKES */
+
+.likes{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  color:#475569;
+
+  font-weight:700;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+
+@media(max-width:600px){
+
+  .hero h1{
+
+    font-size:34px;
+  }
+
+  .blog-grid{
+
+    grid-template-columns:1fr;
+  }
+
+  .blog-title{
+
+    font-size:24px;
+  }
+}
+
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  z-index:9999;
+  overflow:auto;
+}
+
+.modal-box{
+  width:90%;
+  max-width:900px;
+  margin:40px auto;
+  background:#111827;
+  padding:25px;
+  border-radius:20px;
+  color:#fff;
+}
+
+.modal-image{
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+#closeBlogModal{
+  float:right;
+  font-size:32px;
+  cursor:pointer;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle{
+  display:none;
+  width:45px;
+  height:45px;
+  font-size:22px;
+  top:12px;
+  left:12px;
+  border:none;
+  border-radius:12px;
+  background:white;
+  position:fixed;
+  z-index:10000;
+}
+/* MOBILE */
+
+@media (max-width:900px){
+  .menu-toggle{
+    display:block;
+  }
+
+
+  .sidebar{
+    width:270px;
+    left:-270px;
+    transition:0.3s ease;
+    z-index:9999;
+  }
+
+  .sidebar.active{
+    left:0;
+  }
+
+  .sidebar a{
+    font-size:17px;
+    justify-content:flex-start;
+  }
+
+  .hero,
+  .search-box,
+  .blog-grid{
+    margin-left:0 !important;
+  }
+
+  .hero{
+    padding:80px 20px 20px;
+  }
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+  ☰
+</button>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="sidebar">
+
+  <!-- LOGO -->
+
+  <div class="logo-image">
+
+    <img src="assets/logo.png" alt="STAXTUP Logo">
+
+    <div class="logo-text">
+    
+  </div>
+
+  </div>
+
+  <!-- MENU -->
+
+  <a href="dashboard.html">
+
+    <i class="ti ti-home"></i>
+
+    <span>Dashboard</span>
+
+  </a>
+
+  <a href="profile_page.html">
+
+    <i class="ti ti-user"></i>
+
+    <span>Profile</span>
+
+  </a>
+
+  <a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+  <a href="community.html">
+
+    <i class="ti ti-users"></i>
+
+    <span>Community</span>
+
+  </a>
+
+  <a href="opportunities.html">
+
+    <i class="ti ti-briefcase"></i>
+
+    <span>Opportunities</span>
+
+  </a>
+
+  <a href="messages.html">
+
+    <i class="ti ti-message"></i>
+
+    <span>Messages</span>
+
+  </a>
+
+  <a href="analytics.html">
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Analytics</span>
+
+  </a>
+
+  <a href="feed.html">
+
+    <i class="ti ti-rss"></i>
+
+    <span>Feed</span>
+
+  </a>
+
+  <a href="blogs.html" class="active">
+
+    <i class="ti ti-file-text"></i>
+
+    <span>blogs</span>
+
+  </a>
+
+   <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+  <!-- PREMIUM -->
+
+  <a href="Premium.html" class="premium-link">
+
+    <i class="ti ti-crown"></i>
+
+    <span>UPGRADE 👑</span>
+
+  </a>
+
+  <a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+  
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+
+</div>
+
+<!-- ================= HERO ================= -->
+
+<div class="hero">
+
+  <h1>
+
+    Read Amazing <span>Startup Blogs</span>
+
+  </h1>
+
+  <p>
+
+    Explore startup strategies, AI innovations,
+    founder journeys, funding secrets and growth
+    case studies from the STAXTUP ecosystem.
+
+  </p>
+
+</div>
+
+<!-- ================= SEARCH ================= -->
+
+<div class="search-box">
+
+  <input
+  type="text"
+  class="search"
+  id="searchBlog"
+  placeholder="Search blogs...">
+
+</div>
+
+<!-- ================= BLOG GRID ================= -->
+
+<div class="blog-grid" id="blogGrid">
+</div>
+
+<!-- BLOG MODAL -->
+
+<div id="blogModal" class="modal">
+
+  <div class="modal-box">
+
+    <span id="closeBlogModal">&times;</span>
+
+    <img id="modalImage" class="modal-image">
+
+    <div id="modalCategory" class="blog-category"></div>
+
+    <h2 id="modalTitle"></h2>
+
+    <p id="modalAuthor"></p>
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================
+   BLOG LOADING
+========================= */
+
+const blogGrid =
+document.getElementById("blogGrid");
+
+let allBlogs = [];
+
+onSnapshot(
+  collection(db, "blogs"),
+  (snapshot) => {
+
+    allBlogs = [];
+    blogGrid.innerHTML = "";
+
+    if (snapshot.empty) {
+
+      blogGrid.innerHTML = `
+        <h3>No Blogs Available</h3>
+      `;
+
+      return;
+    }
+
+    snapshot.forEach((docSnap) => {
+
+      const blog = docSnap.data();
+
+      if (blog.status !== "approved")
+      return;
+
+      allBlogs.push({
+        id: docSnap.id,
+        ...blog
+      });
+
+      blogGrid.innerHTML += `
+
+      <div class="blog-card">
+
+        <img
+        src="${blog.imageUrl || 'https://via.placeholder.com/600x400'}"
+        class="blog-image">
+
+        <div class="blog-content">
+
+          <div class="blog-category">
+            ${blog.category || "General"}
+          </div>
+
+          <div class="blog-title">
+            ${blog.title || "Untitled Blog"}
+          </div>
+
+          <div class="blog-desc">
+            ${blog.description || ""}
+          </div>
+
+          <div class="blog-footer">
+
+            <button
+              class="read-btn"
+              data-id="${docSnap.id}">
+              Read Blog
+            </button>
+
+            <div class="likes">
+              ❤️ ${blog.likes || 0}
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+    attachReadButtons();
+
+  }
+);
+
+/* =========================
+   READ BLOG
+========================= */
+
+function attachReadButtons() {
+
+  document
+  .querySelectorAll(".read-btn")
+  .forEach(btn => {
+
+    btn.onclick = () => {
+
+      const blogId = btn.dataset.id;
+
+      const blog =
+      allBlogs.find(
+        b => b.id === blogId
+      );
+
+      if (!blog) return;
+
+      document.getElementById("modalImage").src =
+      blog.imageUrl || "";
+
+      document.getElementById("modalCategory").innerText =
+      blog.category || "General";
+
+      document.getElementById("modalTitle").innerText =
+      blog.title || "Untitled Blog";
+
+      document.getElementById("modalAuthor").innerText =
+      "By " + (blog.authorName || "Unknown");
+
+      document.getElementById("modalContent").innerText =
+      blog.content || "";
+
+      document.getElementById("blogModal").style.display =
+      "block";
+
+    };
+
+  });
+
+}
+
+document.getElementById("closeBlogModal").onclick = () => {
+  document.getElementById("blogModal").style.display = "none";
+};
+
+window.onclick = (e) => {
+  const modal = document.getElementById("blogModal");
+
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+};
+
+/* =========================
+   SEARCH BLOGS
+========================= */
+
+const search =
+document.getElementById("searchBlog");
+
+search.addEventListener(
+  "keyup",
+  () => {
+
+    const value =
+    search.value.toLowerCase();
+
+    document
+    .querySelectorAll(".blog-card")
+    .forEach(card => {
+
+      const text =
+      card.innerText.toLowerCase();
+
+      card.style.display =
+      text.includes(value)
+      ? "block"
+      : "none";
+
+    });
+
+  }
+);
+
+/* =========================
+   LOGOUT
+========================= */
+
+document
+.getElementById("logoutBtn")
+.addEventListener(
+  "click",
+  function(e){
+
+    e.preventDefault();
+
+    localStorage.clear();
+    sessionStorage.clear();
+
+    window.location.href =
+    "login.html";
+
+  }
+);
+
+const menuBtn =
+document.querySelector(".menu-toggle");
+
+const sidebar =
+document.querySelector(".sidebar");
+
+menuBtn.addEventListener(
+  "click",
+  () => {
+    sidebar.classList.toggle("active");
+  }
+);
+
+
+
+
+</script>
+
+
+</body>
+</html>

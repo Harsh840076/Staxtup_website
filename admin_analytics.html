@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Analytics | STAXTUP</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+ 
+  <!-- CSS -->
+
+  <link rel="stylesheet" href="admin_analytics.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+☰
+</button>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <!-- LOGO -->
+
+  <div class="logo-image">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!-- MENU -->
+
+  <a href="admin_dashboard.html">
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+  <a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html" class="active">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html">
+
+  <i class="ti ti-crown"></i>
+
+  Admin UPGRADE👑
+
+</a>
+
+<a href="admin_subscriptions.html" >
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html" >
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+ <a href="admin_support.html" >
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <h1>Analytics Overview</h1>
+
+    <button class="download-btn">
+      Download Report
+    </button>
+
+  </div>
+
+
+
+  <!-- STATS -->
+
+  <div class="stats-grid">
+
+  <div class="stat-card">
+    <i class="ti ti-users"></i>
+    <h2 id="users">0</h2>
+    <p>Total Users</p>
+  </div>
+
+  <div class="stat-card">
+    <i class="ti ti-file-text"></i>
+    <h2 id="posts">0</h2>
+    <p>Total Posts</p>
+  </div>
+
+  <div class="stat-card">
+    <i class="ti ti-briefcase"></i>
+    <h2 id="opportunities">0</h2>
+    <p>Opportunities</p>
+  </div>
+
+  <div class="stat-card">
+    <i class="ti ti-trending-up"></i>
+    <h2 id="growth">0</h2>
+    <p>Growth Rate</p>
+  </div>
+
+</div>
+
+
+
+  <!-- CHARTS -->
+
+  <div class="chart-card">
+  <h3>User Growth</h3>
+  <canvas id="userChart"></canvas>
+</div>
+
+
+
+    <!-- ACTIVITY -->
+
+    <div class="chart-card">
+
+      <h3>Platform Activity</h3>
+
+      <ul class="activity-list">
+
+        <li>🚀 1.2K New Users Joined</li>
+        <li>💼 350 New Opportunities Posted</li>
+        <li>📈 Platform Traffic Increased by 32%</li>
+        <li>🔥 9K Messages Sent Today</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ================= CHART ================= */
+
+let chart;
+
+function createChart(data){
+
+  const ctx =
+  document.getElementById(
+    "userChart"
+  );
+
+  if(chart){
+    chart.destroy();
+  }
+
+  chart = new Chart(ctx,{
+
+    type:"line",
+
+    data:{
+
+      labels:[
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+
+      datasets:[{
+
+        label:"Platform Growth",
+
+        data:[
+
+          data.users * 0.6,
+          data.users * 0.7,
+          data.users * 0.8,
+          data.users * 0.9,
+          data.users
+
+        ],
+
+        borderColor:"#3b82f6",
+
+        backgroundColor:
+        "rgba(59,130,246,0.2)",
+
+        fill:true,
+
+        tension:0.4
+
+      }]
+
+    },
+
+    options:{
+
+      responsive:true,
+
+      maintainAspectRatio:false,
+
+      plugins:{
+        legend:{
+          display:false
+        }
+      }
+
+    }
+
+  });
+
+}
+
+/* ================= COUNTS ================= */
+
+let totalUsers = 0;
+let totalPosts = 0;
+let totalOpportunities = 0;
+
+/* ================= UPDATE DASHBOARD ================= */
+
+function updateDashboard(){
+
+  document.getElementById(
+    "users"
+  ).innerText =
+  format(totalUsers);
+
+  document.getElementById(
+    "posts"
+  ).innerText =
+  format(totalPosts);
+
+  document.getElementById(
+    "opportunities"
+  ).innerText =
+  format(totalOpportunities);
+
+  const growth =
+
+  totalUsers > 0
+
+  ? Math.round(
+      (totalPosts /
+      totalUsers) * 100
+    )
+
+  : 0;
+
+  document.getElementById(
+    "growth"
+  ).innerText =
+  growth + "%";
+
+  createChart({
+
+    users:
+    totalUsers
+
+  });
+
+}
+
+/* ================= USERS ================= */
+
+onSnapshot(
+
+  collection(
+    db,
+    "users"
+  ),
+
+  (snapshot)=>{
+
+    totalUsers =
+    snapshot.size;
+
+    updateDashboard();
+
+  }
+
+);
+
+/* ================= POSTS ================= */
+
+onSnapshot(
+
+  collection(
+    db,
+    "posts"
+  ),
+
+  (snapshot)=>{
+
+    totalPosts =
+    snapshot.size;
+
+    updateDashboard();
+
+  }
+
+);
+
+/* ================= OPPORTUNITIES ================= */
+
+onSnapshot(
+
+  collection(
+    db,
+    "opportunities"
+  ),
+
+  (snapshot)=>{
+
+    totalOpportunities =
+    snapshot.size;
+
+    updateDashboard();
+
+  }
+
+);
+
+/* ================= FORMAT ================= */
+
+function format(num){
+
+  if(num >= 1000){
+
+    return (
+      num / 1000
+    ).toFixed(1) + "K+";
+
+  }
+
+  return num + "+";
+
+}
+
+/* ================= DOWNLOAD REPORT ================= */
+
+document
+.querySelector(
+  ".download-btn"
+)
+.addEventListener(
+  "click",
+  ()=>{
+
+    const report =
+
+`STAXTUP Analytics Report
+
+Total Users: ${totalUsers}
+
+Total Posts: ${totalPosts}
+
+Total Opportunities: ${totalOpportunities}
+
+Growth Rate:
+${document.getElementById("growth").innerText}
+
+Generated:
+${new Date().toLocaleString()}
+`;
+
+    const blob =
+    new Blob(
+      [report],
+      {
+        type:
+        "text/plain"
+      }
+    );
+
+    const a =
+    document.createElement(
+      "a"
+    );
+
+    a.href =
+    URL.createObjectURL(
+      blob
+    );
+
+    a.download =
+    "staxutup-report.txt";
+
+    a.click();
+
+  }
+);
+
+/* ================= LOGOUT ================= */
+
+document
+.querySelector(
+  ".logout-btn"
+)
+?.addEventListener(
+  "click",
+  (e)=>{
+
+    e.preventDefault();
+
+    localStorage.clear();
+    sessionStorage.clear();
+
+    window.location.href =
+    "login.html";
+
+  }
+);
+
+</script>
+</body>
+</html>

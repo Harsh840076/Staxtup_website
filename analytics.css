@@ -1,0 +1,418 @@
+/* =========================================
+   RESET + BASE THEME
+========================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#dff4ff,#c8ebff,#b5e5ff);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+.analytics-page{
+  display:flex;
+  min-height:100vh;
+}
+
+/* =========================================
+   SIDEBAR (SAME ACROSS ALL PAGES)
+========================================= */
+
+.sidebar-links a{
+  text-decoration:none;
+  color:#0f172a;   /* SAME DARK COLOR EVERYWHERE */
+  font-weight:600;
+
+  padding:14px;
+  border-radius:14px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  transition:0.3s ease;
+}
+
+/* ICON COLOR FIX */
+.sidebar-links a i{
+  color:#0ea5e9;
+}
+
+/* HOVER */
+.sidebar-links a:hover{
+  background:rgba(255,255,255,0.4);
+  transform:translateX(6px);
+}
+
+/* ACTIVE PAGE FIX (IMPORTANT) */
+.sidebar-links a.active{
+  background:rgba(14,165,233,0.2);
+  color:#0f172a;
+  border-left:3px solid #0ea5e9;
+}
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.dashboard-main{
+  margin-left:260px;
+  width:100%;
+  padding:35px;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.dashboard-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.dashboard-topbar h1{
+  font-size:40px;
+  color:#0f172a;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.secondary-btn{
+  padding:12px 22px;
+  border-radius:14px;
+
+  background:rgba(255,255,255,0.35);
+  border:1px solid rgba(255,255,255,0.4);
+
+  color:#0f172a;
+  font-weight:600;
+  text-decoration:none;
+
+  transition:0.3s ease;
+}
+
+.secondary-btn:hover{
+  background:rgba(255,255,255,0.6);
+  transform:translateY(-3px);
+}
+
+/* =========================================
+   ANALYTICS GRID
+========================================= */
+
+.analytics-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.analytics-card{
+  padding:30px;
+  border-radius:25px;
+
+  background:rgba(255,255,255,0.28);
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.4);
+
+  text-align:center;
+
+  transition:0.3s ease;
+}
+
+.analytics-card:hover{
+  transform:translateY(-8px);
+}
+
+.analytics-card h2{
+  font-size:34px;
+  color:#0f172a;
+  margin-bottom:10px;
+}
+
+.analytics-card p{
+  color:#64748b;
+}
+
+/* =========================================
+   GRAPH BOX
+========================================= */
+
+.graph-box{
+  margin-top:35px;
+  padding:25px;
+
+  border-radius:25px;
+
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.4);
+}
+
+.graph-box h3{
+  margin-bottom:20px;
+  color:#0f172a;
+}
+
+/* BARS */
+
+.bar-container{
+  display:flex;
+  align-items:flex-end;
+  gap:15px;
+  height:200px;
+}
+
+.bar{
+  width:40px;
+  border-radius:12px;
+
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+  transition:0.3s ease;
+}
+
+.bar:hover{
+  transform:scaleY(1.1);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-credit{
+  text-align:center;
+  margin-top:40px;
+  color:#475569;
+}
+
+.site-credit a{
+  color:#0284c7;
+  font-weight:700;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+
+
+
+@media(max-width:600px){
+  .analytics-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard-topbar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+}
+
+/* LOGO CONTAINER */
+
+.logo-image{
+
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-bottom:35px;
+}
+
+/* LOGO IMAGE */
+
+.logo-image img{
+
+    width:85px;
+    height:85px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    display:block;
+
+    background:white;
+
+    padding:4px;
+
+    border:4px solid rgba(255,255,255,0.8);
+
+    box-shadow:
+    0 8px 20px rgba(37,99,235,0.18);
+
+    transition:0.3s ease;
+}
+
+/* HOVER */
+
+.logo-image img:hover{
+
+    transform:scale(1.05);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:270px;
+    height:100vh;
+
+    position:fixed;
+    left:0;
+    top:0;
+
+    padding:30px 20px;
+
+    display:flex;
+    flex-direction:column;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(20px);
+
+    border-right:1px solid rgba(255,255,255,0.35);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+/* SIDEBAR LINKS */
+
+.sidebar a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    width:100%;
+
+    padding:16px 18px;
+
+    margin-bottom:12px;
+
+    border-radius:16px;
+
+    text-decoration:none;
+
+    color:#475569;
+
+    font-size:17px;
+    font-weight:600;
+
+    transition:0.3s ease;
+}
+
+/* HOVER */
+
+.sidebar a:hover{
+
+    background:
+    rgba(59,130,246,0.12);
+
+    color:#2563eb;
+
+    transform:translateX(4px);
+}
+
+/* ACTIVE */
+
+.sidebar a.active{
+
+    background:
+    linear-gradient(
+      90deg,
+      #43b3f5,
+      #1f8fff
+    );
+
+    color:white;
+
+    box-shadow:
+    0 10px 25px rgba(59,130,246,0.25);
+}
+
+/* ICONS */
+
+.sidebar a i{
+
+    font-size:22px;
+}
+
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* MOBILE SIDEBAR FIX */
+@media (max-width:900px){
+
+  .sidebar{
+    left:-270px;
+    transition:.3s ease;
+    z-index:9999;
+  }
+
+  .sidebar.active{
+    left:0;
+  }
+
+  .dashboard-main{
+    margin-left:0;
+    width:100%;
+  }
+
+}
+
+
+
+
+@media (max-width:768px){
+
+  .dashboard-main{
+    margin-left:0;
+    padding:20px;
+  }
+
+  .dashboard-topbar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+
+  .dashboard-topbar h1{
+    font-size:28px;
+  }
+
+  .secondary-btn{
+    width:100%;
+    text-align:center;
+  }
+
+  .analytics-card{
+    padding:20px;
+  }
+
+  .analytics-card h2{
+    font-size:28px;
+  }
+
+}

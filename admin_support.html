@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Admin - Support Tickets</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+
+  background:linear-gradient(
+    135deg,
+    #dff7ff,
+    #c7ecff,
+    #b8e7ff,
+    #dff6ff
+  );
+
+  min-height:100vh;
+
+  display:flex;
+
+  color:#0f172a;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+
+  width:270px;
+  height:100vh;
+
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:25px 18px;
+
+  background:rgba(255,255,255,0.28);
+
+  backdrop-filter:blur(18px);
+
+  border-right:1px solid rgba(255,255,255,0.45);
+
+  overflow-y:auto;
+}
+
+/* LOGO */
+
+.logo-image{
+
+  display:flex;
+  justify-content:center;
+
+  margin-bottom:40px;
+}
+
+.logo-image img{
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  background:white;
+
+  padding:5px;
+
+  border:3px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* SIDEBAR LINKS */
+
+.sidebar a{
+
+  text-decoration:none;
+
+  color:#0f172a;
+
+  padding:15px 18px;
+
+  margin-bottom:12px;
+
+  border-radius:14px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+
+  background:rgba(56,189,248,0.14);
+
+  transform:translateX(5px);
+}
+
+.sidebar a.active{
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+
+  margin-left:270px;
+
+  width:calc(100% - 270px);
+
+  padding:35px;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:35px;
+}
+
+.title h1{
+
+  font-size:38px;
+
+  font-weight:800;
+}
+
+.title p{
+
+  margin-top:6px;
+
+  color:#475569;
+}
+
+.admin-box{
+
+  background:rgba(255,255,255,0.45);
+
+  backdrop-filter:blur(14px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  padding:12px 18px;
+
+  border-radius:18px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+}
+
+.admin-avatar{
+
+  width:45px;
+  height:45px;
+
+  border-radius:50%;
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+}
+
+/* ================= STATS ================= */
+
+.stats-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+
+  gap:22px;
+
+  margin-bottom:35px;
+}
+
+.stat-card{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  padding:25px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.05);
+}
+
+.stat-card h3{
+
+  color:#475569;
+
+  margin-bottom:10px;
+}
+
+.stat-card h1{
+
+  font-size:34px;
+
+  color:#0284c7;
+}
+
+/* ================= TABLE ================= */
+
+.ticket-box{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  padding:25px;
+
+  overflow:auto;
+}
+
+.table-top{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:25px;
+}
+
+.search{
+
+  padding:13px 16px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,0.55);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  outline:none;
+
+  width:250px;
+}
+
+/* TABLE */
+
+table{
+
+  width:100%;
+
+  border-collapse:collapse;
+}
+
+th{
+
+  text-align:left;
+
+  padding:18px;
+
+  color:#475569;
+
+  font-size:15px;
+}
+
+td{
+
+  padding:18px;
+
+  border-top:1px solid rgba(255,255,255,0.35);
+
+  font-size:15px;
+}
+
+/* STATUS */
+
+.status{
+
+  padding:8px 14px;
+
+  border-radius:30px;
+
+  font-size:13px;
+
+  font-weight:700;
+}
+
+.pending{
+
+  background:rgba(251,191,36,0.18);
+
+  color:#d97706;
+}
+
+.resolved{
+
+  background:rgba(34,197,94,0.18);
+
+  color:#16a34a;
+}
+
+.urgent{
+
+  background:rgba(239,68,68,0.18);
+
+  color:#dc2626;
+}
+
+/* BUTTONS */
+
+.action-btn{
+
+  border:none;
+
+  padding:10px 16px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:700;
+
+  margin-right:8px;
+}
+
+.reply-btn{
+
+  background:#38bdf8;
+
+  color:white;
+}
+
+.close-btn{
+
+  background:#fb7185;
+
+  color:white;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100vh;
+
+  background:rgba(15,23,42,0.5);
+
+  display:none;
+
+  justify-content:center;
+
+  align-items:center;
+
+  z-index:999;
+}
+
+.modal-content{
+
+  width:500px;
+
+  background:white;
+
+  border-radius:24px;
+
+  padding:30px;
+}
+
+.modal-content h2{
+
+  margin-bottom:20px;
+}
+
+.modal-content textarea{
+
+  width:100%;
+
+  height:140px;
+
+  border:none;
+
+  border-radius:14px;
+
+  padding:15px;
+
+  background:#f1f5f9;
+
+  resize:none;
+
+  outline:none;
+}
+
+.send-btn{
+
+  margin-top:18px;
+
+  border:none;
+
+  padding:14px 20px;
+
+  border-radius:14px;
+
+  background:#0ea5e9;
+
+  color:white;
+
+  font-weight:700;
+
+  cursor:pointer;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+  .sidebar{
+    width:90px;
+  }
+
+  .sidebar a span{
+    display:none;
+  }
+
+  .main{
+    margin-left:90px;
+    width:calc(100% - 90px);
+  }
+
+  .logo-image img{
+    width:60px;
+    height:60px;
+  }
+}
+
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* MOBILE SIDEBAR FIX */
+@media (max-width: 900px) {
+  .sidebar {
+    left: -270px;
+    transition: 0.3s ease;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .dashboard-main {
+    margin-left: 0;
+  }
+}
+</style>
+
+</head>
+
+<body>
+<button class="menu-toggle">
+☰
+</button>
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+  <div class="logo-image">
+    <img src="assets/logo.png">
+  </div>
+
+  <a href="admin_dashboard.html" >
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+  <a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_blogs.html" >
+    <i class="ti ti-file-text"></i>
+    <span>Blogs</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html" >
+
+  <i class="ti ti-crown"></i>
+
+  Admin UPGRADE 👑
+
+</a>
+
+<a href="admin_subscriptions.html" >
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html" >
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+  <a href="admin_support.html" class="active">
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+</div>
+  
+
+  
+
+ 
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="title">
+      <h1>Support Tickets</h1>
+      <p>Manage user issues and support requests</p>
+    </div>
+
+    <div class="admin-box">
+
+      <div class="admin-avatar"></div>
+
+      <div>
+        <h4>Harsh</h4>
+        <small>Super Admin</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- STATS (REAL WILL COME FROM SCRIPT) -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <h3>Total Tickets</h3>
+      <h1 id="totalTickets">0</h1>
+    </div>
+
+    <div class="stat-card">
+      <h3>Pending</h3>
+      <h1 id="pendingTickets">0</h1>
+    </div>
+
+    <div class="stat-card">
+      <h3>Resolved</h3>
+      <h1 id="resolvedTickets">0</h1>
+    </div>
+
+    <div class="stat-card">
+      <h3>Urgent</h3>
+      <h1 id="urgentTickets">0</h1>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+
+  <div class="ticket-box">
+
+    <div class="table-top">
+
+      <h2>All Support Tickets</h2>
+
+      <input
+        type="text"
+        class="search"
+        placeholder="Search tickets..."
+      >
+
+    </div>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>User</th>
+          <th>Issue</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody id="ticketTable">
+
+        <!-- FIREBASE DATA WILL LOAD HERE -->
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- ================= MODAL ================= -->
+
+<div class="modal" id="replyModal">
+
+  <div class="modal-content">
+
+    <h2>Reply To Ticket</h2>
+
+    <textarea placeholder="Write your reply..."></textarea>
+
+    <button class="send-btn">
+      Send Reply
+    </button>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+/* ================= FIREBASE ================= */
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  onSnapshot,
+  doc,
+  updateDoc,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* ================= ELEMENTS ================= */
+
+const table = document.getElementById("ticketTable");
+
+const totalEl = document.getElementById("totalTickets");
+const pendingEl = document.getElementById("pendingTickets");
+const resolvedEl = document.getElementById("resolvedTickets");
+const urgentEl = document.getElementById("urgentTickets");
+
+const modal = document.getElementById("replyModal");
+
+let selectedTicketId = null;
+
+
+/* ================= LIVE TICKETS ================= */
+
+const q = query(
+  collection(db, "support_tickets"),
+  orderBy("createdAt", "desc")
+);
+
+onSnapshot(q, (snap) => {
+
+  let html = "";
+
+  let total = 0;
+  let pending = 0;
+  let resolved = 0;
+  let urgent = 0;
+
+  snap.forEach((docu) => {
+
+    const t = docu.data();
+    const id = docu.id;
+
+    total++;
+
+    if (t.status === "pending") pending++;
+    if (t.status === "resolved") resolved++;
+    if (t.status === "urgent") urgent++;
+
+    html += `
+      <tr>
+
+        <td>${t.name || "User"}</td>
+
+        <td>${t.title || "-"}</td>
+
+        <td>Support</td>
+
+        <td>
+          <span class="status ${t.status}">
+            ${t.status}
+          </span>
+        </td>
+
+        <td>
+          ${t.createdAt ? new Date(t.createdAt.seconds * 1000).toLocaleDateString() : "N/A"}
+        </td>
+
+        <td>
+
+          <button class="action-btn reply-btn" onclick="openReply('${id}')">
+            Reply
+          </button>
+
+          <button class="action-btn close-btn" onclick="closeTicket('${id}')">
+            Close
+          </button>
+
+        </td>
+
+      </tr>
+    `;
+  });
+
+  table.innerHTML = html;
+
+  /* ================= UPDATE STATS ================= */
+
+  totalEl.innerText = total;
+  pendingEl.innerText = pending;
+  resolvedEl.innerText = resolved;
+  urgentEl.innerText = urgent;
+
+});
+
+
+/* ================= CLOSE TICKET ================= */
+
+window.closeTicket = async function(id) {
+
+  await updateDoc(doc(db, "support_tickets", id), {
+    status: "resolved"
+  });
+
+};
+
+
+/* ================= OPEN REPLY ================= */
+
+window.openReply = function(id) {
+
+  selectedTicketId = id;
+  modal.style.display = "flex";
+
+};
+
+
+/* ================= SEND REPLY ================= */
+
+document.querySelector(".send-btn").addEventListener("click", async () => {
+
+  const text = document.querySelector(".modal textarea").value.trim();
+
+  if (!text || !selectedTicketId) return;
+
+  await updateDoc(doc(db, "support_tickets", selectedTicketId), {
+    reply: text,
+    status: "resolved"
+  });
+
+  document.querySelector(".modal textarea").value = "";
+  modal.style.display = "none";
+
+  alert("Reply Sent ✔");
+
+});
+
+
+/* ================= MODAL CLOSE ================= */
+
+window.onclick = (e) => {
+
+  if (e.target === modal) {
+    modal.style.display = "none";
+  }
+
+};
+
+
+/* ================= SEARCH ================= */
+
+document.querySelector(".search").addEventListener("keyup", () => {
+
+  const value = document.querySelector(".search").value.toLowerCase();
+
+  document.querySelectorAll("#ticketTable tr").forEach(row => {
+
+    row.style.display =
+      row.innerText.toLowerCase().includes(value)
+        ? ""
+        : "none";
+
+  });
+
+});
+
+</script>
+</body>
+</html>

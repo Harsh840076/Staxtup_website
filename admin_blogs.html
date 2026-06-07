@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Admin - Blogs & Videos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+
+  background:linear-gradient(
+    135deg,
+    #dff7ff,
+    #c7ecff,
+    #b8e7ff,
+    #dff6ff
+  );
+
+  min-height:100vh;
+
+  color:#0f172a;
+
+  display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+
+  width:270px;
+  height:100vh;
+
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:25px 18px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:rgba(255,255,255,0.28);
+
+  backdrop-filter:blur(18px);
+
+  border-right:1px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+  0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* LOGO */
+
+.logo-image{
+
+  display:flex;
+  justify-content:center;
+
+  margin-bottom:40px;
+}
+
+.logo-image img{
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  background:white;
+
+  padding:5px;
+
+  border:3px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* SIDEBAR LINKS */
+
+.sidebar a{
+
+  text-decoration:none;
+
+  color:#0f172a;
+
+  padding:15px 18px;
+
+  margin-bottom:12px;
+
+  border-radius:14px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+
+  background:rgba(56,189,248,0.14);
+
+  transform:translateX(5px);
+}
+
+.sidebar a.active{
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+
+  margin-left:270px;
+
+  width:calc(100% - 270px);
+
+  padding:35px;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:35px;
+}
+
+.title h1{
+
+  font-size:38px;
+
+  font-weight:800;
+}
+
+.title p{
+
+  margin-top:6px;
+
+  color:#475569;
+}
+
+.admin-box{
+
+  background:rgba(255,255,255,0.45);
+
+  backdrop-filter:blur(14px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  padding:12px 18px;
+
+  border-radius:18px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+}
+
+.admin-avatar{
+
+  width:45px;
+  height:45px;
+
+  border-radius:50%;
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+}
+
+/* ================= FORM ================= */
+
+.blog-form{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  padding:30px;
+
+  margin-bottom:35px;
+}
+
+.form-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(250px,1fr));
+
+  gap:20px;
+}
+
+input,
+textarea,
+select{
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,0.55);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  outline:none;
+}
+
+textarea{
+
+  resize:none;
+
+  height:130px;
+}
+
+.publish-btn{
+
+  margin-top:20px;
+
+  border:none;
+
+  padding:15px 24px;
+
+  border-radius:14px;
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* ================= BLOG GRID ================= */
+
+.blog-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(320px,1fr));
+
+  gap:25px;
+}
+
+/* BLOG CARD */
+
+.blog-card{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.05);
+
+  transition:0.3s;
+}
+
+.blog-card:hover{
+
+  transform:translateY(-6px);
+}
+
+.blog-image{
+
+  width:100%;
+  height:200px;
+
+  object-fit:cover;
+}
+
+.blog-content{
+
+  padding:22px;
+}
+
+.blog-category{
+
+  display:inline-block;
+
+  padding:7px 14px;
+
+  border-radius:30px;
+
+  background:rgba(56,189,248,0.15);
+
+  color:#0284c7;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  margin-bottom:14px;
+}
+
+.blog-title{
+
+  font-size:23px;
+
+  font-weight:800;
+
+  margin-bottom:12px;
+}
+
+.blog-desc{
+
+  font-size:14px;
+
+  line-height:1.7;
+
+  color:#475569;
+
+  margin-bottom:20px;
+}
+
+.blog-actions{
+
+  display:flex;
+
+  gap:12px;
+}
+
+.edit-btn,
+.delete-btn{
+
+  flex:1;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:700;
+}
+
+.edit-btn{
+
+  background:#38bdf8;
+
+  color:white;
+}
+
+.delete-btn{
+
+  background:#fb7185;
+
+  color:white;
+}
+
+/* ================= VIDEO SECTION ================= */
+
+.video-section{
+
+  margin-top:60px;
+}
+
+.video-top{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:25px;
+}
+
+.video-top h2{
+
+  font-size:32px;
+
+  font-weight:800;
+}
+
+/* VIDEO FORM */
+
+.video-form{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  padding:30px;
+
+  margin-bottom:30px;
+
+  display:grid;
+
+  gap:20px;
+}
+
+/* VIDEO GRID */
+
+.video-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(350px,1fr));
+
+  gap:25px;
+}
+
+/* VIDEO CARD */
+
+.video-card{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.05);
+}
+
+.video-card iframe{
+
+  width:100%;
+
+  height:220px;
+
+  border:none;
+}
+
+.video-content{
+
+  padding:22px;
+}
+
+.video-content h3{
+
+  font-size:22px;
+
+  margin-bottom:12px;
+}
+
+.video-content p{
+
+  color:#475569;
+
+  line-height:1.6;
+
+  margin-bottom:18px;
+}
+
+/* VIDEO BUTTONS */
+
+.video-actions{
+
+  display:flex;
+
+  gap:12px;
+}
+
+.edit-video,
+.delete-video{
+
+  flex:1;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:700;
+}
+
+.edit-video{
+
+  background:#38bdf8;
+
+  color:white;
+}
+
+.delete-video{
+
+  background:#fb7185;
+
+  color:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+  .sidebar{
+    width:90px;
+  }
+
+  .sidebar a span{
+    display:none;
+  }
+
+  .main{
+    margin-left:90px;
+    width:calc(100% - 90px);
+  }
+
+  .logo-image img{
+    width:60px;
+    height:60px;
+  }
+}
+.sidebar{
+
+  width:270px;
+  height:100vh;
+
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:25px 18px;
+
+  display:flex;
+  flex-direction:column;
+
+  background:rgba(255,255,255,0.28);
+
+  backdrop-filter:blur(18px);
+
+  border-right:1px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+  0 8px 30px rgba(0,0,0,0.08);
+
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+</style>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+☰
+</button>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+  <div class="logo-image">
+    <img src="assets/logo.png">
+  </div>
+
+  <a href="admin_dashboard.html" >
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+  <a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_blogs.html" class="active">
+    <i class="ti ti-file-text"></i>
+    <span>Blogs</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html" >
+
+  <i class="ti ti-crown"></i>
+
+  Admin UPGRADE 👑
+
+</a>
+
+<a href="admin_subscriptions.html" >
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html">
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+   <a href="admin_support.html" >
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+</div>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="title">
+      <h1>Blogs & Videos</h1>
+      <p>Manage platform content</p>
+    </div>
+
+    <div class="admin-box">
+
+      <div class="admin-avatar"></div>
+
+      <div>
+        <h4>Harsh</h4>
+        <small>Super Admin</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BLOG FORM -->
+
+  <div class="blog-form">
+
+    <div class="form-grid">
+
+      <input
+      type="text"
+      id="blogTitle"
+      placeholder="Blog Title">
+
+      <select id="blogCategory">
+
+        <option>Startup</option>
+        <option>Technology</option>
+        <option>Business</option>
+        <option>AI</option>
+
+      </select>
+
+      <input
+      type="text"
+      id="blogImage"
+      placeholder="Image URL">
+
+      <textarea
+      id="blogDesc"
+      placeholder="Write blog description..."></textarea>
+
+    </div>
+
+    <button class="publish-btn" id="publishBlog">
+      Publish Blog
+    </button>
+
+  </div>
+
+  <!-- BLOG GRID -->
+
+  <div class="blog-grid" id="blogGrid"></div>
+
+  <!-- ================= VIDEO SECTION ================= -->
+
+  <div class="video-section">
+
+    <div class="video-top">
+
+      <h2>Video Management</h2>
+
+    </div>
+
+    <!-- VIDEO FORM -->
+
+    <div class="video-form">
+
+      <input
+      type="text"
+      id="videoTitle"
+      placeholder="Video Title">
+
+      <input
+      type="text"
+      id="videoUrl"
+      placeholder="YouTube Embed URL">
+
+      <textarea
+      id="videoDesc"
+      placeholder="Video Description"></textarea>
+
+      <textarea
+      id="blogContent"
+      placeholder="Full Blog Content">
+      </textarea>
+
+      <button
+      class="publish-btn"
+      id="publishVideo">
+
+        Publish Video
+
+      </button>
+
+    </div>
+
+    <!-- VIDEO GRID -->
+
+    <div class="video-grid" id="videoGrid"></div>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  addDoc,
+  onSnapshot,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================
+   FIRESTORE
+========================= */
+
+const blogsRef =
+collection(db, "blogs");
+
+const blogGrid =
+document.getElementById("blogGrid");
+
+const publishBlog =
+document.getElementById("publishBlog");
+
+/* =========================
+   PUBLISH BLOG
+========================= */
+
+publishBlog.addEventListener(
+  "click",
+  async () => {
+
+    const title =
+    document.getElementById("blogTitle").value.trim();
+
+    const category =
+    document.getElementById("blogCategory").value;
+
+    const imageUrl =
+    document.getElementById("blogImage").value.trim();
+
+    const description =
+    document.getElementById("blogDesc").value.trim();
+
+    const content =
+    document.getElementById("blogContent").value.trim();
+
+    if (
+      !title ||
+      !imageUrl ||
+      !description ||
+      !content
+    ) {
+
+      alert("Please fill all fields");
+
+      return;
+    }
+
+    try {
+
+      await addDoc(
+        blogsRef,
+        {
+
+          title,
+
+          description,
+
+          content,
+
+          category,
+
+          imageUrl,
+
+          authorName: "Harsh",
+
+          authorUid: "admin",
+
+          likes: 0,
+
+          views: 0,
+
+          status: "approved",
+
+          createdAt:
+          serverTimestamp()
+
+        }
+      );
+
+      document.getElementById("blogTitle").value = "";
+      document.getElementById("blogImage").value = "";
+      document.getElementById("blogDesc").value = "";
+      document.getElementById("blogContent").value = "";
+
+      
+
+    }
+
+    catch(error){
+
+      console.error(error);
+
+      alert("Failed to publish");
+      return;
+
+    }
+
+  }
+);
+
+/* =========================
+   LOAD BLOGS
+========================= */
+
+onSnapshot(
+  blogsRef,
+  (snapshot)=>{
+
+    blogGrid.innerHTML = "";
+
+    snapshot.forEach(docSnap=>{
+
+      const blog =
+      docSnap.data();
+
+      blogGrid.innerHTML += `
+
+      <div class="blog-card">
+
+        <img
+        src="${
+          blog.imageUrl ||
+          'https://via.placeholder.com/600x400'
+        }"
+        class="blog-image">
+
+        <div class="blog-content">
+
+          <div class="blog-category">
+            ${blog.category || ""}
+          </div>
+
+          <div class="blog-title">
+            ${blog.title || ""}
+          </div>
+
+          <div class="blog-desc">
+            ${blog.description || ""}
+          </div>
+
+          <div class="blog-actions">
+
+            <button
+            class="delete-btn"
+            data-id="${docSnap.id}">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+    activateDelete();
+
+  }
+);
+
+/* =========================
+   DELETE BLOG
+========================= */
+
+function activateDelete(){
+
+  document
+  .querySelectorAll(".delete-btn")
+  .forEach(btn=>{
+
+    btn.onclick =
+    async ()=>{
+
+      const ok =
+      confirm(
+        "Delete Blog?"
+      );
+
+      if(!ok) return;
+
+      await deleteDoc(
+        doc(
+          db,
+          "blogs",
+          btn.dataset.id
+        )
+      );
+
+    };
+
+  });
+
+}
+
+
+
+/* =========================
+   VIDEO FIRESTORE SYSTEM
+========================= */
+
+
+const videosRef =
+collection(db, "videos");
+
+const publishVideo =
+document.getElementById("publishVideo");
+
+const videoGrid =
+document.getElementById("videoGrid");
+
+/* =========================
+   PUBLISH VIDEO
+========================= */
+
+publishVideo.addEventListener(
+  "click",
+  async () => {
+
+    const title =
+    document.getElementById("videoTitle").value.trim();
+
+    const videoUrl =
+    document.getElementById("videoUrl").value.trim();
+
+    const description =
+    document.getElementById("videoDesc").value.trim();
+
+    if (
+      !title ||
+      !videoUrl ||
+      !description
+    ) {
+
+      alert("Please fill all fields");
+      return;
+
+    }
+
+    await addDoc(
+      videosRef,
+      {
+
+        title,
+
+        videoUrl,
+
+        description,
+
+        status: "approved",
+
+        views: 0,
+
+        createdAt:
+        serverTimestamp()
+
+      }
+    );
+
+    document.getElementById("videoTitle").value = "";
+    document.getElementById("videoUrl").value = "";
+    document.getElementById("videoDesc").value = "";
+
+    
+
+  }
+);
+
+/* =========================
+   LOAD VIDEOS
+========================= */
+
+onSnapshot(
+  videosRef,
+  (snapshot)=>{
+
+    videoGrid.innerHTML = "";
+
+    snapshot.forEach(docSnap=>{
+
+      const video =
+      docSnap.data();
+
+      videoGrid.innerHTML += `
+
+      <div class="video-card">
+
+        <iframe
+        src="${video.videoUrl}"
+        allowfullscreen>
+        </iframe>
+
+        <div class="video-content">
+
+          <h3>${video.title}</h3>
+
+          <p>${video.description}</p>
+
+          <button
+          class="delete-video"
+          data-id="${docSnap.id}">
+          Delete
+          </button>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+    activateVideoDelete();
+
+  }
+);
+
+/* =========================
+   DELETE VIDEO
+========================= */
+
+function activateVideoDelete(){
+
+  document
+  .querySelectorAll(".delete-video")
+  .forEach(btn=>{
+
+    btn.onclick =
+    async ()=>{
+
+      const ok =
+      confirm("Delete Video?");
+
+      if(!ok) return;
+
+      await deleteDoc(
+        doc(
+          db,
+          "videos",
+          btn.dataset.id
+        )
+      );
+
+    };
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>

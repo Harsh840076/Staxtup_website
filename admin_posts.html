@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Posts | STAXTUP</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+
+  <link rel="stylesheet" href="admin_posts.css">
+
+  <link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+☰
+</button>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <!-- LOGO -->
+
+  <div class="logo-image">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!-- MENU -->
+
+  <a href="Admin_dashboard.html">
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html" class="active">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+  <a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_blogs.html">
+    <i class="ti ti-file-text"></i>
+    <span>Blogs</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html">
+
+    <i class="ti ti-crown"></i>
+
+    Admin UPGRADE👑
+
+  </a>
+
+  <a href="admin_subscriptions.html">
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html">
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+  <a href="admin_support.html">
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+
+</div>
+
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+
+  <!-- TOPBAR -->
+
+<div class="topbar">
+
+  <h1>Manage Posts</h1>
+
+  <button class="add-post-btn" onclick="openPostModal()">
+    + Create Post
+  </button>
+
+</div>
+
+
+
+<!-- CREATE POST MODAL -->
+
+<div class="create-post-modal" id="createPostModal">
+
+  <div class="create-post-box">
+
+    <h2>Create New Post</h2>
+
+    <textarea
+      id="postText"
+      placeholder="Write something..."
+    ></textarea>
+
+    <input
+      type="file"
+      id="postImage"
+      accept="image/*"
+    >
+
+    <div class="modal-buttons">
+
+      <button
+        class="cancel-btn"
+        onclick="closePostModal()"
+      >
+        Cancel
+      </button>
+
+      <button
+        class="publish-btn"
+        onclick="publishPost()"
+      >
+        Publish
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+  <!-- POSTS SECTION -->
+
+  <div class="posts-container" id="postsContainer">
+
+  </div>
+
+</div>
+
+
+
+<!-- FIREBASE SCRIPT -->
+
+<script type="module">
+
+/* ================= IMPORTS ================= */
+
+import { db, auth } from "./firebase.js";
+
+import {
+  collection,
+  onSnapshot,
+  deleteDoc,
+  updateDoc,
+  doc,
+  query,
+  orderBy,
+  addDoc,
+  serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+/* ================= AUTH CHECK ================= */
+
+auth.onAuthStateChanged((user)=>{
+
+  if(user){
+
+    loadPosts();
+
+  }else{
+
+    window.location.href = "login.html";
+
+  }
+
+});
+
+/* ================= CREATE POST BUTTON ================= */
+
+document.querySelector(".add-post-btn")
+.addEventListener("click", ()=>{
+
+  openPostModal();
+
+});
+
+/* ================= LOAD POSTS ================= */
+
+function loadPosts(){
+
+  const container =
+  document.getElementById("postsContainer");
+
+  const q = query(
+    collection(db,"posts"),
+    orderBy("timestamp","desc")
+  );
+
+  onSnapshot(q,(snapshot)=>{
+
+    let html = "";
+
+    snapshot.forEach((docSnap)=>{
+
+      const post = docSnap.data();
+
+      const postId = docSnap.id;
+
+      html += `
+
+      <div class="post-card">
+
+        <div class="post-top">
+
+          <div class="post-user">
+
+            <img src="assets/logo.png" alt="">
+
+            <div>
+
+              <h3>
+                ${post.name || "Unknown User"}
+              </h3>
+
+              <p>
+                ${
+                  post.featured
+                  ? "⭐ Featured Post"
+                  : "Normal Post"
+                }
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="post-content">
+
+          ${post.text || ""}
+
+        </div>
+
+        ${
+          post.image
+          ? `
+            <img
+              src="${post.image}"
+              style="
+                width:100%;
+                border-radius:12px;
+                margin-top:10px;
+              "
+            >
+          `
+          : ""
+        }
+
+        <div class="post-actions">
+
+          <button
+            class="edit-btn"
+            onclick="toggleFeature('${postId}', ${post.featured})"
+          >
+
+            ${
+              post.featured
+              ? "Remove Featured"
+              : "Feature"
+            }
+
+          </button>
+
+          <button
+            class="ban-btn"
+            onclick="toggleHide('${postId}', ${post.hidden})"
+          >
+
+            ${
+              post.hidden
+              ? "Unhide"
+              : "Hide"
+            }
+
+          </button>
+
+          <button
+            class="delete-btn"
+            onclick="deletePost('${postId}')"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+    container.innerHTML = html;
+
+  });
+
+}
+
+/* ================= DELETE POST ================= */
+
+window.deletePost = async(postId)=>{
+
+  const confirmDelete = true;
+
+  if(!confirmDelete) return;
+
+  try{
+
+    await deleteDoc(
+      doc(db,"posts",postId)
+    );
+
+    console.log("Post Deleted");
+
+  }catch(err){
+
+    console.log(err.message);
+
+  }
+
+};
+
+/* ================= FEATURE POST ================= */
+
+window.toggleFeature = async(postId,current)=>{
+
+  try{
+
+    await updateDoc(
+      doc(db,"posts",postId),
+      {
+        featured: !current
+      }
+    );
+
+  }catch(err){
+
+    console.log(err.message);
+
+  }
+
+};
+
+/* ================= HIDE / UNHIDE ================= */
+
+window.toggleHide = async(postId,current)=>{
+
+  try{
+
+    await updateDoc(
+      doc(db,"posts",postId),
+      {
+        hidden: !current
+      }
+    );
+
+  }catch(err){
+
+    console.log(err.message);
+
+  }
+
+};
+
+/* ================= OPEN MODAL ================= */
+
+window.openPostModal = function(){
+
+  document.getElementById(
+    "createPostModal"
+  ).style.display = "flex";
+
+};
+
+/* ================= CLOSE MODAL ================= */
+
+window.closePostModal = function(){
+
+  document.getElementById(
+    "createPostModal"
+  ).style.display = "none";
+
+};
+
+/* ================= PUBLISH POST ================= */
+
+window.publishPost = async function(){
+
+  const text =
+  document.getElementById("postText").value;
+
+  const imageFile =
+  document.getElementById("postImage").files[0];
+
+  let imageUrl = "";
+
+  try{
+
+    /* IMAGE UPLOAD */
+
+    if(imageFile){
+
+      const storage = getStorage();
+
+      const imageRef = ref(
+        storage,
+        "posts/" + Date.now() + imageFile.name
+      );
+
+      await uploadBytes(imageRef,imageFile);
+
+      imageUrl =
+      await getDownloadURL(imageRef);
+
+    }
+
+    /* SAVE POST */
+
+    await addDoc(
+      collection(db,"posts"),
+      {
+        name:"Admin",
+        text:text,
+        image:imageUrl,
+        featured:false,
+        hidden:false,
+        timestamp:serverTimestamp()
+      }
+    );
+
+    console.log("Post Published");
+
+    closePostModal();
+
+    document.getElementById("postText").value = "";
+    document.getElementById("postImage").value = "";
+
+  }catch(err){
+
+    console.log(err.message);
+
+  }
+
+};
+
+</script>
+
+
+</body>
+</html>

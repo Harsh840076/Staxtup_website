@@ -2,77 +2,196 @@
 <html lang="en">
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport"
-  content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-  <title>Sign Up | STAXTUP</title>
+<title>Sign Up | STAXTUP</title>
 
-  <link rel="stylesheet" href="style.css">
+<!-- GOOGLE FONTS -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<!-- FONT AWESOME -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- CSS -->
+
+<link rel="stylesheet" href="signup.css">
 
 </head>
 
-<body class="login-page">
+<body class="signup-page">
+
+<!-- BACKGROUND CIRCLES -->
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+<div class="circle circle4"></div>
+
+<!-- SIGNUP CARD -->
+
+<div class="signup-container">
+ <!-- LOGO IMAGE -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div> 
+
+  <!-- LOGO -->
+
+  <div class="logo-text">
+    
+  </div> 
+  
 
 
-<div class="login-container">
+  <!-- HEADING -->
 
-  <h1>Create Your Account 🚀</h1>
+  <h1>Create Account</h1>
 
+  <p>
+    Join the future startup community
+  </p>
+  <div id="formMessage"></div>
 
-  <input
-  type="text"
-  id="fullName"
-  placeholder="Full Name">
+  <!-- FULL NAME -->
 
+  <div class="input-box">
 
-  <input
-  type="text"
-  id="username"
-  placeholder="Username">
+    <i class="fa-regular fa-user"></i>
 
+    <input
+    type="text"
+    id="fullName"
+    placeholder="Full Name">
 
-  <input
-  type="text"
-  id="phone"
-  placeholder="Phone Number">
+  </div>
 
+  <!-- USERNAME -->
 
-  <input
-  type="text"
-  id="profession"
-  placeholder="Profession">
+  <div class="input-box">
 
+    <i class="fa-solid fa-at"></i>
 
-  <input
-  type="text"
-  id="skills"
-  placeholder="Skills">
+    <input
+    type="text"
+    id="username"
+    placeholder="Username">
 
+  </div>
 
-  <input
-  type="text"
-  id="city"
-  placeholder="City">
+  <!-- PHONE -->
 
+  <div class="input-box">
 
-  <input
-  type="email"
-  id="email"
-  placeholder="Email Address">
+    <i class="fa-solid fa-phone"></i>
 
+    <input
+    type="text"
+    id="phone"
+    placeholder="Phone Number">
 
-  <input
-  type="password"
-  id="password"
-  placeholder="Password">
+  </div>
 
+  <!-- PROFESSION -->
+
+  <div class="input-box">
+
+    <i class="fa-solid fa-briefcase"></i>
+
+    <input
+    type="text"
+    id="profession"
+    placeholder="Profession">
+
+  </div>
+
+  <!-- SKILLS -->
+
+  <div class="input-box">
+
+    <i class="fa-solid fa-code"></i>
+
+    <input
+    type="text"
+    id="skills"
+    placeholder="Skills">
+
+  </div>
+
+  <!-- CITY -->
+
+  <div class="input-box">
+
+    <i class="fa-solid fa-location-dot"></i>
+
+    <input
+    type="text"
+    id="city"
+    placeholder="City">
+
+  </div>
+
+  <!-- EMAIL -->
+
+  <div class="input-box">
+
+    <i class="fa-regular fa-envelope"></i>
+
+    <input
+    type="email"
+    id="email"
+    placeholder="Email Address">
+
+  </div>
+
+  <!-- PASSWORD -->
+
+  <div class="input-box">
+
+    <i class="fa-solid fa-lock"></i>
+
+    <input
+    type="password"
+    id="password"
+    placeholder="Password">
+
+    <i class="fa-regular fa-eye eye"></i>
+
+  </div>
+
+  <!-- TERMS -->
+
+  <div class="terms-box">
+
+    <input
+    type="checkbox"
+    id="terms">
+
+    <label for="terms">
+
+      I agree to the
+      <span>Terms & Conditions</span>
+
+    </label>
+
+  </div>
+
+  <!-- BUTTON -->
 
   <button onclick="signup()">
     Create Account
   </button>
 
+  <!-- FOOTER -->
 
   <p class="switch-auth">
 
@@ -86,8 +205,139 @@
 
 </div>
 
+<!-- JAVASCRIPT -->
 
-<script type="module" src="auth.js"></script>
+<script type="module">
 
-</body>
+import { auth, db } from "./firebase.js";
+
+import {
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  doc,
+  setDoc,
+  serverTimestamp,
+  collection,
+  query,
+  where,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+function showMessage(message, type) {
+
+  let box = document.getElementById("formMessage");
+
+  box.style.display = "block";
+  box.innerText = message;
+
+  box.className = "";
+  box.classList.add(type);
+}
+
+
+/* PASSWORD TOGGLE (same as yours) */
+const eye = document.querySelector(".eye");
+const passwordInput = document.getElementById("password");
+
+eye.addEventListener("click", () => {
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    eye.classList.add("fa-eye-slash");
+  } else {
+    passwordInput.type = "password";
+    eye.classList.remove("fa-eye-slash");
+  }
+
+});
+
+
+window.signup = async function () {
+
+  let fullName = document.getElementById("fullName").value.trim();
+  let username = document.getElementById("username").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let profession = document.getElementById("profession").value.trim();
+  let skills = document.getElementById("skills").value.trim();
+  let city = document.getElementById("city").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value;
+  let terms = document.getElementById("terms").checked;
+
+  if (!fullName || !username || !phone || !email || !password) {
+    showMessage("Please fill all required fields", "error");
+    return;
+  }
+
+  if (password.length < 8) {
+    showMessage("Password must be at least 8 characters", "error");
+    return;
+  }
+
+  if (!terms) {
+    showMessage("Accept Terms & Conditions", "error");
+    return;
+  }
+
+  try {
+
+    /* 🔥 STEP 1: CHECK UNIQUE USERNAME */
+    const q = query(
+      collection(db, "users"),
+      where("username", "==", username)
+    );
+
+    const check = await getDocs(q);
+
+    if (!check.empty) {
+      showMessage("Username already exists ❌", "error");
+      return;
+    }
+
+    /* 🔐 STEP 2: CREATE AUTH USER */
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const user = userCredential.user;
+
+    /* 💾 STEP 3: SAVE USER DATA */
+    await setDoc(doc(db, "users", user.uid), {
+
+      uid: user.uid,
+
+      name: fullName,
+      username: username,
+      phone: phone,
+      profession: profession,
+      skills: skills,
+      city: city,
+      email: email,
+
+      role: "user",
+      online: true,
+
+      createdAt: serverTimestamp()
+
+    });
+
+    showMessage("Account Created Successfully 🚀", "success");
+
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 2000);
+
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+
+};
+
+</script>
+</body> 
 </html>

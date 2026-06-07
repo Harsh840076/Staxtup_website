@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>STAXTUP Profile</title>
+
+  <link rel="stylesheet" href="profile_page.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+</head>
+<body>
+
+  <button class="menu-toggle">
+  ☰
+</button>
+
+    <div class="sidebar">
+
+
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
+  </div>
+
+  <a href="dashboard.html" >
+    <i class="ti ti-home"></i>
+    Dashboard
+  </a>
+  <a href="profile_page.html" class="active">
+  <i class="ti ti-user"></i>
+  Profile
+</a>
+
+<a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+  <a href="community.html">
+    <i class="ti ti-users"></i>
+    Community
+  </a>
+
+  <a href="opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="messages.html">
+    <i class="ti ti-message"></i>
+    Messages
+  </a>
+
+  <a href="analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+  <a href="./feed.html">
+  <i class="ti ti-rss"></i>
+  Feed
+</a>
+
+<a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+  <!-- PREMIUM OPTION -->
+
+<a href="Premium.html" class="premium-link">
+
+  <i class="ti ti-crown"></i>
+
+  UPGRADE👑
+
+</a>
+
+<a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+   <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
+</a>
+</div>
+  
+</div>
+
+
+
+
+
+
+<!-- COVER -->
+
+<div class="cover-section">
+
+  <img
+    src="https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+    class="cover-image"
+  >
+
+</div>
+
+<!-- PROFILE CARD -->
+
+<div class="profile-wrapper">
+
+  <div class="profile-card glass">
+
+    <div class="profile-top">
+
+      <img
+        src="https://i.pravatar.cc/300"
+        class="profile-img"
+        id="profileImage"
+      >
+
+      <div class="profile-info">
+
+        <div class="name-row">
+
+          <h1 id="userName">
+            Loading...
+          </h1>
+
+          <div class="section">
+
+            
+</div>
+
+          <span class="verify-badge">
+            ✔ Verified
+          </span>
+
+        </div>
+
+        <p class="tagline" id="userTagline">
+          
+        </p>
+          
+        
+
+        <p class="location" id="userLocation">
+          
+        </p>
+        
+        <a href="profile.html" class="edit-profile-btn">
+  Edit Profile
+</a>
+
+        <div class="stats">
+
+          <div class="stat-box">
+            <h2>0</h2>
+            <span>Followers</span>
+          </div>
+
+          <div class="stat-box">
+            <h2>0</h2>
+            <span>Connections</span>
+          </div>
+
+          <div class="stat-box">
+            <h2>0</h2>
+            <span>Projects</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ABOUT -->
+
+  <div class="glass section">
+
+    <h2>About</h2>
+
+    <p id="userBio">
+      
+    </p>
+
+  </div>
+
+  <div class="glass section">
+
+<h2>Social Links</h2>
+
+<div id="socialLinks"></div>
+
+</div>
+
+  
+
+  <!-- SKILLS -->
+
+  <div class="glass section">
+
+    <h2>Skills</h2>
+
+    <div class="skills" id="skillsContainer"></div>
+
+  </div>
+
+  <!-- SOCIAL LINKS -->
+
+<div class="glass section">
+
+  <h2>Social Links</h2>
+
+  <div id="socialLinks">
+
+    Loading...
+
+  </div>
+
+</div>
+
+  <!-- PORTFOLIO -->
+
+  <div class="glass section">
+
+    <h2>Portfolio</h2>
+
+    <div class="portfolio-grid">
+
+      <div class="portfolio-grid"></div>
+
+      
+
+      <div class="portfolio-grid"></div>
+
+      <div class="portfolio-grid"></div>
+
+    </div>
+
+  </div>
+
+  <div class="glass section">
+
+  <h2>My Posts</h2>
+
+  <div id="myPostsContainer"></div>
+
+</div>
+
+  <!-- CREATE POST -->
+
+<!-- CREATE POST -->
+
+<div class="glass section">
+
+  <h2>Create Post</h2>
+
+  <textarea
+    id="postContent"
+    placeholder="Share something with the community..."
+  ></textarea>
+
+  <br><br>
+
+  <input
+    type="file"
+    id="postImage"
+    accept="image/*"
+  >
+
+  <br><br>
+
+  <button onclick="createPost()" class="post-btn">
+    Post Now
+  </button>
+
+</div>
+
+  <!-- ACTIVITY FEED -->
+
+<div class="glass section">
+
+  <h2>Recent Activity</h2>
+
+  <div id="feedContainer"></div>
+
+</div>
+</div>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+  addDoc,
+  orderBy,
+  onSnapshot,
+  serverTimestamp,
+  deleteDoc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* LOAD USER DATA */
+auth.onAuthStateChanged(async (user) => {
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const uid = user.uid;
+
+  const snap = await getDoc(doc(db, "users", uid));
+
+  if (snap.exists()) {
+
+    const data = snap.data();
+
+    // NAME
+    document.getElementById("userName").innerText =
+      data.name || "User";
+
+    // BIO
+    document.getElementById("userBio").innerText =
+      data.bio || "No bio added";
+    
+    
+
+    // PROFESSION
+    const tagline = document.getElementById("userTagline");
+    if(tagline){
+      tagline.innerText =
+      data.profession || "Member";
+    }
+
+    // LOCATION
+    const location = document.getElementById("userLocation");
+    if(location){
+      location.innerText =
+      data.city || "India";
+    }
+
+    // PROFILE PHOTO
+    const profileImage =
+    document.getElementById("profileImage");
+
+    if(profileImage && data.photoURL){
+      profileImage.src = data.photoURL;
+    }
+
+    // SKILLS
+    const skillsContainer =
+    document.getElementById("skillsContainer");
+
+    if(skillsContainer){
+
+      skillsContainer.innerHTML = "";
+
+      if(data.skills){
+
+        data.skills
+        .split(",")
+        .forEach(skill => {
+
+          skillsContainer.innerHTML += `
+            <span>${skill.trim()}</span>
+          `;
+
+        });
+
+        
+      }
+
+    }
+
+
+
+    // SOCIAL LINKS
+    const socialLinks =
+    document.getElementById("socialLinks");
+
+    if(socialLinks){
+
+      socialLinks.innerHTML = `
+
+      ${data.linkedin ?
+      `<p><a href="${data.linkedin}" target="_blank">LinkedIn</a></p>`
+      : ""}
+
+      ${data.github ?
+      `<p><a href="${data.github}" target="_blank">GitHub</a></p>`
+      : ""}
+
+      ${data.website ?
+      `<p><a href="${data.website}" target="_blank">Website</a></p>`
+      : ""}
+
+      ${data.twitter ?
+      `<p><a href="${data.twitter}" target="_blank">Twitter</a></p>`
+      : ""}
+
+      `;
+    }
+
+    // FOLLOWERS
+    const followersCount =
+    (data.followers || []).length;
+
+    // CONNECTIONS
+    const connectionsCount =
+    (data.following || []).length;
+
+    const stats =
+    document.querySelectorAll(".stat-box h2");
+
+    stats[0].innerText = followersCount;
+    stats[1].innerText = connectionsCount;
+
+    // PROJECTS
+    loadProjects(uid);
+
+    // POSTS
+    loadPosts();
+    loadMyPosts();
+
+  }
+
+});
+
+/* LOAD PROJECTS */
+
+async function loadProjects(uid){
+
+  const q = query(
+    collection(db,"projects"),
+    where("uid","==",uid)
+  );
+
+  const snap = await getDocs(q);
+
+  const container =
+  document.querySelector(".portfolio-grid");
+
+  if(!container) return;
+
+  let html = "";
+
+  snap.forEach((docSnap)=>{
+
+    const p = docSnap.data();
+
+    html += `
+      <div class="portfolio-card">
+
+        <h3>${p.title || "Project"}</h3>
+
+        <p>${p.description || ""}</p>
+
+      </div>
+    `;
+
+  });
+
+  container.innerHTML = html;
+
+  const stats =
+  document.querySelectorAll(".stat-box h2");
+
+  stats[2].innerText = snap.size;
+}
+
+window.createPost = async function(){
+
+  const content =
+  document.getElementById("postContent").value;
+
+  const imageFile =
+  document.getElementById("postImage").files[0];
+
+  if(content.trim() === "" && !imageFile){
+    alert("Write something or select image");
+    return;
+  }
+
+  const user = auth.currentUser;
+
+  const userSnap =
+  await getDoc(doc(db,"users",user.uid));
+
+  const userData =
+  userSnap.data();
+
+  let imageUrl = "";
+
+  if(imageFile){
+
+    const formData = new FormData();
+
+    formData.append("file", imageFile);
+
+    formData.append(
+      "upload_preset",
+      "profile_upload"
+    );
+
+    const response = await fetch(
+      "https://api.cloudinary.com/v1_1/dp5fuxgl7/image/upload",
+      {
+        method:"POST",
+        body:formData
+      }
+    );
+
+    const data =
+    await response.json();
+
+    imageUrl =
+    data.secure_url;
+
+  }
+
+  await addDoc(
+    collection(db,"posts"),
+    {
+      uid:user.uid,
+
+      name:userData.name || "User",
+
+      photoURL:
+      userData.photoURL || "",
+
+      text: content,
+
+      media: imageUrl,
+
+      mediaType:
+      imageUrl ? "image" : "",
+
+      likes: 0,
+
+      comments: [],
+
+      timestamp:
+      serverTimestamp()
+    }
+  );
+
+  document.getElementById(
+    "postContent"
+  ).value = "";
+
+  document.getElementById(
+    "postImage"
+  ).value = "";
+
+  
+};
+
+function loadPosts(){
+
+  const feed =
+  document.getElementById("feedContainer");
+
+  const q = query(
+  collection(db,"posts"),
+  where("uid","==",auth.currentUser.uid)
+);
+
+  onSnapshot(q,(snapshot)=>{
+
+    feed.innerHTML = "";
+
+    snapshot.forEach((docSnap)=>{
+
+      const post = docSnap.data();
+
+      feed.innerHTML += `
+
+      <div class="post">
+
+        <div class="post-top">
+
+          <img
+            src="${post.photoURL || 'https://i.pravatar.cc/100'}"
+            class="post-avatar"
+          >
+
+          <div class="post-user-info">
+            <h3>${post.name}</h3>
+          </div>
+
+          <div class="post-menu">
+
+            <button
+              class="menu-btn"
+              onclick="toggleMenu('${docSnap.id}')"
+            >
+              ⋮
+            </button>
+
+            <div
+              class="menu-dropdown"
+              id="menu-${docSnap.id}"
+              style="display:none;"
+            >
+
+              <button onclick="editPost('${docSnap.id}')">
+                ✏ Edit
+              </button>
+
+              <button onclick="deletePost('${docSnap.id}')">
+                🗑 Delete
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          class="post-content"
+          id="content-${docSnap.id}"
+        >
+          ${post.text || post.content || ""}
+        </div>
+       
+        ${post.media ? `
+         <img
+          src="${post.media}"
+          class="post-image"
+         >
+      ` : ""}
+
+      </div>
+
+      `;
+
+    });
+
+  });
+
+}
+
+function loadMyPosts(){
+
+  const container =
+  document.getElementById("myPostsContainer");
+
+  if(!container) return;
+
+  const q = query(
+  collection(db,"posts"),
+  where("uid","==",auth.currentUser.uid)
+);
+
+  onSnapshot(q,(snapshot)=>{
+
+    let html = "";
+
+    snapshot.forEach((docSnap)=>{
+
+      const post = docSnap.data();
+
+      html += `
+
+      <div class="post">
+
+        <div class="post-top">
+
+          <img
+            src="${post.photoURL || 'https://i.pravatar.cc/100'}"
+            class="post-avatar"
+          >
+
+          <div class="post-user-info">
+            <h3>${post.name || "User"}</h3>
+          </div>
+
+        </div>
+
+        <div class="post-content">
+          ${post.text || ""}
+        </div>
+
+        ${post.media ? `
+          <img
+            src="${post.media}"
+            class="post-image"
+          >
+        ` : ""}
+
+        <div class="post-stats">
+
+          <span>❤️ ${post.likes || 0}</span>
+
+          <span>
+            💬 ${(post.comments || []).length}
+          </span>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+    container.innerHTML = html;
+
+  });
+
+}
+
+window.toggleMenu = function(id){
+
+  const menu =
+  document.getElementById(
+    `menu-${id}`
+  );
+
+  if(menu.style.display === "block"){
+    menu.style.display = "none";
+  }else{
+    menu.style.display = "block";
+  }
+
+};
+
+window.deletePost = async function(id){
+
+  await deleteDoc(
+    doc(db,"posts",id)
+  );
+
+};
+
+window.editPost = function(id){
+
+  const contentBox =
+  document.getElementById(`content-${id}`);
+
+  const oldText =
+  contentBox.innerText;
+
+  contentBox.innerHTML = `
+    <textarea
+      id="edit-${id}"
+      style="
+        width:100%;
+        min-height:100px;
+        padding:10px;
+      "
+    >${oldText}</textarea>
+
+    <button
+      onclick="savePost('${id}')"
+    >
+      Save
+    </button>
+  `;
+
+};
+
+window.savePost = async function(id){
+
+  const newContent =
+  document.getElementById(`edit-${id}`).value;
+
+  if(newContent.trim() === "") return;
+
+  await updateDoc(
+    doc(db,"posts",id),
+    {
+      text:newContent
+    }
+  );
+
+};
+
+
+
+/* LOGOUT */
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click",(e)=>{
+
+  e.preventDefault();
+
+  localStorage.clear();
+  sessionStorage.clear();
+
+  window.location.href =
+  "login.html";
+
+});
+
+</script>
+</body>
+</html>

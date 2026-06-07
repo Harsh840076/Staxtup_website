@@ -1,0 +1,527 @@
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-page{
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+
+  position:relative;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dff4ff,
+    #c8ebff,
+    #b3e4ff
+  );
+
+  font-family:'Inter',sans-serif;
+
+}
+
+
+/* =========================================
+   BACKGROUND CIRCLES
+========================================= */
+
+.circle{
+
+  position:absolute;
+
+  border-radius:50%;
+
+  filter:blur(10px);
+
+  opacity:0.5;
+
+  animation:float 8s ease-in-out infinite;
+
+}
+
+
+.circle1{
+
+  width:320px;
+  height:320px;
+
+  background:#7dd3fc;
+
+  top:-80px;
+  left:-100px;
+
+}
+
+
+.circle2{
+
+  width:250px;
+  height:250px;
+
+  background:#38bdf8;
+
+  bottom:-80px;
+  right:-60px;
+
+}
+
+
+.circle3{
+
+  width:180px;
+  height:180px;
+
+  background:#bae6fd;
+
+  top:50%;
+  left:10%;
+
+}
+
+
+.circle4{
+
+  width:140px;
+  height:140px;
+
+  background:#0ea5e9;
+
+  top:15%;
+  right:15%;
+
+}
+
+
+/* =========================================
+   FLOAT ANIMATION
+========================================= */
+
+@keyframes float{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-20px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+
+/* =========================================
+   LOGIN CONTAINER
+========================================= */
+
+.login-container{
+
+  width:430px;
+
+  padding:50px 40px;
+
+  border-radius:35px;
+
+  background:
+  rgba(255,255,255,0.28);
+
+  border:
+  1px solid rgba(255,255,255,0.4);
+
+  backdrop-filter:blur(20px);
+
+  -webkit-backdrop-filter:blur(20px);
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,0.08);
+
+  text-align:center;
+
+  position:relative;
+
+  z-index:10;
+
+}
+
+
+/* =========================================
+   LOGO IMAGE
+========================================= */
+
+.logo-image{
+
+  display:flex;
+  justify-content:center;
+
+  margin-bottom:20px;
+
+}
+
+
+.logo-image img{
+
+  width:110px;
+
+  object-fit:contain;
+
+}
+
+
+/* =========================================
+   LOGO TEXT
+========================================= */
+
+.logo-text{
+
+  font-size:58px;
+
+  font-family:'Great Vibes',cursive;
+
+  color:#0f172a;
+
+  margin-bottom:10px;
+
+}
+
+
+/* =========================================
+   PARAGRAPH
+========================================= */
+
+.login-container p{
+
+  color:#475569;
+
+  font-size:17px;
+
+  margin-bottom:35px;
+
+}
+
+
+/* =========================================
+   INPUT BOX
+========================================= */
+
+.input-box{
+
+  width:100%;
+
+  height:65px;
+
+  background:
+  rgba(255,255,255,0.45);
+
+  border:
+  1px solid rgba(255,255,255,0.5);
+
+  border-radius:18px;
+
+  margin-bottom:22px;
+
+  display:flex;
+  align-items:center;
+
+  padding:0 20px;
+
+  position:relative;
+
+  transition:0.3s ease;
+
+}
+
+
+.input-box:hover{
+
+  background:
+  rgba(255,255,255,0.6);
+
+}
+
+
+.input-box i{
+
+  font-size:18px;
+
+  color:#0ea5e9;
+
+}
+
+
+.input-box input{
+
+  width:100%;
+
+  height:100%;
+
+  border:none;
+
+  outline:none;
+
+  background:transparent;
+
+  margin-left:14px;
+
+  font-size:16px;
+
+  color:#0f172a;
+
+  font-weight:500;
+
+}
+
+
+.input-box input::placeholder{
+
+  color:#64748b;
+
+}
+
+
+/* =========================================
+   EYE ICON
+========================================= */
+
+.eye{
+
+  cursor:pointer;
+
+  position:absolute;
+
+  right:20px;
+
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.login-container button{
+
+  width:100%;
+
+  height:62px;
+
+  border:none;
+
+  outline:none;
+
+  border-radius:18px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  font-size:18px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s ease;
+
+  margin-top:10px;
+
+  box-shadow:
+  0 10px 25px rgba(14,165,233,0.3);
+
+}
+
+
+.login-container button:hover{
+
+  transform:translateY(-4px);
+
+  box-shadow:
+  0 20px 35px rgba(14,165,233,0.35);
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.login-footer{
+
+  margin-top:30px;
+
+  color:#475569;
+
+  font-size:15px;
+
+}
+
+
+.login-footer a{
+
+  color:#0284c7;
+
+  font-weight:700;
+
+}
+
+
+.login-footer a:hover{
+
+  text-decoration:underline;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:520px){
+
+  .login-container{
+
+    width:92%;
+
+    padding:40px 25px;
+
+  }
+
+  .logo-text{
+
+    font-size:46px;
+
+  }
+
+}
+
+/* =========================================
+   SIGNUP PAGE FIX
+========================================= */
+
+.signup-page{
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  position:relative;
+
+  padding:60px 20px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #dff4ff,
+    #c8ebff,
+    #b5e5ff
+  );
+
+  font-family:'Inter',sans-serif;
+
+  overflow-y:auto;   /* ADD THIS */
+}
+
+
+/* =========================================
+   ROUND LOGO FIX
+========================================= */
+
+.logo-image img{
+
+  width:110px;
+  height:110px;
+
+  object-fit:cover;
+
+  border-radius:50%;   /* ROUND */
+
+  border:4px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.08);
+
+}
+
+#floting_logo
+
+/* =========================================
+   LOGIN LOGO FLOAT FIX
+========================================= */
+
+.login-page .logo-image img{
+
+  width:110px;
+  height:110px;
+
+  object-fit:cover;
+
+  border-radius:50%;
+
+  animation:logoFloat 3s ease-in-out infinite;
+
+}
+
+
+/* FLOAT */
+
+@keyframes logoFloat{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-12px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+
+
+
+.google-wrapper{
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.google-btn{
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.google-btn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.google-btn img{
+  width: 22px;
+  height: 22px;
+}

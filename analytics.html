@@ -7,146 +7,346 @@
 
   <title>Analytics | STAXTUP</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="analytics.css">
+  <link rel="stylesheet" href="color_themes.css">
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </head>
-<script>
+<body class="analytics-page">
+  <body>
 
-// Fake dynamic data (later backend se aayega)
-let data = {
-  users: 0,
-  messages: 0,
-  jobs: 0,
-  growth: 0
-};
+  <button class="menu-toggle">
+  ☰
+</button>
+  
 
-// Animate numbers function
-function animateValue(id, start, end, duration) {
-
-  let obj = document.getElementById(id);
-  let range = end - start;
-  let current = start;
-  let increment = range / (duration / 20);
-
-  let timer = setInterval(function() {
-
-    current += increment;
-
-    if (current >= end) {
-      current = end;
-      clearInterval(timer);
-    }
-
-    obj.innerText = Math.floor(current) + (id === "growth" ? "%" : "+");
-
-  }, 20);
-}
-
-// Run animations on load
-window.onload = function() {
-
-  animateValue("users", 0, data.users, 1500);
-  animateValue("messages", 0, data.messages, 1200);
-  animateValue("jobs", 0, data.jobs, 1000);
-  animateValue("growth", 0, data.growth, 1000);
-
-};
-
-</script>
-
-<body class="dashboard-page">
+ <div class="sidebar">
 
 
-<!-- SIDEBAR -->
 
-<div class="sidebar">
+<!-- logo -->
 
-  <div class="sidebar-logo">
-    sta<span>X</span>tup
-  </div>
-
-  <div class="sidebar-links">
-
-    <a href="dashboard.html">Dashboard</a>
-    <a href="community.html">Community</a>
-    <a href="opportunities.html">Opportunities</a>
-    <a href="messages.html">Messages</a>
-    <a href="analytics.html">Analytics</a>
-
-  </div>
-
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
 </div>
 
-
-
-<!-- MAIN CONTENT -->
-
-<div class="dashboard-main">
-
-
-  <!-- TOPBAR -->
-
-  <div class="dashboard-topbar">
-
-    <h1>Analytics 📊</h1>
-
-    <a href="index.html" class="secondary-btn">Back Home</a>
-
+  <div class="logo-text">
+    
   </div>
 
 
 
-  <!-- STATS GRID -->
+    <a href="dashboard.html">
+      <i class="ti ti-home"></i>
+      Dashboard
+    </a>
 
+    <a href="profile_page.html">
+      <i class="ti ti-user"></i>
+      Profile
+    </a>
+
+    <a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+    <a href="community.html">
+      <i class="ti ti-users"></i>
+      Community
+    </a>
+
+    <a href="opportunities.html">
+      <i class="ti ti-briefcase"></i>
+      Opportunities
+    </a>
+
+    <a href="messages.html">
+      <i class="ti ti-message"></i>
+      Messages
+    </a>
+
+    <a href="analytics.html">
+      <i class="ti ti-chart-bar"></i>
+      Analytics
+    </a>
+
+    <a href="feed.html">
+      <i class="ti ti-rss"></i>
+      Feed
+    </a>
+
+    <a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+    <a href="Premium.html" class="premium-link">
+
+      <i class="ti ti-crown"></i>
+
+      UPGRADE👑
+
+    <a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="dashboard-main">
+
+  <!-- TOPBAR -->
+  <div class="dashboard-topbar">
+    <h1>Analytics 📊</h1>
+    <a href="index.html" class="secondary-btn">Back Home</a>
+  </div>
+
+  <!-- STATS GRID -->
   <div class="analytics-grid">
 
-
     <div class="analytics-card">
-      <h2 id="users">25K+</h2>
+      <h2 id="users">0</h2>
       <p>Community Members</p>
     </div>
 
-
     <div class="analytics-card">
-      <h2 id="messages">340+</h2>
+      <h2 id="messages">0</h2>
       <p>Messages Sent</p>
     </div>
 
-
     <div class="analytics-card">
-      <h2 id="jobs">120+</h2>
+      <h2 id="jobs">0</h2>
       <p>Opportunities Posted</p>
     </div>
 
-
     <div class="analytics-card">
-      <h2 id="growth">89%</h2>
+      <h2 id="growth">0</h2>
       <p>Growth Rate</p>
     </div>
 
   </div>
 
-
-
-  <!-- SIMPLE GRAPH SECTION -->
-
+  <!-- GRAPH SECTION -->
   <div class="graph-box">
-
-    <h3>Platform Growth</h3>
-
-    <div class="bar-container">
-
-      <div class="bar" style="height:60%"></div>
-      <div class="bar" style="height:80%"></div>
-      <div class="bar" style="height:40%"></div>
-      <div class="bar" style="height:90%"></div>
-      <div class="bar" style="height:70%"></div>
-
-    </div>
-
-  </div>
+  <h3>Platform Growth</h3>
+  <canvas id="growthChart"></canvas>
+</div>
 
 </div>
+
+
+<script type="module">
+
+import { db } from "./firebase.js";
+
+import {
+  collection,
+  onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================
+   LIVE COUNTERS
+========================= */
+
+let totalUsers = 0;
+let totalMessages = 0;
+let totalJobs = 0;
+let premiumUsers = 0;
+
+/* USERS */
+
+onSnapshot(
+  collection(db, "users"),
+  (snapshot) => {
+
+    totalUsers = snapshot.size;
+
+    document.getElementById("users")
+    .innerText = totalUsers + "+";
+
+    updateGrowth();
+    updateChart();
+
+  }
+);
+
+/* MESSAGES */
+
+onSnapshot(
+  collection(db, "messages"),
+  (snapshot) => {
+
+    totalMessages = snapshot.size;
+
+    document.getElementById("messages")
+    .innerText = totalMessages + "+";
+
+    updateChart();
+
+  }
+);
+
+/* OPPORTUNITIES */
+
+onSnapshot(
+  collection(db, "opportunities"),
+  (snapshot) => {
+
+    totalJobs = snapshot.size;
+
+    document.getElementById("jobs")
+    .innerText = totalJobs + "+";
+
+    updateChart();
+
+  }
+);
+
+/* PREMIUM USERS */
+
+onSnapshot(
+  collection(db, "subscriptions"),
+  (snapshot) => {
+
+    premiumUsers = snapshot.size;
+
+    updateGrowth();
+
+  }
+);
+
+/* =========================
+   GROWTH RATE
+========================= */
+
+function updateGrowth() {
+
+  let growth = 0;
+
+  if (totalUsers > 0) {
+
+    growth = (
+      (premiumUsers / totalUsers) * 100
+    ).toFixed(1);
+
+  }
+
+  document.getElementById("growth")
+  .innerText = growth + "%";
+
+}
+
+/* =========================
+   CHART
+========================= */
+
+let chart;
+
+function updateChart() {
+
+  const ctx =
+  document.getElementById("growthChart");
+
+  if (!ctx) return;
+
+  if (chart) {
+    chart.destroy();
+  }
+
+  chart = new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+
+      labels: [
+        "Users",
+        "Messages",
+        "Opportunities",
+        "Premium Users"
+      ],
+
+      datasets: [{
+
+        label: "Platform Analytics",
+
+        data: [
+          totalUsers,
+          totalMessages,
+          totalJobs,
+          premiumUsers
+        ],
+
+        backgroundColor: [
+          "#3b82f6",
+          "#22c55e",
+          "#f59e0b",
+          "#a855f7"
+        ]
+
+      }]
+
+    },
+
+    options: {
+
+      responsive: true,
+
+      plugins: {
+
+        legend: {
+          display: false
+        }
+
+      }
+
+    }
+
+  });
+
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click", (e) => {
+
+  e.preventDefault();
+
+  localStorage.clear();
+  sessionStorage.clear();
+
+  window.location.href =
+  "login.html";
+
+});
+
+</script>
+
 <footer class="site-credit">
 
   <p>
@@ -157,6 +357,5 @@ window.onload = function() {
   </p>
 
 </footer>
-
 </body>
 </html>

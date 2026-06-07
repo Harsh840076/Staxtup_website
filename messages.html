@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 
@@ -17,33 +17,54 @@
 
   <!-- ICONS -->
 
-  <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-
+  
   <!-- CSS -->
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="messages.css">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+
+
 
 </head>
 
-<body class="dashboard-page">
+<body class="messages-page">
 
+
+  <button class="menu-toggle">
+  ☰
+</button>
 
 <!-- SIDEBAR -->
 
 <div class="sidebar">
 
-  <div class="sidebar-logo">
-    sta<span>X</span>tup
+
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
   </div>
-
-
-  <div class="sidebar-links">
-
     <a href="dashboard.html">
       <i class="ti ti-home"></i>
       Dashboard
+
     </a>
+    <a href="profile_page.html">
+      <i class="ti ti-user"></i>
+      Profile
+    </a>
+
+    <a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
 
     <a href="community.html">
       <i class="ti ti-users"></i>
@@ -65,145 +86,97 @@
       Analytics
     </a>
 
-  </div>
+    <a href="feed.html">
+      <i class="ti ti-rss"></i>
+      Feed
+    </a>
+
+    <a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+    <a href="Premium.html" class="premium-link">
+
+      <i class="ti ti-crown"></i>
+
+      UPGRADE👑
+
+    </a>
+
+    <a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
+ 
 
 </div>
 
 
 
 <!-- MAIN CONTENT -->
-
 <div class="dashboard-main">
 
-
   <!-- TOPBAR -->
-
   <div class="dashboard-topbar">
-
-    <h1>
-      Messages 💬
-    </h1>
-
-    <a href="index.html" class="secondary-btn">
-      Back Home
-    </a>
-
+    <h1>Messages 💬</h1>
+    <a href="index.html" class="secondary-btn">Back Home</a>
   </div>
 
-
-
   <!-- MESSAGES CONTAINER -->
-
   <div class="messages-container">
 
-
-    <!-- LEFT CHAT USERS -->
-
-    <div class="chat-list">
-
-      <div class="chat-user">
-
-        <h4>Rahul Sharma</h4>
-
-        <p>Frontend Developer</p>
-
-      </div>
-
-
-      <div class="chat-user">
-
-        <h4>Priya Verma</h4>
-
-        <p>UI/UX Designer</p>
-
-      </div>
-
-
-      <div class="chat-user">
-
-        <h4>Aman Gupta</h4>
-
-        <p>Startup Founder</p>
-
-      </div>
-
-
-      <div class="chat-user">
-
-        <h4>Sneha Kapoor</h4>
-
-        <p>Marketing Expert</p>
-
-      </div>
-
-    </div>
-
-
+    <!-- LEFT USERS (LIVE FROM FIRESTORE) -->
+    <div class="chat-list" id="chatList"></div>
 
     <!-- RIGHT CHAT BOX -->
-
     <div class="chat-box">
 
-
       <!-- CHAT HEADER -->
-
       <div class="chat-header">
-
-        <h3>Rahul Sharma</h3>
-
-        <p>Online</p>
-
+        <h3 id="chatName">Select User</h3>
+        <p id="chatRole"></p>
       </div>
-
-
 
       <!-- CHAT MESSAGES -->
+      <div class="chat-messages" id="chatMessages"></div>
 
-      <div class="chat-messages" id="chatMessages">
+      <!-- INPUT -->
+      <div class="message-input">
 
+        <input type="file" id="fileInput" hidden />
 
-        <div class="message received">
-          Hey! I checked your startup profile.
-        </div>
+        <button onclick="document.getElementById('fileInput').click()">📎</button>
 
+        <button onclick="toggleEmoji()">😊</button>
 
-        <div class="message sent">
-          Thanks! Glad you liked it 🚀
-        </div>
+        <input type="text" id="messageInput" placeholder="Type your message..." />
 
-
-        <div class="message received">
-          I would love to collaborate with your team.
-        </div>
-
-
-        <div class="message sent">
-          Sure! Let's discuss the project details.
-        </div>
-
-
-        <div class="message received">
-          Perfect 👍
-        </div>
+        <button onclick="sendMessage()">Send</button>
 
       </div>
 
-
-
-      <!-- MESSAGE INPUT -->
-
-      <div class="message-input">
-
-        <input
-        type="text"
-        id="messageInput"
-        placeholder="Type your message...">
-
-
-        <button onclick="sendMessage()">
-          Send
-        </button>
-
+      <!-- EMOJI BOX -->
+      <div id="emojiBox" style="display:none;">
+        😀 😃 😄 😁 😂 🤣 😊 😍 😘 😎 🤔 😢 😡 👍 👎 ❤️ 🔥 🎉
       </div>
 
     </div>
@@ -214,45 +187,306 @@
 
 
 
-<!-- JAVASCRIPT -->
 
-<script>
+<script type="module">
 
-function sendMessage() {
+/* ================= IMPORTS ================= */
 
-  let input = document.getElementById("messageInput");
+import { db } from "./firebase.js";
 
-  let message = input.value;
+import {
+  collection,
+  getDocs,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  if(message.trim() === "") {
-    return;
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+/* ================= INIT ================= */
+
+const authInstance = getAuth();
+const storage = getStorage();
+
+/* ================= GLOBAL STATE ================= */
+
+let currentUser = null;
+let currentRoomId = null;
+let replyTo = null;
+
+/* ================= AUTH ================= */
+
+onAuthStateChanged(authInstance, async (user) => {
+
+  if (user) {
+    currentUser = user.uid;
+    console.log("Logged In:", currentUser);
+    await loadUsers();
+  } else {
+    console.log("No User Login");
   }
 
-  let chatBox = document.getElementById("chatMessages");
+});
 
-  let newMessage = document.createElement("div");
 
-  newMessage.classList.add("message", "sent");
 
-  newMessage.innerText = message;
+async function loadUsers() {
 
-  chatBox.appendChild(newMessage);
+  const container = document.querySelector(".chat-list");
+  if (!container) return;
+
+  const snap = await getDocs(collection(db, "users"));
+
+  let html = "";
+
+  snap.forEach((d) => {
+
+    const u = d.data();
+    const uid = d.id;
+
+    if (uid === currentUser) return;
+    if (u.role === "admin") return;
+
+    html += `
+      <div class="chat-user"
+        onclick="openChat('${uid}','${u.name}','${u.role}', event)">
+
+        <h4>${u.name}</h4>
+        <p>${u.role || "Member"}</p>
+
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+
+/* ================= ROOM ID ================= */
+
+function getRoomId(a, b) {
+  return a < b ? a + "_" + b : b + "_" + a;
+}
+
+
+/* ================= OPEN CHAT ================= */
+
+window.openChat = function(uid, name, role, e) {
+
+  currentRoomId = getRoomId(currentUser, uid);
+
+  document.getElementById("chatName").innerText = name;
+  document.getElementById("chatRole").innerText = role;
+
+  loadMessages();
+  listenTyping();
+
+  document.querySelectorAll(".chat-user")
+    .forEach(x => x.classList.remove("active-user"));
+
+  if (e) e.currentTarget.classList.add("active-user");
+};
+
+
+/* ================= FILE UPLOAD ================= */
+
+async function uploadFile(file) {
+
+  const fileRef = ref(storage, `chatFiles/${Date.now()}_${file.name}`);
+
+  await uploadBytes(fileRef, file);
+
+  const url = await getDownloadURL(fileRef);
+
+  return {
+    url,
+    name: file.name,
+    type: file.type
+  };
+}
+
+
+/* ================= SEND MESSAGE ================= */
+
+window.sendMessage = async function () {
+
+  const msgInput = document.getElementById("messageInput");
+  const fileInput = document.getElementById("fileInput");
+
+  if (!currentUser || !currentRoomId) return;
+
+  let text = input.value.trim();
+  let fileData = null;
+
+  if (!text && fileInput.files.length === 0) return;
+
+  if (fileInput.files.length > 0) {
+    fileData = await uploadFile(fileInput.files[0]);
+  }
+
+  await addDoc(
+    collection(db, "chats", currentRoomId, "messages"),
+    {
+      senderId: currentUser,
+      text: text || "",
+      file: fileData || null,
+      timestamp: serverTimestamp(),
+      replyTo: replyTo ? replyTo.text : null
+    }
+  );
 
   input.value = "";
+  fileInput.value = "";
+  replyTo = null;
+};
 
-  chatBox.scrollTop = chatBox.scrollHeight;
+
+/* ================= LOAD MESSAGES ================= */
+
+function loadMessages() {
+
+  const q = query(
+    collection(db, "chats", currentRoomId, "messages"),
+    orderBy("timestamp")
+  );
+
+  onSnapshot(q, (snap) => {
+
+    let html = "";
+
+    snap.forEach((docu) => {
+
+      const m = docu.data();
+
+      html += `
+        <div class="message ${m.senderId === currentUser ? "sent" : "received"}">
+
+          ${m.replyTo ? `<div class="reply">↪ ${m.replyTo}</div>` : ""}
+
+          ${m.text ? `<div class="text">${m.text}</div>` : ""}
+
+          ${m.file ? renderFile(m.file) : ""}
+
+        </div>
+      `;
+    });
+
+    document.getElementById("chatMessages").innerHTML = html;
+
+  });
+}
+
+
+/* ================= FILE RENDER ================= */
+
+function renderFile(file) {
+
+  if (file.type.startsWith("image/")) {
+    return `
+      <img src="${file.url}" style="max-width:200px;border-radius:10px;margin-top:8px;">
+    `;
+  }
+
+  return `
+    <a href="${file.url}" target="_blank">📄 ${file.name}</a>
+  `;
+}
+
+
+/* ================= TYPING ================= */
+
+document.getElementById("messageInput")
+.addEventListener("input", async () => {
+
+  if (!currentRoomId) return;
+
+  await setDoc(doc(db, "chats", currentRoomId, "typing", currentUser), {
+    typing: true
+  });
+
+  setTimeout(() => {
+    setDoc(doc(db, "chats", currentRoomId, "typing", currentUser), {
+      typing: false
+    });
+  }, 1000);
+
+});
+
+
+/* ================= LISTEN TYPING ================= */
+
+function listenTyping() {
+
+  onSnapshot(collection(db, "chats", currentRoomId, "typing"), (snap) => {
+
+    let txt = "";
+
+    snap.forEach((d) => {
+      if (d.data().typing && d.id !== currentUser) {
+        txt = "Typing...";
+      }
+    });
+
+    const box = document.getElementById("typingBox");
+    if (box) box.innerText = txt;
+
+  });
 
 }
 
 
-/* ENTER KEY SUPPORT */
+/* ================= ENTER SEND ================= */
 
 document.getElementById("messageInput")
-.addEventListener("keypress", function(event) {
+.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") sendMessage();
+});
 
-  if(event.key === "Enter") {
-    sendMessage();
+
+/* ================= EMOJI ================= */
+
+window.toggleEmojiPicker = function () {
+  const box = document.getElementById("emojiBox");
+  if (!box) return;
+
+  box.style.display = box.style.display === "block" ? "none" : "block";
+};
+
+document.addEventListener("click", (e) => {
+
+  if (e.target.classList.contains("emoji")) {
+    document.getElementById("messageInput").value += e.target.textContent;
   }
+
+});
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click",(e)=>{
+
+  e.preventDefault();
+
+  localStorage.clear();
+  sessionStorage.clear();
+
+  window.location.href =
+  "login.html";
 
 });
 
@@ -267,5 +501,6 @@ document.getElementById("messageInput")
   </p>
 
 </footer>
+
 </body>
 </html>

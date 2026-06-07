@@ -2,54 +2,228 @@
 <html lang="en">
 <head>
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
 
-  <title>STAXTUP Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="style.css">
+<title>STAXTUP Login</title>
+
+<!-- GOOGLE FONT -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="login.css">
 
 </head>
 
 <body class="login-page">
 
-  <div class="login-container">
+<!-- BACKGROUND CIRCLES -->
 
-    <h1>STAXTUP Login</h1>
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+<div class="circle circle4"></div>
 
-    <p>Welcome back! Please login to continue</p>
+<!-- LOGIN CARD -->
 
-    <input type="text" placeholder="Email or Username" id="loginUser">
+<div class="login-container">
 
-    <input type="password" placeholder="Password" id="loginPass">
+  <!-- LOGO IMAGE -->
 
-    <!-- LOGIN BUTTON (WORKING REDIRECT) -->
-    <button onclick="loginUser()">
-      Login
-    </button>
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
 
-    <div class="login-footer">
-      Don’t have an account?
-      <a href="signup.html">Sign up</a>
-    </div>
+  <div class="logo-text">
+    
+  </div>
+
+ 
+
+  <p>
+    Welcome back! Please login to continue
+  </p>
+
+  <!-- EMAIL -->
+
+  <div class="input-box">
+
+    <i class="fa-regular fa-user"></i>
+
+    <input type="text"
+    placeholder="Email or Username"
+    id="loginUser">
 
   </div>
 
-  <script>
-    function loginUser() {
+  <!-- PASSWORD -->
 
-      let user = document.getElementById("loginUser").value;
-      let pass = document.getElementById("loginPass").value;
+  <div class="input-box">
 
-      if(user === "" || pass === "") {
-        alert("Please fill all fields");
+    <i class="fa-solid fa-lock"></i>
+
+    <input type="password"
+    placeholder="Password"
+    id="loginPass">
+
+    <i class="fa-regular fa-eye eye"></i>
+
+  </div>
+
+  <!-- BUTTON -->
+
+  <button onclick="loginUser()">
+    Login
+  </button>
+  <button class="admin-btn" onclick="goToAdmin()">
+  Admin Login
+</button>
+
+<div class="google-wrapper">
+  <button class="google-btn" onclick="googleLogin()">
+    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google">
+  </button>
+</div>
+  <!-- FOOTER -->
+
+  <div class="login-footer">
+
+    Don’t have an account?
+    <a href="signup.html">Sign up</a>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  collection,
+  query,
+  where,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* =========================================
+   LOGIN FUNCTION (EMAIL + USERNAME)
+========================================= */
+
+window.loginUser = async function () {
+
+  let user = document.getElementById("loginUser").value.trim();
+  let pass = document.getElementById("loginPass").value;
+
+  if (!user || !pass) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+
+    let email = user;
+
+    // 🔥 If username entered (not email)
+    if (!user.includes("@")) {
+
+      const q = query(
+        collection(db, "users"),
+        where("username", "==", user)
+      );
+
+      const snap = await getDocs(q);
+
+      if (snap.empty) {
+        alert("Username not found");
         return;
       }
 
-      // temporary login (frontend only)
-      window.location.href = "welcome.html";
+      snap.forEach(doc => {
+        email = doc.data().email;
+      });
     }
-  </script>
 
+    // 🔥 LOGIN WITH FIREBASE AUTH
+    await signInWithEmailAndPassword(auth, email, pass);
+
+    
+
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+
+/* =========================================
+   GOOGLE LOGIN
+========================================= */
+
+import {
+  GoogleAuthProvider,
+  signInWithRedirect
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const provider = new GoogleAuthProvider();
+
+window.googleLogin = async function () {
+  try {
+    await signInWithRedirect(auth, provider);
+  } catch (err) {
+    
+  }
+};
+
+
+/* =========================================
+   PASSWORD SHOW / HIDE
+========================================= */
+
+const eye = document.querySelector(".eye");
+const passwordInput = document.getElementById("loginPass");
+
+eye.addEventListener("click", () => {
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    eye.classList.add("fa-eye-slash");
+  } else {
+    passwordInput.type = "password";
+    eye.classList.remove("fa-eye-slash");
+  }
+
+});
+
+window.goToAdmin = function () {
+  window.location.href = "Admin.html"; 
+};
+
+/* =========================================
+   ADMIN LOGIN REDIRECT
+========================================= */
+
+window.goToAdmin = function () {
+  window.location.href = "Admin.html";
+};
+
+</script>
 </body>
 </html>

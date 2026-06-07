@@ -22,7 +22,7 @@
 
   <!-- CSS -->
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
 
 </head>
 
@@ -339,6 +339,22 @@
 <!-- JAVASCRIPT -->
 
 <script src="script.js"></script>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuToggle = document.getElementById("menu-toggle");
+const mobileNav = document.getElementById("mobile-nav");
+
+menuToggle.addEventListener("click", () => {
+
+  mobileNav.classList.toggle("active");
+
+});
+
+</script>
+
 
 </body>
 </html>

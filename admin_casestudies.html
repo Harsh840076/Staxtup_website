@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Admin - Case Studies</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+
+  background:linear-gradient(
+    135deg,
+    #dff7ff,
+    #c7ecff,
+    #b8e7ff,
+    #dff6ff
+  );
+
+  min-height:100vh;
+
+  color:#0f172a;
+
+  display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+
+  width:270px;
+  height:100vh;
+
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:25px 18px;
+
+  background:rgba(255,255,255,0.28);
+
+  backdrop-filter:blur(18px);
+
+  border-right:1px solid rgba(255,255,255,0.45);
+
+  overflow-y:auto;
+}
+
+.sidebar::-webkit-scrollbar{
+  width:0;
+}
+
+/* LOGO */
+
+.logo-image{
+
+  display:flex;
+  justify-content:center;
+
+  margin-bottom:40px;
+}
+
+.logo-image img{
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  background:white;
+
+  padding:5px;
+
+  border:3px solid rgba(255,255,255,0.5);
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* LINKS */
+
+.sidebar a{
+
+  text-decoration:none;
+
+  color:#0f172a;
+
+  padding:15px 18px;
+
+  margin-bottom:12px;
+
+  border-radius:14px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+
+  background:rgba(56,189,248,0.14);
+
+  transform:translateX(5px);
+}
+
+.sidebar a.active{
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+
+  margin-left:270px;
+
+  width:calc(100% - 270px);
+
+  padding:35px;
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:35px;
+}
+
+.title h1{
+
+  font-size:38px;
+
+  font-weight:800;
+}
+
+.title p{
+
+  margin-top:6px;
+
+  color:#475569;
+}
+
+.admin-box{
+
+  background:rgba(255,255,255,0.45);
+
+  backdrop-filter:blur(14px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  padding:12px 18px;
+
+  border-radius:18px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+}
+
+.admin-avatar{
+
+  width:45px;
+  height:45px;
+
+  border-radius:50%;
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+}
+
+/* ================= FORM ================= */
+
+.case-form{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  padding:30px;
+
+  margin-bottom:35px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.05);
+}
+
+.form-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(250px,1fr));
+
+  gap:20px;
+}
+
+input,
+textarea,
+select{
+
+  width:100%;
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:rgba(255,255,255,0.55);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  outline:none;
+}
+
+textarea{
+
+  resize:none;
+
+  height:140px;
+}
+
+/* BUTTON */
+
+.publish-btn{
+
+  margin-top:20px;
+
+  border:none;
+
+  padding:15px 24px;
+
+  border-radius:14px;
+
+  background:linear-gradient(
+    135deg,
+    #38bdf8,
+    #0ea5e9
+  );
+
+  color:white;
+
+  font-size:15px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  box-shadow:
+  0 10px 25px rgba(56,189,248,0.35);
+}
+
+/* ================= CASE GRID ================= */
+
+.case-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(340px,1fr));
+
+  gap:25px;
+}
+
+/* CARD */
+
+.case-card{
+
+  background:rgba(255,255,255,0.38);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,0.45);
+
+  border-radius:24px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.05);
+
+  transition:0.3s;
+}
+
+.case-card:hover{
+
+  transform:translateY(-6px);
+}
+
+/* IMAGE */
+
+.case-image{
+
+  width:100%;
+  height:220px;
+
+  object-fit:cover;
+}
+
+/* CONTENT */
+
+.case-content{
+
+  padding:24px;
+}
+
+.case-tag{
+
+  display:inline-block;
+
+  padding:7px 14px;
+
+  border-radius:30px;
+
+  background:rgba(56,189,248,0.14);
+
+  color:#0284c7;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  margin-bottom:14px;
+}
+
+.case-title{
+
+  font-size:24px;
+
+  font-weight:800;
+
+  margin-bottom:12px;
+}
+
+.case-desc{
+
+  color:#475569;
+
+  line-height:1.7;
+
+  margin-bottom:20px;
+}
+
+/* STATS */
+
+.case-stats{
+
+  display:flex;
+
+  gap:14px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:20px;
+}
+
+.stat{
+
+  background:rgba(255,255,255,0.55);
+
+  padding:10px 14px;
+
+  border-radius:14px;
+
+  font-size:13px;
+
+  font-weight:700;
+
+  color:#0284c7;
+}
+
+/* ACTIONS */
+
+.case-actions{
+
+  display:flex;
+
+  gap:12px;
+}
+
+.edit-btn,
+.delete-btn{
+
+  flex:1;
+
+  border:none;
+
+  padding:12px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:700;
+}
+
+.edit-btn{
+
+  background:#38bdf8;
+
+  color:white;
+}
+
+.delete-btn{
+
+  background:#fb7185;
+
+  color:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+  .sidebar{
+    width:90px;
+  }
+
+  .sidebar a span{
+    display:none;
+  }
+
+  .main{
+    margin-left:90px;
+    width:calc(100% - 90px);
+  }
+
+  .logo-image img{
+    width:60px;
+    height:60px;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+☰
+</button>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+  <div class="logo-image">
+    <img src="assets/logo.png">
+  </div>
+<a href="admin_dashboard.html" >
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+  <a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_blogs.html" >
+    <i class="ti ti-file-text"></i>
+    <span>Blogs</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html" >
+
+  <i class="ti ti-crown"></i>
+
+  Admin UPGRADE 👑
+
+</a>
+
+<a href="admin_subscriptions.html" >
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html" class="active">
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+
+  <a href="admin_support.html" >
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+</div>
+  
+
+  <a href="admin_casestudies.html" class="active">
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+ 
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+  <!-- TOPBAR -->
+
+  <div class="topbar">
+
+    <div class="title">
+
+      <h1>Case Studies</h1>
+
+      <p>
+        Manage startup success stories and growth reports
+      </p>
+
+    </div>
+
+    <div class="admin-box">
+
+      <div class="admin-avatar"></div>
+
+      <div>
+        <h4>Harsh</h4>
+        <small>Super Admin</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FORM -->
+
+  <div class="case-form">
+
+    <div class="form-grid">
+
+      <input
+      type="text"
+      id="caseTitle"
+      placeholder="Startup / Case Study Title">
+
+      <select id="caseCategory">
+
+        <option>Startup</option>
+        <option>AI</option>
+        <option>Business</option>
+        <option>Technology</option>
+
+      </select>
+
+      <input
+      type="text"
+      id="caseImage"
+      placeholder="Image URL">
+
+      <input
+      type="text"
+      id="caseGrowth"
+      placeholder="Growth Result">
+
+      <input
+      type="text"
+      id="caseRevenue"
+      placeholder="Revenue / Funding">
+
+      <textarea
+      id="caseDesc"
+      placeholder="Write case study description..."></textarea>
+
+    </div>
+
+    <button class="publish-btn" id="publishCase">
+
+      Publish Case Study
+
+    </button>
+
+  </div>
+
+  <!-- CASE GRID -->
+
+  <div class="case-grid" id="caseGrid">
+
+    <!-- CARD -->
+
+    <div class="case-card">
+
+      <img
+      src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop"
+      class="case-image">
+
+      <div class="case-content">
+
+        <div class="case-tag">
+          Startup
+        </div>
+
+        <div class="case-title">
+          How STAXTUP Grew 400%
+        </div>
+
+        <div class="case-desc">
+
+          Learn how premium systems, founder tools and startup networking helped STAXTUP rapidly scale.
+
+        </div>
+
+        <div class="case-stats">
+
+          <div class="stat">
+            🚀 400% Growth
+          </div>
+
+          <div class="stat">
+            💰 ₹25L Funding
+          </div>
+
+        </div>
+
+        <div class="case-actions">
+
+          <button class="edit-btn">
+            Edit
+          </button>
+
+          <button class="delete-btn">
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module">
+import { db } from "./firebase.js";
+import {
+  collection,
+  addDoc,
+  onSnapshot,
+  deleteDoc,
+  doc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ================= ELEMENTS ================= */
+const publishBtn = document.getElementById("publishCase");
+const caseGrid = document.getElementById("caseGrid");
+
+/* ================= STATE ================= */
+window.editingId = null;
+
+/* ================= CLEAR FORM ================= */
+function clearForm(){
+  document.getElementById("caseTitle").value = "";
+  document.getElementById("caseCategory").value = "Startup";
+  document.getElementById("caseImage").value = "";
+  document.getElementById("caseGrowth").value = "";
+  document.getElementById("caseRevenue").value = "";
+  document.getElementById("caseDesc").value = "";
+}
+
+/* ================= SHOW TOAST (optional) ================= */
+function showToast(msg){
+  let toast = document.getElementById("toast");
+  if(!toast) return;
+
+  toast.innerText = msg;
+  toast.style.display = "block";
+
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+}
+
+/* ================= CREATE / UPDATE ================= */
+publishBtn.addEventListener("click", async () => {
+
+  const dataObj = {
+    title: document.getElementById("caseTitle").value,
+    category: document.getElementById("caseCategory").value,
+    image: document.getElementById("caseImage").value,
+    growth: document.getElementById("caseGrowth").value,
+    revenue: document.getElementById("caseRevenue").value,
+    desc: document.getElementById("caseDesc").value
+  };
+
+  if(
+    !dataObj.title ||
+    !dataObj.image ||
+    !dataObj.growth ||
+    !dataObj.revenue ||
+    !dataObj.desc
+  ){
+    alert("Please fill all fields");
+    return;
+  }
+
+  /* UPDATE MODE */
+  if(window.editingId){
+
+    await updateDoc(doc(db, "caseStudies", window.editingId), dataObj);
+
+    window.editingId = null;
+
+    showToast("Updated Successfully ✏️");
+  }
+
+  /* CREATE MODE */
+  else{
+
+    await addDoc(collection(db, "caseStudies"), {
+      ...dataObj,
+      createdAt: serverTimestamp()
+    });
+
+    showToast("Published Successfully 🚀");
+  }
+
+  clearForm();
+});
+
+/* ================= REALTIME LOAD ================= */
+onSnapshot(collection(db, "caseStudies"), (snap) => {
+
+  caseGrid.innerHTML = "";
+
+  snap.forEach((docSnap) => {
+
+    const data = docSnap.data();
+
+    const card = document.createElement("div");
+    card.classList.add("case-card");
+
+    card.innerHTML = `
+      <img src="${data.image}" class="case-image">
+
+      <div class="case-content">
+
+        <div class="case-tag">${data.category}</div>
+
+        <div class="case-title">${data.title}</div>
+
+        <div class="case-desc">${data.desc}</div>
+
+        <div class="case-stats">
+          <div class="stat">🚀 ${data.growth}</div>
+          <div class="stat">💰 ${data.revenue}</div>
+        </div>
+
+        <div class="case-actions">
+          <button class="edit-btn">Edit</button>
+          <button class="delete-btn">Delete</button>
+        </div>
+
+      </div>
+    `;
+
+    /* ================= DELETE ================= */
+    card.querySelector(".delete-btn").onclick = async () => {
+
+      const confirmDelete = confirm("Delete this case study?");
+
+      if(!confirmDelete) return;
+
+      await deleteDoc(doc(db, "caseStudies", docSnap.id));
+
+      showToast("Deleted 🗑️");
+    };
+
+    /* ================= EDIT ================= */
+    card.querySelector(".edit-btn").onclick = () => {
+
+      document.getElementById("caseTitle").value = data.title;
+      document.getElementById("caseCategory").value = data.category;
+      document.getElementById("caseImage").value = data.image;
+      document.getElementById("caseGrowth").value = data.growth;
+      document.getElementById("caseRevenue").value = data.revenue;
+      document.getElementById("caseDesc").value = data.desc;
+
+      window.editingId = docSnap.id;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    caseGrid.appendChild(card);
+  });
+});
+</script>
+
+</body>
+</html>

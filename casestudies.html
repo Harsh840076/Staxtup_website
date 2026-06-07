@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Case Studies</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+
+  background:#d7e9f5;
+
+  color:#0f172a;
+
+  overflow-x:hidden;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+
+  width:270px;
+
+  height:100vh;
+
+  position:fixed;
+
+  left:0;
+  top:0;
+
+  background:#dbeaf5;
+
+  padding:28px 18px;
+
+  overflow-y:auto;
+
+  border-right:1px solid #c8dceb;
+}
+
+/* LOGO */
+
+.logo-image{
+
+  display:flex;
+
+  justify-content:center;
+
+  margin-bottom:40px;
+}
+
+.logo-image img{
+
+  width:95px;
+  height:95px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:5px solid white;
+}
+
+/* LINKS */
+
+.sidebar a{
+
+  text-decoration:none;
+
+  color:#334155;
+
+  font-size:17px;
+
+  font-weight:700;
+
+  padding:18px 22px;
+
+  border-radius:20px;
+
+  margin-bottom:14px;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  transition:0.3s;
+}
+
+.sidebar a i{
+
+  font-size:23px;
+}
+
+.sidebar a:hover{
+
+  background:#cfe2f3;
+
+  transform:translateX(4px);
+}
+
+.sidebar a.active{
+
+  background:linear-gradient(
+    135deg,
+    #8b5cf6,
+    #7c3aed
+  );
+
+  color:white;
+}
+
+/* PREMIUM */
+
+.premium-link{
+
+  margin-top:auto;
+
+  background:linear-gradient(
+    135deg,
+    #f59e0b,
+    #f97316
+  );
+
+  color:white !important;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+
+  margin-left:270px;
+
+  padding:50px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+  margin-bottom:45px;
+}
+
+.hero h1{
+
+  font-size:58px;
+
+  font-weight:800;
+
+  margin-bottom:18px;
+}
+
+.hero span{
+
+  color:#7c3aed;
+}
+
+.hero p{
+
+  max-width:760px;
+
+  color:#475569;
+
+  line-height:1.8;
+
+  font-size:18px;
+}
+
+/* ================= GRID ================= */
+
+.case-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(350px,1fr));
+
+  gap:30px;
+}
+
+/* ================= CARD ================= */
+
+.case-card{
+
+  background:#edf6fc;
+
+  border-radius:30px;
+
+  overflow:hidden;
+
+  border:1px solid #d7e7f2;
+
+  box-shadow:
+  0 8px 25px rgba(0,0,0,0.05);
+
+  transition:0.3s;
+}
+
+.case-card:hover{
+
+  transform:translateY(-8px);
+}
+
+/* IMAGE */
+
+.case-image{
+
+  width:100%;
+
+  height:240px;
+
+  object-fit:cover;
+}
+
+/* CONTENT */
+
+.case-content{
+
+  padding:28px;
+}
+
+/* TAG */
+
+.case-tag{
+
+  display:inline-block;
+
+  padding:8px 15px;
+
+  border-radius:30px;
+
+  background:#ede9fe;
+
+  color:#7c3aed;
+
+  font-size:12px;
+
+  font-weight:700;
+
+  margin-bottom:16px;
+}
+
+/* TITLE */
+
+.case-title{
+
+  font-size:28px;
+
+  font-weight:800;
+
+  margin-bottom:14px;
+}
+
+/* DESC */
+
+.case-desc{
+
+  color:#475569;
+
+  line-height:1.8;
+
+  margin-bottom:22px;
+}
+
+/* STATS */
+
+.case-stats{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin-bottom:24px;
+}
+
+.stat-box{
+
+  text-align:center;
+}
+
+.stat-box h2{
+
+  font-size:28px;
+
+  color:#7c3aed;
+}
+
+.stat-box p{
+
+  font-size:14px;
+
+  color:#64748b;
+}
+
+/* BUTTON */
+
+.read-btn{
+
+  width:100%;
+
+  border:none;
+
+  padding:16px;
+
+  border-radius:16px;
+
+  background:linear-gradient(
+    135deg,
+    #8b5cf6,
+    #7c3aed
+  );
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.read-btn:hover{
+
+  transform:scale(1.03);
+}
+
+/* ================= MOBILE ================= */
+
+
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+/* MOBILE SIDEBAR FIX */
+@media (max-width:900px){
+
+  .sidebar{
+    left:-270px;
+    transition:0.3s ease;
+    z-index:9999;
+  }
+
+  .sidebar.active{
+    left:0;
+  }
+
+  .main{
+    margin-left:0 !important;
+    width:100% !important;
+    padding:80px 20px 20px !important;
+  }
+
+  .hero h1{
+    font-size:38px;
+  }
+
+  .case-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+  
+  <button class="menu-toggle">
+  ☰
+</button>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <!-- LOGO -->
+
+  <div class="logo-image">
+
+    <img src="assets/logo.png" alt="STAXTUP Logo">
+
+    <div class="logo-text">
+    
+  </div>
+
+  </div>
+
+  <!-- MENU -->
+
+  <a href="dashboard.html">
+
+    <i class="ti ti-home"></i>
+
+    <span>Dashboard</span>
+
+  </a>
+
+  <a href="profile_page.html">
+
+    <i class="ti ti-user"></i>
+
+    <span>Profile</span>
+
+  </a>
+
+  <a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+  <a href="community.html">
+
+    <i class="ti ti-users"></i>
+
+    <span>Community</span>
+
+  </a>
+
+  <a href="opportunities.html">
+
+    <i class="ti ti-briefcase"></i>
+
+    <span>Opportunities</span>
+
+  </a>
+
+  <a href="messages.html">
+
+    <i class="ti ti-message"></i>
+
+    <span>Messages</span>
+
+  </a>
+
+  <a href="analytics.html">
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Analytics</span>
+
+  </a>
+
+  <a href="feed.html">
+
+    <i class="ti ti-rss"></i>
+
+    <span>Feed</span>
+
+  </a>
+
+  <a href="blogs.html" >
+
+    <i class="ti ti-file-text"></i>
+
+    <span>blogs</span>
+
+  </a>
+
+   <a href="casestudies.html" class="active">
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+   </a>
+
+  <!-- PREMIUM -->
+
+  <a href="Premium.html" class="premium-link">
+
+    <i class="ti ti-crown"></i>
+
+    <span>UPGRADE 👑</span>
+
+  </a>
+
+  <a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+  
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <h1>
+      Startup <span>Case Studies</span>
+    </h1>
+
+    <p>
+
+      Explore real startup success stories,
+      founder journeys, funding growth,
+      marketing strategies and AI innovation
+      insights from the STAXTUP ecosystem.
+
+    </p>
+
+  </div>
+
+ <!-- GRID (EMPTY - FIRESTORE WILL LOAD DATA) -->
+<div class="case-grid"></div>
+  </div> 
+
+<script type="module">
+import { db } from "./firebase.js";
+import {
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ================= GRID ================= */
+const caseGrid = document.querySelector(".case-grid");
+
+/* ================= LOAD CASE STUDIES (REAL TIME) ================= */
+onSnapshot(collection(db, "caseStudies"), (snap) => {
+
+  caseGrid.innerHTML = "";
+
+  snap.forEach((docSnap) => {
+
+    const data = docSnap.data();
+
+    const card = document.createElement("div");
+    card.classList.add("case-card");
+
+    card.innerHTML = `
+      <img src="${data.image}" class="case-image">
+
+      <div class="case-content">
+
+        <div class="case-tag">${data.category}</div>
+
+        <div class="case-title">${data.title}</div>
+
+        <div class="case-desc">${data.desc}</div>
+
+        <div class="case-stats">
+
+          <div class="stat-box">
+            <h2>${data.growth}</h2>
+            <p>Growth</p>
+          </div>
+
+          <div class="stat-box">
+            <h2>${data.revenue}</h2>
+            <p>Revenue</p>
+          </div>
+
+        </div>
+
+        <button class="read-btn" onclick="openCase('${docSnap.id}')">
+          Read Case Study
+        </button>
+
+      </div>
+    `;
+
+    caseGrid.appendChild(card);
+  });
+
+});
+
+/* ================= OPEN CASE ================= */
+window.openCase = function(id){
+  alert("Open Case Study ID: " + id);
+};
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click",(e)=>{
+
+  e.preventDefault();
+
+  localStorage.clear();
+  sessionStorage.clear();
+
+  window.location.href =
+  "login.html";
+
+});
+</script>
+
+
+
+</body>
+</html>

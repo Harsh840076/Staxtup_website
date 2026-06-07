@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAXTUP Admin - Premium Plans</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="admin_premium.css">
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+  <button class="menu-toggle">
+☰
+</button>
+
+  <!-- LOGO -->
+
+  <div class="logo-image">
+    <img src="assets/logo.png" alt="Logo">
+  </div>
+
+  <!-- MENU -->
+
+  <a href="admin_dashboard.html">
+    <i class="ti ti-layout-dashboard"></i>
+    Dashboard
+  </a>
+
+  <a href="admin_user.html">
+    <i class="ti ti-users"></i>
+    Users
+  </a>
+
+  <a href="admin_posts.html">
+    <i class="ti ti-file-text"></i>
+    Posts
+  </a>
+
+<a href="admin_project.html" >
+    <i class="ti ti-headset"></i>
+    <span>Projects</span>
+  </a>
+
+  <a href="admin_blogs.html" >
+    <i class="ti ti-file-text"></i>
+    <span>Blogs</span>
+  </a>
+
+  <a href="admin_opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="admin_analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+  <a href="admin_premium.html" class="active">
+
+  <i class="ti ti-crown"></i>
+
+  Admin UPGRADE 👑
+
+</a>
+
+<a href="admin_subscriptions.html" >
+    <i class="ti ti-credit-card"></i>
+    <span>Subscriptions</span>
+  </a>
+
+  <a href="admin_casestudies.html">
+    <i class="ti ti-book"></i>
+    <span>Case Studies</span>
+  </a>
+
+   <a href="admin_support.html" >
+    <i class="ti ti-headset"></i>
+    <span>Support</span>
+  </a>
+
+
+  <a href="admin_settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="login.html">
+    <i class="ti ti-logout"></i>
+    Logout
+  </a>
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+  <!-- ================= TOPBAR ================= -->
+
+  <div class="topbar">
+
+    <div class="title">
+      <h1>Premium Plans</h1>
+      <p>Manage subscriptions, pricing and premium access</p>
+    </div>
+
+    <div class="admin-box">
+      <div class="admin-avatar"></div>
+      <div>
+        <h4>Harsh</h4>
+        <small>Super Admin</small>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= PLANS ================= -->
+
+  <div class="plan-grid">
+
+    <!-- CARD -->
+
+    <div class="plan-card">
+
+      <div class="badge">POPULAR</div>
+
+      <div class="plan-name">Founder Growth</div>
+
+      <div class="plan-price">
+        ₹999 <span>/month</span>
+      </div>
+
+      <ul class="features">
+
+        <li>Unlimited Startup Access</li>
+        <li>Community Features</li>
+        <li>Verified Founder Badge</li>
+        <li>Priority Support</li>
+
+      </ul>
+
+      <div class="btn-group">
+
+        <button class="edit-btn">
+          Edit
+        </button>
+
+        <button class="delete-btn">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="plan-card">
+
+      <div class="plan-name">Creator Premium</div>
+
+      <div class="plan-price">
+        ₹699 <span>/month</span>
+      </div>
+
+      <ul class="features">
+
+        <li>Advanced Creator Tools</li>
+        <li>Analytics Dashboard</li>
+        <li>Unlimited Uploads</li>
+        <li>Priority Visibility</li>
+
+      </ul>
+
+      <div class="btn-group">
+
+        <button class="edit-btn">
+          Edit
+        </button>
+
+        <button class="delete-btn">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="plan-card">
+
+      <div class="plan-name">Freelancer Starter</div>
+
+      <div class="plan-price">
+        ₹299 <span>/month</span>
+      </div>
+
+      <ul class="features">
+
+        <li>Basic Freelance Profile</li>
+        <li>Apply to Projects</li>
+        <li>Limited Analytics</li>
+        <li>Email Support</li>
+
+      </ul>
+
+      <div class="btn-group">
+
+        <button class="edit-btn">
+          Edit
+        </button>
+
+        <button class="delete-btn">
+          Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= ADD PLAN ================= -->
+
+  <div class="add-plan">
+
+    <h2>➕ Add New Premium Plan</h2>
+
+    <div class="form-grid">
+
+      <input type="text" placeholder="Plan Name">
+
+      <input type="text" placeholder="Monthly Price">
+
+      <select>
+
+  <option value="Founder">
+    Founder
+  </option>
+
+  <option value="Creator">
+    Creator
+  </option>
+
+  <option value="Freelancer">
+    Freelancer
+  </option>
+
+</select>
+
+      <textarea placeholder="Plan Features (one per line)"></textarea>
+
+    </div>
+
+    <button class="save-btn">
+      Save Plan
+    </button>
+
+  </div>
+
+</div>
+
+
+
+
+
+<script type="module">
+import { db } from "./firebase.js";
+import {
+  collection,
+  doc,
+  setDoc,
+  deleteDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================
+   UI
+========================= */
+
+const planGrid = document.querySelector(".plan-grid");
+const saveBtn = document.querySelector(".save-btn");
+
+const inputs = document.querySelectorAll("input");
+const select = document.querySelector("select");
+const textarea = document.querySelector("textarea");
+
+const plansRef = collection(db, "plans");
+
+/* =========================
+   REALTIME LOAD
+========================= */
+
+onSnapshot(plansRef, (snapshot) => {
+
+  planGrid.innerHTML = "";
+
+  snapshot.forEach((docSnap) => {
+
+    const data = docSnap.data();
+    const id = docSnap.id;
+
+    const card = document.createElement("div");
+    card.classList.add("plan-card");
+
+    const featuresHTML = (data.features || [])
+      .map(f => `<li>${f}</li>`)
+      .join("");
+
+    card.innerHTML = `
+      <div class="badge">${data.category}</div>
+      <div class="plan-name">${data.name}</div>
+      <div class="plan-price">₹${data.price} <span>/month</span></div>
+      <ul class="features">${featuresHTML}</ul>
+
+      <div class="btn-group">
+        <button class="edit-btn">Edit</button>
+        <button class="delete-btn">Delete</button>
+      </div>
+    `;
+
+    /* DELETE */
+    card.querySelector(".delete-btn").onclick = async () => {
+      await deleteDoc(doc(db, "plans", id));
+    };
+
+    /* EDIT (SAFE) */
+    card.querySelector(".edit-btn").onclick = () => {
+
+      inputs[0].value = data.name;
+      inputs[1].value = data.price;
+      select.value = data.category;
+      textarea.value = (data.features || []).join("\n");
+
+      // store editing id
+      saveBtn.dataset.editId = id;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    planGrid.appendChild(card);
+  });
+});
+
+/* =========================
+   SAVE / UPDATE PLAN
+========================= */
+
+saveBtn.addEventListener("click", async () => {
+
+  const name = inputs[0].value.trim();
+  const price = inputs[1].value.trim();
+  const category = select.value.trim().toLowerCase();
+
+  const features = textarea.value
+    .split("\n")
+    .map(f => f.trim())
+    .filter(f => f);
+
+  if (!name || !price || !category || features.length === 0) {
+    alert("Fill all fields");
+    return;
+  }
+
+  const id = saveBtn.dataset.editId 
+    ? saveBtn.dataset.editId
+    : `${name.toLowerCase()}-${category}`;
+
+  await setDoc(doc(db, "plans", id), {
+    name,
+    price,
+    category,
+    features
+  });
+
+  inputs[0].value = "";
+  inputs[1].value = "";
+  textarea.value = "";
+  select.selectedIndex = 0;
+  delete saveBtn.dataset.editId;
+});
+</script>
+
+
+</body>
+</html>

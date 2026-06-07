@@ -12,9 +12,23 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="opportunities.css">
+
+  <!-- ✅ ONLY FIX: SCROLL ENABLE -->
+  <style>
+    .opportunities-grid{
+      max-height: 70vh;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+  </style>
+
+  <link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
 
 </head>
+
+<body class="opportunities-page">
 
 <script>
 
@@ -39,8 +53,7 @@ function filterCards(type){
 
 }
 
-
-// RUN ONLY AFTER PAGE LOAD
+// SEARCH
 document.addEventListener("DOMContentLoaded", function(){
 
   let input = document.getElementById("searchInput");
@@ -68,118 +81,166 @@ document.addEventListener("DOMContentLoaded", function(){
 
 </script>
 
-<body class="dashboard-page">
 
+
+  <button class="menu-toggle">
+  ☰
+</button>
 
 <!-- SIDEBAR -->
+    
+    <div class="sidebar">
 
-<div class="sidebar">
 
-  <div class="sidebar-logo">
-    sta<span>X</span>tup
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
   </div>
 
-  <div class="sidebar-links">
+  <a href="dashboard.html">
+    <i class="ti ti-home"></i>
+    Dashboard
+  </a>
 
-    <a href="dashboard.html">Dashboard</a>
-    <a href="community.html">Community</a>
-    <a href="opportunities.html">Opportunities</a>
-    <a href="messages.html">Messages</a>
-    <a href="analytics.html">Analytics</a>
+  <a href="profile_page.html">
+  <i class="ti ti-user"></i>
+  Profile
+</a>
 
-  </div>
+<a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+
+  <a href="community.html">
+    <i class="ti ti-users"></i>
+    Community
+  </a>
+
+  <a href="opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="messages.html">
+    <i class="ti ti-message"></i>
+    Messages
+  </a>
+
+  <a href="analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+
+  <a href="./feed.html">
+  <i class="ti ti-rss"></i>
+  Feed
+</a>
+
+<a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+  <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span> 
+
+  </a>
+
+  <!-- PREMIUM OPTION -->
+
+<a href="Premium.html" class="active">
+
+  <i class="ti ti-crown"></i>
+
+  UPGRADE👑
+
+</a>
+
+<a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
 
 </div>
 
-
-
-<!-- MAIN CONTENT -->
-
+<!-- MAIN -->
 <div class="dashboard-main">
 
   <div class="dashboard-topbar">
-
     <h1>Opportunities Hub 🚀</h1>
-
     <a href="index.html" class="secondary-btn">Back Home</a>
-
   </div>
 
-  <!-- SEARCH BOX -->
-<div class="search-box">
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search opportunities...">
+  </div>
 
-  <input type="text" id="searchInput" placeholder="Search opportunities...">
+<!-- JOB POST BOX (ADD BY USER) -->
+<div class="job-post-box">
+
+  <input id="jobTitleInput" placeholder="Job Title">
+  <input id="jobDescInput" placeholder="Description">
+  <input id="jobTypeInput" placeholder="Type (job/freelance/startup)">
+  <input id="jobLocationInput" placeholder="Location">
+  <input id="jobSalaryInput" placeholder="Salary">
+
+  <button onclick="addJob()">Post Job</button>
 
 </div>
 
-<!-- FILTER BUTTONS -->
-<div class="filters">
-
-  <button onclick="filterCards('all')">All</button>
-  <button onclick="filterCards('job')">Jobs</button>
-  <button onclick="filterCards('freelance')">Freelance</button>
-  <button onclick="filterCards('startup')">Startup</button>
-  <button onclick="filterCards('investment')">Investment</button>
-
-</div>
-
-
+  <!-- FILTER -->
+  <div class="filters">
+    <button onclick="filterCards('all')">All</button>
+    <button onclick="filterCards('job')">Jobs</button>
+    <button onclick="filterCards('freelance')">Freelance</button>
+    <button onclick="filterCards('startup')">Startup</button>
+    <button onclick="filterCards('investment')">Investment</button>
+  </div>
 
   <!-- CARDS -->
-
   <div class="opportunities-grid">
-
 
     <div class="opportunity-card" data-type="job">
       <h3>Frontend Developer Intern</h3>
-      <p>Join a fast-growing startup and work on modern web applications.</p>
-
-      <button onclick="openApplyForm('Frontend Developer Intern')">
-        Apply Now
-      </button>
+      <p>Join startup</p>
+      <button onclick="openApplyForm('Frontend Developer Intern')">Apply Now</button>
     </div>
-
-
 
     <div class="opportunity-card" data-type="design">
       <h3>UI/UX Designer</h3>
-      <p>Design user-friendly interfaces for startup products and apps.</p>
-
-      <button onclick="openApplyForm('UI/UX Designer')">
-        Apply Now
-      </button>
-    </div>
-
-
-
-    <div class="opportunity-card" data-type="ml">
-      <h3>Machine Learning Intern</h3>
-      <p>Work on AI models, datasets and machine learning systems.</p>
-
-      <button onclick="openApplyForm('Machine Learning Intern')">
-        Apply Now
-      </button>
-    </div>
-
-
-
-    <div class="opportunity-card" data-type="marketing">
-      <h3>Startup Marketing Executive</h3>
-      <p>Help startups grow through branding and marketing campaigns.</p>
-
-      <button onclick="openApplyForm('Startup Marketing Executive')">
-        Apply Now
-      </button>
+      <p>Design apps</p>
+      <button onclick="openApplyForm('UI/UX Designer')">Apply Now</button>
     </div>
 
   </div>
 
 </div>
 
-
-
 <!-- APPLY POPUP -->
-
 <div class="apply-popup" id="applyPopup">
 
   <div class="apply-box">
@@ -188,88 +249,181 @@ document.addEventListener("DOMContentLoaded", function(){
 
     <h2 id="jobTitle">Apply</h2>
 
-
-
     <input type="text" id="fullName" placeholder="Full Name">
-
     <input type="email" id="email" placeholder="Email Address">
-
-    <input type="text" id="contact" placeholder="Contact Number" maxlength="10">
-
+    <input type="text" id="contact" placeholder="Contact Number">
     <input type="text" id="skills" placeholder="Skills">
-
-
 
     <label>Upload Resume</label>
     <input type="file" id="resume">
 
-
-
     <textarea id="message" placeholder="Why should we hire you?"></textarea>
 
-
-
-    <button onclick="submitApplication()">
-      Submit Application
-    </button>
+    <button onclick="submitApplication()">Submit Application</button>
 
   </div>
 
 </div>
 
+<!-- FIREBASE -->
+<script type="module">
 
+import { db, auth } from "./firebase.js";
 
-<!-- JAVASCRIPT -->
+import {
+  collection,
+  addDoc,
+  serverTimestamp,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script>
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const storage = getStorage();
 
 let selectedJob = "";
+let currentUser = null;
 
-function openApplyForm(jobName){
+/* AUTH */
+auth.onAuthStateChanged((user)=>{
+  if(user){
+    currentUser = user;
+    loadJobs();   // ✅ REAL JOB LOAD
+  }
+});
 
-  selectedJob = jobName;
+/* ================= JOB POST SYSTEM ================= */
 
-  document.getElementById("applyPopup").style.display = "flex";
-  document.getElementById("jobTitle").innerText = "Apply For " + jobName;
+/* LOAD JOBS FROM FIRESTORE */
+function loadJobs(){
 
+  const container = document.querySelector(".opportunities-grid");
+
+  onSnapshot(collection(db,"opportunities"), (snapshot)=>{
+
+    let html = "";
+
+    snapshot.forEach((doc)=>{
+
+      const job = doc.data();
+      const id = doc.id;
+
+      html += `
+        <div class="opportunity-card" data-type="${job.type || 'job'}">
+
+          <h3>${job.title}</h3>
+          <p>${job.description}</p>
+
+          <small>${job.location || ''} | ${job.salary || ''}</small>
+
+          <button onclick="openApplyForm('${job.title}')">
+            Apply Now
+          </button>
+
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+  });
 }
 
+/* ADD JOB (USER CAN POST JOB) */
+window.addJob = async function(){
 
-function closeApplyForm(){
+  const title = document.getElementById("jobTitleInput").value;
+  const desc = document.getElementById("jobDescInput").value;
+  const type = document.getElementById("jobTypeInput").value;
+  const location = document.getElementById("jobLocationInput").value;
+  const salary = document.getElementById("jobSalaryInput").value;
+
+  if(!title || !desc){
+    alert("Fill required fields");
+    return;
+  }
+
+  await addDoc(collection(db,"opportunities"),{
+    title,
+    description: desc,
+    type,
+    location,
+    salary,
+    uid: currentUser ? currentUser.uid : null,
+    createdAt: serverTimestamp()
+  });
+
+  alert("Job Posted 🚀");
+
+  document.getElementById("jobTitleInput").value = "";
+  document.getElementById("jobDescInput").value = "";
+  document.getElementById("jobTypeInput").value = "";
+  document.getElementById("jobLocationInput").value = "";
+  document.getElementById("jobSalaryInput").value = "";
+};
+
+/* ================= APPLY SYSTEM ================= */
+
+window.openApplyForm = function(jobName){
+  selectedJob = jobName;
+  document.getElementById("applyPopup").style.display = "flex";
+  document.getElementById("jobTitle").innerText = "Apply For " + jobName;
+}
+
+window.closeApplyForm = function(){
   document.getElementById("applyPopup").style.display = "none";
 }
 
+window.submitApplication = async function(){
 
-function submitApplication(){
+  try{
 
-  let data = {
-    job: selectedJob,
-    name: document.getElementById("fullName").value,
-    email: document.getElementById("email").value,
-    contact: document.getElementById("contact").value,
-    skills: document.getElementById("skills").value,
-    message: document.getElementById("message").value
-  };
+    let file = document.getElementById("resume").files[0];
+    let resumeURL = "";
 
-  console.log("Application Data:", data);
+    if(file){
+      const storageRef = ref(storage, "resumes/" + Date.now() + "_" + file.name);
+      await uploadBytes(storageRef, file);
+      resumeURL = await getDownloadURL(storageRef);
+    }
 
-  alert("Application Submitted Successfully 🚀");
+    const data = {
+      job: selectedJob,
+      name: document.getElementById("fullName").value,
+      email: document.getElementById("email").value,
+      contact: document.getElementById("contact").value,
+      skills: document.getElementById("skills").value,
+      message: document.getElementById("message").value,
+      resume: resumeURL,
+      uid: currentUser ? currentUser.uid : null,
+      createdAt: serverTimestamp()
+    };
 
-  closeApplyForm();
+    await addDoc(collection(db, "applications"), data);
 
-}
+    alert("Application Submitted 🚀");
+    closeApplyForm();
+
+  }catch(err){
+    alert(err.message);
+  }
+
+};
+
+/* LOGOUT */
+document.getElementById("logoutBtn").addEventListener("click",(e)=>{
+  e.preventDefault();
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.href="login.html";
+});
 
 </script>
-<footer class="site-credit">
-
-  <p>
-    Made by <b>Harsh</b> |
-    <a href="https://instagram.com/codeharsh0" target="_blank">
-      @codeharsh0
-    </a>
-  </p>
-
-</footer>
 
 </body>
 </html>

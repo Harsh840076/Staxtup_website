@@ -209,3 +209,25 @@ function createPost(){
 
   document.getElementById("postsContainer").prepend(post);
 }
+
+
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click", function(e){
+
+  e.preventDefault();
+
+  /* CLEAR STORAGE */
+
+  localStorage.clear();
+
+  sessionStorage.clear();
+
+  /* REDIRECT */
+
+  window.location.href =
+  "login.html";
+
+});
+

@@ -1,0 +1,143 @@
+/* =========================================
+   RESET
+========================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#dff4ff,#c8ebff,#b5e5ff);
+  overflow-x:hidden;
+}
+
+/* =========================================
+   PAGE LAYOUT (ALL PAGES SAME)
+========================================= */
+
+.dashboard-page,
+.analytics-page,
+.messages-page,
+.community-page,
+.opportunities-page,
+.feed-page{
+  display:flex;
+  min-height:100vh;
+}
+
+/* =========================================
+   SIDEBAR (ONE STYLE FOR ALL PAGES)
+========================================= */
+
+.sidebar{
+  width:260px;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+
+  padding:30px 20px;
+
+  background:rgba(255,255,255,0.28);
+  backdrop-filter:blur(18px);
+
+  border-right:1px solid rgba(255,255,255,0.4);
+}
+
+/* LOGO */
+
+.sidebar-logo{
+  font-size:36px;
+  font-weight:800;
+  margin-bottom:40px;
+  color:#0f172a;
+}
+
+.sidebar-logo span{
+  color:#0ea5e9;
+}
+
+/* LINKS */
+
+.sidebar-links{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.sidebar-links a{
+  text-decoration:none;
+  color:#0f172a;
+  font-weight:600;
+
+  padding:14px;
+  border-radius:14px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  transition:0.3s ease;
+}
+
+.sidebar-links a i{
+  color:#0ea5e9;
+  font-size:20px;
+}
+
+.sidebar-links a:hover{
+  background:rgba(255,255,255,0.4);
+  transform:translateX(6px);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.dashboard-main{
+  margin-left:260px;
+  width:100%;
+  padding:35px;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.dashboard-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.dashboard-topbar h1{
+  font-size:40px;
+  color:#0f172a;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.secondary-btn{
+  padding:12px 22px;
+  border-radius:14px;
+
+  background:rgba(255,255,255,0.35);
+  border:1px solid rgba(255,255,255,0.4);
+
+  color:#0f172a;
+  font-weight:600;
+  text-decoration:none;
+
+  transition:0.3s ease;
+}
+
+.secondary-btn:hover{
+  background:rgba(255,255,255,0.6);
+  transform:translateY(-3px);
+}

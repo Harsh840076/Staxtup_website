@@ -7,29 +7,112 @@
 
   <title>Feed | STAXTUP</title>
 
-  <link rel="stylesheet" href="style.css">
-
+  <link rel="stylesheet" href="feed.css">
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
 </head>
 
-<body class="dashboard-page">
+<body class="feed-page">
+
+  <body>
+
+  <button class="menu-toggle">
+  ☰
+</button>
 
 
 <!-- SIDEBAR -->
 
 <div class="sidebar">
 
-  <div class="sidebar-logo">
-    sta<span>X</span>tup
+
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
   </div>
 
-  <div class="sidebar-links">
+    <a href="dashboard.html">
+      <i class="ti ti-home"></i>
+      Dashboard
+    </a>
+    <a href="profile_page.html">
+  <i class="ti ti-user"></i>
+  Profile
+</a>
 
-    <a href="dashboard.html">Dashboard</a>
-    <a href="community.html">Community</a>
-    <a href="opportunities.html">Opportunities</a>
-    <a href="./feed.html">Feed</a>
-    <a href="messages.html">Messages</a>
-    <a href="analytics.html">Analytics</a>
+<a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+    <a href="community.html">
+      <i class="ti ti-users"></i>
+      Community
+    </a>
+
+    <a href="opportunities.html">
+      <i class="ti ti-briefcase"></i>
+      Opportunities
+    </a>
+
+    <a href="messages.html">
+      <i class="ti ti-message"></i>
+      Messages
+    </a>
+
+    <a href="analytics.html">
+      <i class="ti ti-chart-bar"></i>
+      Analytics
+    </a>
+
+    <a href="feed.html">
+      <i class="ti ti-rss"></i>
+      Feed
+    </a>
+
+    <a href="blogs.html">
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+    <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span>
+
+    <a href="Premium.html" class="premium-link">
+
+      <i class="ti ti-crown"></i>
+
+      UPGRADE👑
+
+    </a>
+
+    <a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
+  </div>
+
+</div>
 
   </div>
 
@@ -42,157 +125,379 @@
 <div class="dashboard-main">
 
   <div class="dashboard-topbar">
-
-    <h1>Community Feed </h1>
-
-    <a href="index.html" class="secondary-btn">
-      Back Home
-    </a>
-
+    <h1>Community Feed</h1>
+    <a href="index.html" class="secondary-btn">Back Home</a>
   </div>
-
-
 
   <!-- CREATE POST -->
+  <div class="create-post">
+    <textarea id="postInput" placeholder="What's on your mind?"></textarea>
 
-  <!-- CREATE POST BOX -->
-<div class="create-post">
+    <label class="upload-btn">
+      📎 Add Photo / Video
+      <input type="file" id="mediaInput" accept="image/*,video/*">
+    </label>
 
-  <textarea
-    id="postInput"
-    placeholder="What's on your mind?">
-  </textarea>
-
-  <!-- CUSTOM FILE UPLOAD BUTTON -->
-  <label class="upload-btn">
-    📎 Add Photo / Video
-    <input type="file" id="mediaInput" accept="image/*,video/*">
-  </label>
-
-  <button onclick="createPost()">
-     Share Post
-  </button>
-
-</div>
-</div>
-
-
-  <!-- POSTS CONTAINER -->
-
-  <div id="postsContainer">
-
-
-    <!-- SAMPLE POST -->
-
-    <div class="feed-post">
-
-      <h3>Rahul Sharma</h3>
-
-      <p>
-        Looking for a frontend developer for my startup 🚀
-      </p>
-
-      <div class="post-actions">
-
-        <button onclick="likePost(this)">
-          ❤️ Like
-        </button>
-
-        <button onclick="toggleComment(this)">💬 Comment</button>
-        </button>
-
-      </div>
-
-    </div>
-
+    <button onclick="createPost()">Share Post</button>
   </div>
 
+  <!-- REAL POSTS -->
+<div id="postsContainer"></div>
+
 </div>
-<script>
+<script type="module">
 
-function createPost(){
+import { db, auth } from "./firebase.js";
 
-  let input = document.getElementById("postInput");
-  let text = input.value.trim();
+import {
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp,
+  updateDoc,
+  doc,
+  increment,
+  arrayUnion,
+  getDoc,
+  deleteDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  if(text === ""){
+
+/* ================= INIT ================= */
+
+
+let currentUser = null;
+
+/* ================= AUTH ================= */
+
+auth.onAuthStateChanged((user)=>{
+
+  if(user){
+    currentUser = user;
+    loadPosts();
+  }else{
+    window.location.href = "login.html";
+  }
+
+});
+
+/* ================= CREATE POST ================= */
+
+window.createPost = async function(){
+
+  const input = document.getElementById("postInput");
+  const mediaInput = document.getElementById("mediaInput");
+
+  const text = input.value.trim();
+  const file = mediaInput.files[0];
+
+  if(text === "" && !file){
     alert("Write something first!");
     return;
   }
 
-  let post = document.createElement("div");
-  post.classList.add("feed-post");
+  let mediaUrl = "";
+  let mediaType = "";
 
-  post.innerHTML = `
-    <h3>Harsh</h3>
-    <p>${text}</p>
+  try{
 
-    <div class="post-actions">
+    /* FILE UPLOAD SAFE CHECK */
+    if(file){
 
-      <button onclick="likePost(this)">
-        ❤️ Like <span>0</span>
-      </button>
+  const formData = new FormData();
 
-      <button onclick="toggleComment(this)">
-        💬 Comment
-      </button>
+  formData.append("file", file);
 
-    </div>
+  formData.append(
+    "upload_preset",
+    "profile_upload"
+  );
 
-    <div class="comment-box" style="display:none; margin-top:10px;">
-      <input type="text" placeholder="Write comment...">
-      <button onclick="addComment(this)">Send</button>
-      <div class="comments"></div>
-    </div>
-  `;
+  const response = await fetch(
+    "https://api.cloudinary.com/v1_1/dp5fuxgl7/image/upload",
+    {
+      method: "POST",
+      body: formData
+    }
+  );
 
-  document.getElementById("postsContainer").prepend(post);
-  input.value = "";
+  const data = await response.json();
+
+  mediaUrl = data.secure_url;
+
+  mediaType = file.type || "";
+
 }
 
+    const userSnap =
+await getDoc(doc(db,"users",currentUser.uid));
 
-/* ❤️ LIKE SYSTEM (FIXED) */
-function likePost(btn){
+const userData =
+userSnap.data();
 
-  let span = btn.querySelector("span");
-  let count = parseInt(span.innerText);
+await addDoc(collection(db,"posts"),{
 
-  span.innerText = count + 1;
-}
+  uid: currentUser.uid,
 
+  name: userData.name || "User",
 
-/* 💬 SHOW/HIDE COMMENT BOX */
-function toggleComment(btn){
+  photoURL: userData.photoURL || "",
 
-  let post = btn.closest(".feed-post");
-  let box = post.querySelector(".comment-box");
+  text: text,
 
-  if(box.style.display === "none"){
-    box.style.display = "block";
-  } else {
-    box.style.display = "none";
+  media: mediaUrl,
+
+  mediaType: mediaType,
+
+  likes: 0,
+
+  comments: [],
+
+  timestamp: serverTimestamp()
+
+});
+
+    input.value = "";
+    mediaInput.value = "";
+
+  }catch(err){
+    alert(err.message);
   }
+
+};
+
+/* ================= LOAD POSTS ================= */
+
+function loadPosts(){
+
+  const container = document.getElementById("postsContainer");
+
+  const q = query(collection(db,"posts"), orderBy("timestamp","desc"));
+
+  onSnapshot(q,(snapshot)=>{
+
+    let html = "";
+
+    snapshot.forEach((docSnap)=>{
+
+      const post = docSnap.data();
+      const postId = docSnap.id;
+
+      html += `
+
+      <div class="feed-post" data-id="${postId}">
+
+        <h3>${post.name || "User"}</h3>
+        <p>${post.text || ""}</p>
+
+        ${
+          post.media
+          ? (
+             post.mediaType && post.mediaType.startsWith("video/")
+             ? `
+             <video controls class="feed-video">
+             <source src="${post.media}">
+             </video>
+            `
+            : `
+            <img
+              src="${post.media}"
+             class="feed-image"
+           >
+        `
+     )
+  : ""
+}
+        <div class="post-actions">
+
+          <button onclick="likePost('${postId}')">
+            ❤️ Like (${post.likes || 0})
+          </button>
+
+          <button onclick="toggleComment('${postId}')">
+            💬 Comment
+          </button>
+
+          ${
+            post.uid === currentUser.uid
+            ? `
+            <button onclick="deletePost('${postId}')"
+              style="background:#ef4444;color:white;border:none;padding:8px 14px;border-radius:10px;">
+              🗑 Delete
+            </button>
+            `
+            : ""
+          }
+
+        </div>
+
+        <div class="comment-box" id="commentBox_${postId}" style="display:none;margin-top:10px;">
+
+          <input type="text" id="commentInput_${postId}" placeholder="Write comment...">
+          <button onclick="addComment('${postId}')">Send</button>
+
+          <div class="comments">
+
+            ${
+              post.comments
+              ? post.comments.map(c=>`
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:#f3f4f6;padding:8px;border-radius:10px;">
+
+                <p style="margin:0;"><b>${c.name}:</b> ${c.text}</p>
+
+                ${
+                  c.uid === currentUser.uid
+                  ? `
+                  <button onclick="deleteComment('${postId}','${c.id}')"
+                    style="background:#ef4444;color:white;border:none;padding:5px 10px;border-radius:8px;">
+                    🗑
+                  </button>
+                  `
+                  : ""
+                }
+
+              </div>
+
+              `).join("")
+              : ""
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+
+      `;
+
+    });
+
+    container.innerHTML = html;
+
+  });
+
 }
 
+/* ================= LIKE POST ================= */
 
-/* 💬 ADD COMMENT */
-function addComment(btn){
+window.likePost = async function(postId){
 
-  let box = btn.parentElement;
-  let input = box.querySelector("input");
-  let comments = box.querySelector(".comments");
+  try{
 
-  let text = input.value.trim();
+    const key = "liked_" + postId;
+
+    if(localStorage.getItem(key)) return;
+
+    await updateDoc(doc(db,"posts",postId),{
+      likes: increment(1)
+    });
+
+    localStorage.setItem(key,"true");
+
+  }catch(err){
+    alert(err.message);
+  }
+
+};
+
+/* ================= TOGGLE COMMENT ================= */
+
+window.toggleComment = function(postId){
+
+  const box = document.getElementById("commentBox_"+postId);
+
+  box.style.display = (box.style.display === "none") ? "block" : "none";
+
+};
+
+/* ================= ADD COMMENT ================= */
+
+window.addComment = async function(postId){
+
+  const input = document.getElementById("commentInput_"+postId);
+  const text = input.value.trim();
 
   if(text === "") return;
 
-  let p = document.createElement("p");
-  p.innerText = text;
+  try{
 
-  comments.appendChild(p);
+    await updateDoc(doc(db,"posts",postId),{
+      comments: arrayUnion({
+        uid: currentUser.uid,
+        name: currentUser.displayName || "User",
+        text: text,
+        id: Date.now()
+      })
+    });
 
-  input.value = "";
-}
+    input.value = "";
+
+  }catch(err){
+    alert(err.message);
+  }
+
+};
+
+/* ================= DELETE COMMENT ================= */
+
+window.deleteComment = async function(postId,commentId){
+
+  try{
+
+    const snap = await getDoc(doc(db,"posts",postId));
+
+    if(!snap.exists()) return;
+
+    const data = snap.data();
+
+    const updated = (data.comments || []).filter(
+      c => String(c.id) !== String(commentId)
+    );
+
+    await updateDoc(doc(db,"posts",postId),{
+      comments: updated
+    });
+
+  }catch(err){
+    alert(err.message);
+  }
+
+};
+
+/* ================= DELETE POST ================= */
+
+window.deletePost = async function(postId){
+
+  try{
+    await deleteDoc(doc(db,"posts",postId));
+  }catch(err){
+    alert(err.message);
+  }
+
+};
+
+
+
+/* ================= LOGOUT ================= */
+
+document
+.getElementById("logoutBtn")
+.addEventListener("click",function(e){
+
+  e.preventDefault();
+
+  localStorage.clear();
+
+  sessionStorage.clear();
+
+  window.location.href =
+  "login.html";
+
+});
 
 </script>
 

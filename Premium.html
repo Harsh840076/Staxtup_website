@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>STAXTUP Premium</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect"
+  href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin>
+
+  <link href=
+  "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+  rel="stylesheet">
+
+  <!-- CSS FILE -->
+
+  <link rel="stylesheet"
+  href="Premium.css">
+
+  <!-- RAZORPAY -->
+
+  <script src=
+  "https://checkout.razorpay.com/v1/checkout.js">
+  </script>
+
+<link rel="stylesheet" href="sidebar_mobile.css">
+<script type="module" src="sidebar_mobile.js"></script>
+
+</head>
+
+<body>
+
+  <button class="menu-toggle">
+  ☰
+</button>
+    
+    <div class="sidebar">
+
+
+
+<!-- logo -->
+
+<div class="logo-image">
+  <img src="assets/logo.png" alt="STAXTUP Logo">
+</div>
+
+  <div class="logo-text">
+    
+  </div>
+
+  <a href="dashboard.html">
+    <i class="ti ti-home"></i>
+    Dashboard
+  </a>
+
+  <a href="profile_page.html">
+  <i class="ti ti-user"></i>
+  Profile
+</a>
+
+<a href="projects.html" >
+      <i class="ti ti-headset"></i>
+    projects
+  </a>
+
+
+  <a href="community.html">
+    <i class="ti ti-users"></i>
+    Community
+  </a>
+
+  <a href="opportunities.html">
+    <i class="ti ti-briefcase"></i>
+    Opportunities
+  </a>
+
+  <a href="messages.html">
+    <i class="ti ti-message"></i>
+    Messages
+  </a>
+
+  <a href="analytics.html">
+    <i class="ti ti-chart-bar"></i>
+    Analytics
+  </a>
+
+
+  <a href="./feed.html">
+  <i class="ti ti-rss"></i>
+  Feed
+</a>
+
+<a href="blogs.html" >
+      <i class="ti ti-home"></i>
+      blogs
+    </a>
+
+  <a href="casestudies.html" >
+
+    <i class="ti ti-chart-bar"></i>
+
+    <span>Case Studies</span> 
+
+  </a>
+
+  <!-- PREMIUM OPTION -->
+
+<a href="Premium.html" class="active">
+
+  <i class="ti ti-crown"></i>
+
+  UPGRADE👑
+
+</a>
+
+<a href="support.html" >
+      <i class="ti ti-headset"></i>
+    Support
+  </a>
+
+  <a href="settings.html">
+    <i class="ti ti-settings"></i>
+    Settings
+  </a>
+  <a href="#" id="logoutBtn">
+  <i class="ti ti-logout"></i>
+  Logout
+</a>
+  
+
+
+</div>
+<!-- NAVBAR -->
+
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+  <h1>
+    Upgrade Your STAXTUP Experience
+  </h1>
+
+  <p>
+
+    Connect. Collaborate. Create.
+    Unlock premium networking,
+    unlimited projects,
+    AI matchmaking,
+    analytics and collaboration tools.
+
+  </p>
+
+</section>
+
+<!-- SEGMENT SWITCHER -->
+
+<section class="segment-switch">
+
+  <button
+  class="segment-btn active">
+
+    Founder
+
+  </button>
+
+  <button class="segment-btn">
+
+    Creator
+
+  </button>
+
+  <button class="segment-btn">
+
+    Freelancer
+
+  </button>
+
+</section>
+
+<!-- PRICING SECTION -->
+
+<section class="pricing" id="pricingSection">
+
+  <!-- STARTER -->
+
+  <div class="card">
+
+    <h2>
+      Starter
+    </h2>
+
+    <div class="price">
+
+      ₹499
+
+      <span>
+        /month
+      </span>
+
+    </div>
+
+    <ul class="features">
+
+      <li>✔ 1 Project</li>
+      <li>✔ Limited Messaging</li>
+      <li>✔ Community Access</li>
+      <li>✔ Basic Networking</li>
+      <li>✔ Basic Support</li>
+
+    </ul>
+
+    <button class="starter-btn">
+
+      Current Plan
+
+    </button>
+
+  </div>
+
+  <!-- GROWTH -->
+
+  <div class="card">
+
+    <h2>
+      Growth
+    </h2>
+
+    <div class="price">
+
+      ₹999
+
+      <span>
+        /month
+      </span>
+
+    </div>
+
+    <ul class="features">
+
+      <li>✔ 5 Projects</li>
+      <li>✔ Unlimited Messaging</li>
+      <li>✔ Events Access</li>
+      <li>✔ Advanced Networking</li>
+      <li>✔ Priority Visibility</li>
+
+    </ul>
+
+    <button
+    class="growth-btn"
+    onclick="buyGrowth()">
+
+      Upgrade Plan
+
+    </button>
+
+  </div>
+
+  <!-- PREMIUM -->
+
+  <div class="card premium-card">
+
+    <div class="badge">
+
+      MOST POPULAR
+
+    </div>
+
+    <h2>
+      Premium
+    </h2>
+
+    <div class="price">
+
+      ₹1999
+
+      <span>
+        /month
+      </span>
+
+    </div>
+
+    <ul class="features">
+
+      <li>✔ Unlimited Projects</li>
+      <li>✔ Unlimited Chat</li>
+      <li>✔ AI Matchmaking</li>
+      <li>✔ Analytics Dashboard</li>
+      <li>✔ Featured Profile</li>
+      <li>✔ Collaboration Workspace</li>
+      <li>✔ Lead Referrals</li>
+      <li>✔ Premium Badge</li>
+      <li>✔ Priority Support</li>
+
+    </ul>
+
+    <button
+    class="premium-btn"
+    onclick="buyPremium()">
+
+      Go Premium
+
+    </button>
+
+  </div>
+
+</section>
+
+<!-- FEATURE COMPARISON -->
+
+
+
+<!-- PREMIUM BENEFITS -->
+
+<section class="benefits">
+
+  <h1>
+    Why Go Premium?
+  </h1>
+
+  <div class="benefit-grid">
+
+    <div class="benefit-card">
+
+      <h2>
+        🚀 Grow Faster
+      </h2>
+
+      <p>
+        Access advanced tools
+        and premium networking.
+      </p>
+
+    </div>
+
+    <div class="benefit-card">
+
+      <h2>
+        🤝 Build Connections
+      </h2>
+
+      <p>
+        Connect with founders,
+        creators and freelancers.
+      </p>
+
+    </div>
+
+    <div class="benefit-card">
+
+      <h2>
+        📈 Analytics
+      </h2>
+
+      <p>
+        Track your profile growth
+        and engagement.
+      </p>
+
+    </div>
+
+    <div class="benefit-card">
+
+      <h2>
+        🧠 AI Matchmaking
+      </h2>
+
+      <p>
+        Get smart recommendations
+        for projects and networking.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+>
+
+<!-- FAQ -->
+
+<section class="faq">
+
+  <h1>
+    Frequently Asked Questions
+  </h1>
+
+  <div class="faq-item">
+
+    <h3>
+      Can I cancel anytime?
+    </h3>
+
+    <p>
+      Yes, subscriptions can
+      be cancelled anytime.
+    </p>
+
+  </div>
+
+  <div class="faq-item">
+
+    <h3>
+      Is there a free trial?
+    </h3>
+
+    <p>
+      Yes, STAXTUP provides
+      a 14-day free trial.
+    </p>
+
+  </div>
+
+  <div class="faq-item">
+
+    <h3>
+      Are payments secure?
+    </h3>
+
+    <p>
+      Payments are secured using
+      Razorpay and Stripe.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <h1>
+    Ready To Build Bigger?
+  </h1>
+
+  <button onclick="scrollToPlans()">
+    Upgrade Now
+  </button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  © 2026 STAXTUP
+  — Connect. Collaborate. Create.
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+import {
+  collection,
+  onSnapshot,
+  doc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================
+   STATE
+========================= */
+
+let currentGrowthPrice = 999;
+let currentPremiumPrice = 1999;
+
+const cards = document.querySelectorAll(".card");
+const segmentBtns = document.querySelectorAll(".segment-btn");
+
+let currentSegment = "founder";
+
+/* =========================
+   FIRESTORE
+========================= */
+
+const plansRef = collection(db, "plans");
+let planMap = {};
+
+/* =========================
+   SEGMENT SWITCH
+========================= */
+
+segmentBtns.forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    segmentBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    currentSegment = btn.innerText.trim().toLowerCase();
+
+    updateAllPlans();
+  });
+});
+
+/* =========================
+   REALTIME LOAD (FIXED)
+========================= */
+
+onSnapshot(plansRef, (snapshot) => {
+
+  planMap = {};
+
+  snapshot.forEach((docSnap) => {
+
+    const data = docSnap.data();
+
+    const name = (data.name || "").trim().toLowerCase();
+
+    // 🔥 FIX: category fallback + segment fix
+    const segment = (
+      data.segment ||
+      data.category ||
+      ""
+    ).toLowerCase().trim();
+
+    if (!name || !segment) return;
+
+    const key = `${name}-${segment}`;
+
+    planMap[key] = data;
+  });
+
+  updateAllPlans();
+});
+
+/* =========================
+   UPDATE UI
+========================= */
+
+function updateAllPlans() {
+
+  const starter = planMap[`starter-${currentSegment}`];
+  const growth = planMap[`growth-${currentSegment}`];
+  const premium = planMap[`premium-${currentSegment}`];
+
+  cards.forEach(card => {
+
+    const name = card.querySelector("h2").innerText.trim().toLowerCase();
+
+    if (name === "starter" && starter) {
+      updateCard(card, starter);
+    }
+
+    if (name === "growth" && growth) {
+      updateCard(card, growth);
+      currentGrowthPrice = Number(growth.price);
+    }
+
+    if (name === "premium" && premium) {
+      updateCard(card, premium);
+      currentPremiumPrice = Number(premium.price);
+    }
+
+  });
+}
+
+/* =========================
+   UPDATE CARD
+========================= */
+
+function updateCard(card, data) {
+
+  card.querySelector(".price").innerHTML =
+    `₹${data.price} <span>/month</span>`;
+
+  card.querySelector(".features").innerHTML =
+    (data.features || [])
+      .map(f => `<li>✔ ${f}</li>`)
+      .join("");
+}
+
+/* =========================
+   PAYMENT (NO CHANGE)
+========================= */
+
+window.buyGrowth = function () {
+  const user = auth.currentUser;
+  if (!user) return alert("Please Login First");
+
+  const options = {
+    key: "YOUR_RAZORPAY_KEY",
+    amount: currentGrowthPrice * 100,
+    currency: "INR",
+    name: "STAXTUP",
+
+    handler: async (res) => {
+
+      await setDoc(doc(db, "users", user.uid), {
+        plan: "growth",
+        paymentId: res.razorpay_payment_id,
+        activatedAt: new Date().toISOString()
+      }, { merge: true });
+
+      alert("Growth Activated");
+      location.reload();
+    }
+  };
+
+  new Razorpay(options).open();
+};
+
+window.buyPremium = function () {
+  const user = auth.currentUser;
+  if (!user) return alert("Please Login First");
+
+  const options = {
+    key: "YOUR_RAZORPAY_KEY",
+    amount: currentPremiumPrice * 100,
+    currency: "INR",
+    name: "STAXTUP",
+
+    handler: async (res) => {
+
+      await setDoc(doc(db, "users", user.uid), {
+        plan: "premium",
+        premium: true,
+        paymentId: res.razorpay_payment_id,
+        activatedAt: new Date().toISOString()
+      }, { merge: true });
+
+      alert("Premium Activated");
+      location.reload();
+    }
+  };
+
+  new Razorpay(options).open();
+};
+
+/* =========================
+   SCROLL FIX
+========================= */
+
+window.scrollToPlans = function () {
+  document.getElementById("pricingSection")
+    ?.scrollIntoView({ behavior: "smooth" });
+};
+
+/* =========================
+   LOGOUT
+========================= */
+
+document.getElementById("logoutBtn")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.href = "login.html";
+});
+
+</script>
+
+</body>
+</html>
