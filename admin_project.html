@@ -319,7 +319,7 @@ body{
 
   <i class="ti ti-crown"></i>
 
-  Admin UPGRADE 👑
+  Admin UPGRADE👑
 
 </a>
 
@@ -666,7 +666,41 @@ const sidebar = document.querySelector(".sidebar");
 menuToggle.addEventListener("click", () => {
   sidebar.classList.toggle("active");
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector(".sidebar");
+  const menuToggle = document.querySelector(".menu-toggle");
 
+  // Mobile toggle
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+    });
+  }
+
+  // =========================
+  // SIDEBAR SCROLL POSITION SAVE + RESTORE
+  // =========================
+  if (sidebar) {
+    // page load hote hi purani scroll position restore karo
+    const savedScroll = localStorage.getItem("sidebarScrollTop");
+    if (savedScroll !== null) {
+      sidebar.scrollTop = parseInt(savedScroll, 10);
+    }
+
+    // jab sidebar scroll ho to uski position save karo
+    sidebar.addEventListener("scroll", () => {
+      localStorage.setItem("sidebarScrollTop", sidebar.scrollTop);
+    });
+
+    // jab kisi sidebar link par click ho tab bhi current position save kar do
+    const sidebarLinks = sidebar.querySelectorAll("a");
+    sidebarLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        localStorage.setItem("sidebarScrollTop", sidebar.scrollTop);
+      });
+    });
+  }
+});
 </script>
 </body>
 </html>

@@ -1,389 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Settings | STAXTUP</title>
 
   <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="sidebar_mobile.css" />
+  <script type="module" src="sidebar_mobile.js"></script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="sidebar_mobile.css">
-<script type="module" src="sidebar_mobile.js"></script>
   <!-- CSS -->
-
-  <link rel="stylesheet" href="admin_settings.css">
-
+  <link rel="stylesheet" href="admin_settings.css" />
 </head>
 
 <body>
+  <button class="menu-toggle">☰</button>
 
-  <button class="menu-toggle">
-☰
-</button>
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <!-- LOGO -->
+    <div class="logo-image">
+      <img src="assets/logo.png" alt="Logo" />
+    </div>
 
+    <!-- MENU -->
+    <a href="admin_dashboard.html">
+      <i class="ti ti-layout-dashboard"></i>
+      Dashboard
+    </a>
 
-<!-- SIDEBAR -->
+    <a href="admin_user.html">
+      <i class="ti ti-users"></i>
+      Users
+    </a>
 
-<div class="sidebar">
+    <a href="admin_posts.html">
+      <i class="ti ti-file-text"></i>
+      Posts
+    </a>
 
-  <!-- LOGO -->
+    <a href="admin_project.html">
+      <i class="ti ti-headset"></i>
+      <span>Projects</span>
+    </a>
 
-  <div class="logo-image">
-    <img src="assets/logo.png" alt="Logo">
+    <a href="admin_blogs.html">
+      <i class="ti ti-file-text"></i>
+      <span>Blogs</span>
+    </a>
+
+    <a href="admin_opportunities.html">
+      <i class="ti ti-briefcase"></i>
+      Opportunities
+    </a>
+
+    <a href="admin_analytics.html">
+      <i class="ti ti-chart-bar"></i>
+      Analytics
+    </a>
+
+    <a href="admin_premium.html">
+      <i class="ti ti-crown"></i>
+      Admin UPGRADE👑
+    </a>
+
+    <a href="admin_subscriptions.html">
+      <i class="ti ti-credit-card"></i>
+      <span>Subscriptions</span>
+    </a>
+
+    <a href="admin_casestudies.html">
+      <i class="ti ti-book"></i>
+      <span>Case Studies</span>
+    </a>
+
+    <a href="admin_support.html">
+      <i class="ti ti-headset"></i>
+      <span>Support</span>
+    </a>
+
+    <a href="admin_settings.html" class="active">
+      <i class="ti ti-settings"></i>
+      Settings
+    </a>
+
+    <a href="login.html">
+      <i class="ti ti-logout"></i>
+      Logout
+    </a>
   </div>
 
-  <!-- MENU -->
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <h1>Admin Settings</h1>
 
-  <a href="admin_dashboard.html">
-    <i class="ti ti-layout-dashboard"></i>
-    Dashboard
-  </a>
-
-  <a href="admin_user.html">
-    <i class="ti ti-users"></i>
-    Users
-  </a>
-
-  <a href="admin_posts.html">
-    <i class="ti ti-file-text"></i>
-    Posts
-  </a>
-
-<a href="admin_project.html" >
-    <i class="ti ti-headset"></i>
-    <span>Projects</span>
-  </a>
-
- <a href="admin_blogs.html" >
-    <i class="ti ti-file-text"></i>
-    <span>Blogs</span>
-  </a>
-  <a href="admin_opportunities.html">
-    <i class="ti ti-briefcase"></i>
-    Opportunities
-  </a>
-
-  <a href="admin_analytics.html">
-    <i class="ti ti-chart-bar"></i>
-    Analytics
-  </a>
-
-  <a href="admin_premium.html">
-
-  <i class="ti ti-crown"></i>
-
-  Admin UPGRADE👑
-
-</a>
-<a href="admin_subscriptions.html">
-    <i class="ti ti-credit-card"></i>
-    <span>Subscriptions</span>
-  </a>
-
-  <a href="admin_casestudies.html">
-    <i class="ti ti-book"></i>
-    <span>Case Studies</span>
-  </a>
-
-   <a href="admin_support.html" >
-    <i class="ti ti-headset"></i>
-    <span>Support</span>
-  </a>
-
-  <a href="admin_settings.html" class="active">
-    <i class="ti ti-settings"></i>
-    Settings
-  </a>
-
-  <a href="login.html">
-    <i class="ti ti-logout"></i>
-    Logout
-  </a>
-
-</div>
-
-
-
-<!-- MAIN CONTENT -->
-
-<div class="main-content">
-
-  <!-- TOPBAR -->
-
-  <div class="topbar">
-
-    <h1>Admin Settings</h1>
-
-    <button class="save-btn" onclick="saveSettings()">
-      Save Changes
-    </button>
-
-  </div>
-
-  <!-- SETTINGS GRID -->
-
-  <div class="settings-grid">
-
-    <!-- PROFILE SETTINGS -->
-
-    <div class="settings-card">
-
-      <h2>
-        <i class="ti ti-user-circle"></i>
-        Profile Settings
-      </h2>
-
-      <div class="input-group">
-
-        <label>Admin Name</label>
-
-        <input type="text" id="adminName" placeholder="Enter admin name">
-
-      </div>
-
-      <div class="input-group">
-
-        <label>Email Address</label>
-
-        <input type="email" id="adminEmail" placeholder="Enter email">
-
-      </div>
-
+      <button class="save-btn" onclick="saveSettings()">
+        Save Changes
+      </button>
     </div>
 
-    <!-- PASSWORD SETTINGS -->
-
-    <div class="settings-card">
-
-      <h2>
-        <i class="ti ti-lock"></i>
-        Security
-      </h2>
-
-      <div class="input-group">
-
-        <label>Current Password</label>
-
-        <input type="password" id="currentPassword" placeholder="Current password">
-
-      </div>
-
-      <div class="input-group">
-
-        <label>New Password</label>
-
-        <input type="password" id="newPassword" placeholder="New password">
-
-      </div>
-
-    </div>
-
-    <!-- WEBSITE SETTINGS -->
-
-    <div class="settings-card">
-
-      <h2>
-        <i class="ti ti-world"></i>
-        Website Settings
-      </h2>
-
-      <div class="input-group">
-
-        <label>Website Name</label>
-
-        <input type="text" id="websiteName" value="STAXTUP">
-
-      </div>
-
-      <div class="input-group">
-
-        <label>Support Email</label>
-
-        <input type="email" id="supportEmail" placeholder="support@staxtup.com">
-
-      </div>
-
-    </div>
-
-    <!-- NOTIFICATION SETTINGS -->
-
-    <div class="settings-card">
-
-      <h2>
-        <i class="ti ti-bell"></i>
-        Notifications
-      </h2>
-
-      <div class="toggle-group">
-
-        <span>Email Notifications</span>
-
-        <input type="checkbox" id="emailNotif" checked>
-
-      </div>
-
-      <div class="toggle-group">
-
-        <span>Push Notifications</span>
-
-        <input type="checkbox" id="pushNotif">
-
-      </div>
-
+    <!-- SETTINGS GRID -->
+    <div class="settings-grid">
+      <!-- PROFILE SETTINGS -->
       <div class="settings-card">
+        <h2>
+          <i class="ti ti-user-circle"></i>
+          Profile Settings
+        </h2>
 
-  <h2>
-    <i class="ti ti-moon"></i>
-    Theme Settings
-  </h2>
+        <div class="input-group">
+          <label>Admin Name</label>
+          <input type="text" id="adminName" placeholder="Enter admin name" />
+        </div>
 
-  <div class="toggle-group">
-
-    <span>Dark Mode</span>
-
-    <input type="checkbox" id="darkModeToggle">
-
-  </div>
-
-</div>
-
-      <div class="toggle-group">
-
-        <span>Auto Backup</span>
-
-        <input type="checkbox" id="autoBackup" checked>
-
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="adminEmail" placeholder="Enter email" />
+        </div>
       </div>
 
-    </div>
+      <!-- PASSWORD SETTINGS -->
+      <div class="settings-card">
+        <h2>
+          <i class="ti ti-lock"></i>
+          Security
+        </h2>
 
+        <div class="input-group">
+          <label>Current Password</label>
+          <input
+            type="password"
+            id="currentPassword"
+            placeholder="Current password"
+          />
+        </div>
+
+        <div class="input-group">
+          <label>New Password</label>
+          <input
+            type="password"
+            id="newPassword"
+            placeholder="New password"
+          />
+        </div>
+      </div>
+
+      <!-- WEBSITE SETTINGS -->
+      <div class="settings-card">
+        <h2>
+          <i class="ti ti-world"></i>
+          Website Settings
+        </h2>
+
+        <div class="input-group">
+          <label>Website Name</label>
+          <input type="text" id="websiteName" value="STAXTUP" />
+        </div>
+
+        <div class="input-group">
+          <label>Support Email</label>
+          <input
+            type="email"
+            id="supportEmail"
+            placeholder="support@staxtup.com"
+          />
+        </div>
+      </div>
+
+      <!-- NOTIFICATION SETTINGS -->
+      <div class="settings-card">
+        <h2>
+          <i class="ti ti-bell"></i>
+          Notifications
+        </h2>
+
+        <div class="toggle-group">
+          <span>Email Notifications</span>
+          <input type="checkbox" id="emailNotif" checked />
+        </div>
+
+        <div class="toggle-group">
+          <span>Push Notifications</span>
+          <input type="checkbox" id="pushNotif" />
+        </div>
+
+        <div class="toggle-group">
+          <span>Auto Backup</span>
+          <input type="checkbox" id="autoBackup" checked />
+        </div>
+      </div>
+    </div>
   </div>
 
-</div>
+  <script type="module">
+    import { db, auth } from "./firebase.js";
+    import {
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script type="module">
+    let uid = null;
 
-import { db, auth } from "./firebase.js";
+    /* ================= LOAD SETTINGS ================= */
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) return;
 
-import {
-  doc,
-  getDoc,
-  setDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+      uid = user.uid;
 
+      const ref = doc(db, "users", uid);
+      const snap = await getDoc(ref);
 
-let uid = null;
+      if (snap.exists()) {
+        const data = snap.data();
 
+        // Profile
+        document.getElementById("adminName").value = data.name || "";
+        document.getElementById("adminEmail").value = data.email || "";
 
-/* ================= LOAD SETTINGS ================= */
+        // Website
+        document.getElementById("websiteName").value =
+          data.websiteName || "STAXTUP";
+        document.getElementById("supportEmail").value =
+          data.supportEmail || "";
 
-auth.onAuthStateChanged(async (user) => {
+        // Notifications
+        document.getElementById("emailNotif").checked =
+          data.emailNotif ?? true;
+        document.getElementById("pushNotif").checked =
+          data.pushNotif ?? false;
+        document.getElementById("autoBackup").checked =
+          data.autoBackup ?? true;
+      }
+    });
 
-  if (!user) return;
+    /* ================= SAVE SETTINGS ================= */
+    window.saveSettings = async function () {
+      if (!uid) return;
 
-  uid = user.uid;
+      await setDoc(
+        doc(db, "users", uid),
+        {
+          name: document.getElementById("adminName").value,
+          email: document.getElementById("adminEmail").value,
 
-  const ref = doc(db, "users", uid);
-  const snap = await getDoc(ref);
+          websiteName: document.getElementById("websiteName").value,
+          supportEmail: document.getElementById("supportEmail").value,
 
-  if (snap.exists()) {
+          emailNotif: document.getElementById("emailNotif").checked,
+          pushNotif: document.getElementById("pushNotif").checked,
+          autoBackup: document.getElementById("autoBackup").checked,
 
-    const data = snap.data();
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
 
-    document.getElementById("name").value = data.name || "";
-    document.getElementById("email").value = data.email || "";
-    document.getElementById("bio").value = data.bio || "";
+      alert("Settings Updated Successfully ✅");
+    };
 
-    document.getElementById("websiteName").value = data.websiteName || "STAXTUP";
-    document.getElementById("supportEmail").value = data.supportEmail || "";
+    document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector(".sidebar");
+  const menuToggle = document.querySelector(".menu-toggle");
 
-    document.getElementById("emailNotif").checked = data.emailNotif ?? true;
-    document.getElementById("pushNotif").checked = data.pushNotif ?? false;
-    document.getElementById("autoBackup").checked = data.autoBackup ?? true;
-
+  // Mobile toggle
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+    });
   }
 
-});
-
-/* ================= LOAD THEME ================= */
-
-auth.onAuthStateChanged(async (user) => {
-
-  if (!user) return;
-
-  const snap = await getDoc(doc(db, "users", user.uid));
-
-  if (snap.exists()) {
-
-    const data = snap.data();
-
-    document.getElementById("darkModeToggle").checked = data.darkMode || false;
-
-    if (data.darkMode) {
-      document.body.classList.add("dark");
+  // =========================
+  // SIDEBAR SCROLL POSITION SAVE + RESTORE
+  // =========================
+  if (sidebar) {
+    // page load hote hi purani scroll position restore karo
+    const savedScroll = localStorage.getItem("sidebarScrollTop");
+    if (savedScroll !== null) {
+      sidebar.scrollTop = parseInt(savedScroll, 10);
     }
 
+    // jab sidebar scroll ho to uski position save karo
+    sidebar.addEventListener("scroll", () => {
+      localStorage.setItem("sidebarScrollTop", sidebar.scrollTop);
+    });
+
+    // jab kisi sidebar link par click ho tab bhi current position save kar do
+    const sidebarLinks = sidebar.querySelectorAll("a");
+    sidebarLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        localStorage.setItem("sidebarScrollTop", sidebar.scrollTop);
+      });
+    });
   }
-
 });
-
-
-/* ================= TOGGLE DARK MODE ================= */
-
-document.getElementById("darkModeToggle")
-.addEventListener("change", async (e) => {
-
-  const isDark = e.target.checked;
-
-  document.body.classList.toggle("dark", isDark);
-
-  const user = auth.currentUser;
-
-  if (!user) return;
-
-  await setDoc(doc(db, "users", user.uid), {
-    darkMode: isDark
-  }, { merge: true });
-
-});
-
-
-/* ================= SAVE SETTINGS ================= */
-
-window.saveSettings = async function () {
-
-  if (!uid) return;
-
-  await setDoc(doc(db, "users", uid), {
-
-    name: document.getElementById("name").value,
-    email: document.getElementById("email").value,
-    bio: document.getElementById("bio").value,
-
-    websiteName: document.getElementById("websiteName").value,
-    supportEmail: document.getElementById("supportEmail").value,
-
-    emailNotif: document.getElementById("emailNotif").checked,
-    pushNotif: document.getElementById("pushNotif").checked,
-    autoBackup: document.getElementById("autoBackup").checked,
-
-    updatedAt: serverTimestamp()
-
-  }, { merge: true });
-
-  alert("Settings Updated Successfully ✅");
-
-};
-
-</script>
-
+  </script>
 </body>
 </html>
