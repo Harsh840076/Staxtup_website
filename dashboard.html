@@ -25,7 +25,6 @@
   <link rel="stylesheet" href="color_themes.css">
 
 <link rel="stylesheet" href="sidebar_mobile.css">
-<script type="module" src="sidebar_mobile.js"></script>
 
 
 
@@ -35,10 +34,9 @@
 
   
 
-  <button class="menu-toggle">
-  ☰
+<button id="menuToggle" class="menu-toggle">
+ ☰
 </button>
-
   <!-- SIDEBAR -->
 
 <div class="sidebar">
@@ -441,16 +439,8 @@ document
   "login.html";
 
 });
-document.addEventListener("DOMContentLoaded", () => {
-  const sidebar = document.querySelector(".sidebar");
-  const menuToggle = document.querySelector(".menu-toggle");
 
-  // Mobile toggle
-  if (menuToggle && sidebar) {
-    menuToggle.addEventListener("click", () => {
-      sidebar.classList.toggle("active");
-    });
-  }
+
 
   // =========================
   // SIDEBAR SCROLL POSITION SAVE + RESTORE
@@ -475,17 +465,28 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-});
-const menuToggle = document.getElementById("menuToggle");
-const sidebar = document.querySelector(".sidebar");
 
-menuToggle.addEventListener("click", () => {
-    sidebar.classList.toggle("active");
-});
+
 </script>
 
 
+<script>
 
+const menuToggle = document.getElementById("menuToggle");
+const sidebarMenu = document.querySelector(".sidebar");
+
+
+if(menuToggle && sidebarMenu){
+
+    menuToggle.onclick = function(){
+
+        sidebarMenu.classList.toggle("active");
+
+    };
+
+}
+
+</script>
 
 
 

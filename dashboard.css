@@ -273,65 +273,10 @@ body{
   font-weight:700;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+/* ===============================
+   MOBILE RESPONSIVE SIDEBAR
+================================ */
 
-@media(max-width:900px){
-
-  .stats-grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .activity-section{
-    grid-template-columns:1fr;
-  }
-
-  /* MOBILE SIDEBAR FIX */
-  .sidebar{
-    left:-270px;
-    transition:0.3s ease;
-  }
-
-  .sidebar.active{
-    left:0;
-  }
-
-  .dashboard-main{
-    margin-left:0;
-    width:100%;
-    padding:20px;
-  }
-}
-
-@media(max-width:850px){
-
-  .sidebar{
-    width:90px;
-  }
-
-  .sidebar-links a{
-    font-size:0;
-    justify-content:center;
-  }
-
-  .dashboard-main{
-    margin-left:90px;
-  }
-}
-
-@media(max-width:600px){
-
-  .stats-grid{
-    grid-template-columns:1fr;
-  }
-
-  .dashboard-topbar{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:15px;
-  }
-}
 .menu-toggle{
     display:none;
 }
@@ -344,21 +289,85 @@ body{
         position:fixed;
         top:15px;
         left:15px;
-        z-index:2000;
+
+        width:45px;
+        height:45px;
+
+        border:none;
+        border-radius:12px;
+
+        background:white;
+
         font-size:25px;
         cursor:pointer;
+
+        z-index:2000;
     }
 
 
     .sidebar{
-        position:fixed;
-        left:-260px;
-        transition:0.3s;
+
+        width:270px;
+
+        left:-270px;
+
+        transition:0.3s ease;
+
     }
 
 
     .sidebar.active{
+
         left:0;
+
     }
+
+
+    .dashboard-main{
+
+        margin-left:0;
+
+        width:100%;
+
+        padding:20px;
+
+    }
+
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .activity-section{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .dashboard-topbar h1{
+
+        font-size:28px;
+
+    }
+
+}
+
+
+@media(max-width:768px){
+
+.sidebar{
+    transform:translateX(-100%);
+}
+
+
+.sidebar.active{
+
+    transform:translateX(0);
+
+}
 
 }
